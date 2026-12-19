@@ -24,12 +24,14 @@ Sesi değiştirmek için: `--voice tr-TR-AhmetNeural`.
 
 ## Günlük akış
 
-Her akşam 21:37'de (İstanbul) otomatik çalışır:
+Her sabah 07:40'ta (İstanbul) otomatik çalışır; video 08:00'de yayına girer:
 
 1. `gunluk.py hazirla`: `published.json` içinde olmayan ilk bilgiyi seçer, videoyu üretir, videoyu
    GitHub'daki geçici `video-temp` dalına (üzerine yazarak) koyar ve herkese açık linki yazar. O gün
    zaten yükleme yapıldıysa 4 koduyla, bilgi kalmadıysa 3 koduyla çıkar.
-2. Windsor.ai YouTube bağlantısı, `upload_video` ile o linkten videoyu herkese açık olarak yükler.
+2. Windsor.ai YouTube bağlantısı, `upload_video` ile o linkten videoyu gizli yükler ve `publish_at`
+   ile 08:00'e zamanlar; YouTube o saatte kendisi herkese açar. 08:00 geçtiyse (ör. görev gecikti)
+   `publish_at` boş gelir ve video hemen herkese açık yüklenir.
 3. `gunluk.py bitir`: yüklemeyi `published.json`'a yazar ve GitHub'a gönderir.
 
 Eski videolar GitHub'da birikmez: geçici dal her gün yeni videoyla üzerine yazılır. Microsoft sesi

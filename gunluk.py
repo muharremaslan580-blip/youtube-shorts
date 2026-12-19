@@ -6,7 +6,10 @@
     python3 gunluk.py bitir <id> <youtube_video_id>   # kaydı yaz, GitHub'a gönder
 
 `hazirla` son satırda YouTube'a yükleme için gereken her şeyi JSON olarak yazar
-(video_url, title, description, tags, category_id, made_for_kids, privacy_status).
+(video_url, title, description, tags, category_id, made_for_kids, privacy_status, publish_at).
+Videolar her gün İstanbul saatiyle 08:00'de yayına girer: saat 08:00'den en az 5 dakika önceyse
+video gizli (private) yüklenir ve YouTube onu publish_at saatinde kendisi açar; 08:00 geçtiyse
+publish_at boş gelir ve video hemen herkese açık (public) yüklenir.
 Video daha önce üretilmişse onu kullanır; `--yeniden` ile baştan üretir.
 Bilgi kalmadıysa 3 koduyla çıkar: o zaman facts/ klasörüne yeni bir bilgi yazılmalı.
 Bugün (İstanbul saatiyle) zaten video yüklendiyse 4 koduyla çıkar (`--zorla` ile yine de hazırlar).
@@ -32,10 +35,19 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 PUBLISHED = os.path.join(ROOT, "published.json")
 TEMP_BRANCH = "video-temp"
 TZ = ZoneInfo("Europe/Istanbul")
+PUBLISH_HOUR = 8  # her gün bu saatte (İstanbul) yayına girer
+SCHEDULE_MARGIN = datetime.timedelta(minutes=5)  # yükleme bu kadar sürebilir; geçmiş saate zamanlanmasın
 
 
 def today():
     return datetime.datetime.now(TZ).date().isoformat()
+
+
+def publish_time():
+    """Bugün 08:00 (İstanbul) en az 5 dakika ilerideyse o saat, değilse None (hemen yayınla)."""
+    now = datetime.datetime.now(TZ)
+    target = now.replace(hour=PUBLISH_HOUR, minute=0, second=0, microsecond=0)
+    return target if now + SCHEDULE_MARGIN <= target else None
 
 
 def git(*args, check=True):
@@ -156,9 +168,11 @@ def cmd_hazirla(yeniden=False, zorla=False):
     with open(meta_path, encoding="utf-8") as f:
         meta = json.load(f)
     url = push_video(video)
+    when = publish_time()
     out = {"fact_id": fid, "video_url": url, "title": meta["title"], "description": meta["description"],
            "tags": meta["tags"], "category_id": meta["category_id"], "made_for_kids": meta["made_for_kids"],
-           "privacy_status": "public", "duration": meta["duration"]}
+           "privacy_status": "private" if when else "public",
+           "publish_at": when.isoformat() if when else None, "duration": meta["duration"]}
     print(json.dumps(out, ensure_ascii=False))
 
 
