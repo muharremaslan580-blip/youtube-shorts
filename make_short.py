@@ -551,9 +551,19 @@ def mix_audio(tl, voice_track, seed, out_wav):
     os.remove(raw)
 
 
+def title_emoji(title):
+    """Başlıktaki emojiler (ör. '🐙'), hashtag'ler hariç."""
+    return "".join(tok for tok in title.split() if not tok.startswith("#")
+                   and all(unicodedata.category(ch) in ("So", "Sk", "Mn", "Cf") for ch in tok))
+
+
 def build_description(fact):
     tags = fact.get("hashtags") or ["#shorts", "#bilgi", "#ilginçbilgiler", "#bunubiliyormuydun"]
-    lines = [fact.get("description", "").strip(), "", " ".join(tags)]
+    desc = fact.get("description", "").strip()
+    emoji = title_emoji(fact.get("title", ""))
+    if emoji and not desc.startswith(emoji):
+        desc = f"{emoji} {desc}"  # açıklama da konunun emojisiyle başlasın
+    lines = [desc, "", " ".join(tags)]
     if fact.get("sources"):
         lines += ["", "Kaynaklar:"] + [f"• {s}" for s in fact["sources"]]
     lines += ["", "Emoji görselleri: Microsoft Fluent Emoji (MIT lisansı)."]
