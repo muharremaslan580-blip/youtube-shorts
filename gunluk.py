@@ -13,6 +13,10 @@ publish_at boş gelir ve video hemen herkese açık (public) yüklenir.
 Video daha önce üretilmişse onu kullanır; `--yeniden` ile baştan üretir.
 Bilgi kalmadıysa 3 koduyla çıkar: o zaman facts/ klasörüne yeni bir bilgi yazılmalı.
 Bugün (İstanbul saatiyle) zaten video yüklendiyse 4 koduyla çıkar (`--zorla` ile yine de hazırlar).
+Windsor'un ücretsiz planı ABD Pasifik saatine göre günde 1 YouTube yüklemesine izin verir (sayaç
+İstanbul'da kışın 11:00'de, yazın 10:00'da sıfırlanır). O günün hakkı kullanıldıysa 5 koduyla çıkar.
+Sabah 07:40'taki çalışma her gün ayrı bir Pasifik gününe düşer; araya fazladan (ör. deneme) yükleme
+girerse ertesi sabahın hakkını yer ve o sabah video çıkmaz.
 Microsoft sesi alınamazsa edge-tts güncellenip bir kez daha denenir; yine olmazsa video üretilmez
 (yedek ses kullanılmaz), ertesi gün yeniden denenir.
 
@@ -37,10 +41,22 @@ TEMP_BRANCH = "video-temp"
 TZ = ZoneInfo("Europe/Istanbul")
 PUBLISH_HOUR = 8  # her gün bu saatte (İstanbul) yayına girer
 SCHEDULE_MARGIN = datetime.timedelta(minutes=5)  # yükleme bu kadar sürebilir; geçmiş saate zamanlanmasın
+PACIFIC = ZoneInfo("America/Los_Angeles")  # Windsor'un günlük yükleme sayacı bu saatle gece yarısı sıfırlanır
+WINDSOR_DAILY_LIMIT = 1  # ücretsiz plan; ücretli plana geçilirse artırılabilir
 
 
 def today():
     return datetime.datetime.now(TZ).date().isoformat()
+
+
+def pacific_day():
+    return datetime.datetime.now(PACIFIC).date().isoformat()
+
+
+def windsor_reset():
+    """Windsor sayacının bir sonraki sıfırlanma anı, İstanbul saatiyle."""
+    nxt = datetime.datetime.now(PACIFIC).date() + datetime.timedelta(days=1)
+    return datetime.datetime(nxt.year, nxt.month, nxt.day, tzinfo=PACIFIC).astimezone(TZ)
 
 
 def publish_time():
@@ -146,6 +162,10 @@ def cmd_hazirla(yeniden=False, zorla=False):
     if pub and pub[-1].get("date") == today() and not zorla:
         print(f"BUGÜN ZATEN YÜKLENDİ: {pub[-1]['fact_id']} ({pub[-1].get('url', '')})")
         sys.exit(4)
+    if sum(p.get("pacific_day") == pacific_day() for p in pub) >= WINDSOR_DAILY_LIMIT:
+        print(f"WINDSOR LİMİTİ: günlük yükleme hakkı kullanıldı; yeni hak İstanbul saatiyle "
+              f"{windsor_reset():%d.%m.%Y %H:%M}'de açılır.")
+        sys.exit(5)
     fid, path = next_fact()
     if not fid:
         print("BİLGİ BİTTİ: facts/ klasörüne yeni bir bilgi dosyası yazılmalı (README'deki kurallarla).")
@@ -180,7 +200,7 @@ def cmd_bitir(fid, video_id):
     pub = load_published()
     if not any(p["fact_id"] == fid for p in pub):
         pub.append({"fact_id": fid, "video_id": video_id, "url": f"https://youtube.com/shorts/{video_id}",
-                    "date": today()})
+                    "date": today(), "pacific_day": pacific_day()})
         with open(PUBLISHED, "w", encoding="utf-8") as f:
             json.dump(pub, f, ensure_ascii=False, indent=1)
             f.write("\n")

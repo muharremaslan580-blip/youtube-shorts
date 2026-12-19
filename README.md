@@ -34,6 +34,11 @@ Her sabah 07:40'ta (İstanbul) otomatik çalışır; video 08:00'de yayına gire
    `publish_at` boş gelir ve video hemen herkese açık yüklenir.
 3. `gunluk.py bitir`: yüklemeyi `published.json`'a yazar ve GitHub'a gönderir.
 
+Windsor'un ücretsiz planı ABD Pasifik saatine göre günde 1 YouTube yüklemesine izin verir; sayaç
+İstanbul'da kışın 11:00'de, yazın 10:00'da sıfırlanır. Sabah 07:40'taki çalışma her gün ayrı bir
+Pasifik gününe düşer. Araya elle ya da deneme amaçlı yükleme yapma: ertesi sabahın hakkını yer ve o
+sabah video çıkmaz. Hak kullanılmışsa `hazirla` 5 koduyla çıkar (`published.json`'daki `pacific_day`).
+
 Eski videolar GitHub'da birikmez: geçici dal her gün yeni videoyla üzerine yazılır. Microsoft sesi
 alınamazsa edge-tts güncellenip bir kez daha denenir; yine olmazsa o gün video üretilmez.
 
