@@ -1,0 +1,20 @@
+{
+  "id": "001-noel-baba",
+  "theme": "festive",
+  "kicker": "🎄 YILBAŞI ÖZEL",
+  "title": "Noel Baba Aslında Antalyalı! 🎅 #shorts",
+  "scenes": [
+    {"text": "Noel Baba aslında Antalyalı!", "emoji": "Santa claus"},
+    {"text": "Hikâye, dördüncü yüzyılda yaşamış gerçek bir din adamına, Aziz Nikolaos'a dayanıyor.", "emoji": "Scroll"},
+    {"text": "Nikolaos, bugünkü Antalya'nın Kaş ilçesindeki antik Patara kentinde doğdu.", "emoji": "Classical building", "big": "PATARA", "small": "Kaş, Antalya"},
+    {"text": "Daha sonra Myra'nın, yani bugünkü Demre'nin piskoposu oldu.", "emoji": "Church", "big": "DEMRE", "small": "Antik Myra"},
+    {"text": "Rivayete göre yoksul bir ailenin kızlarına, kimseye görünmeden pencereden altın bırakmıştı.", "emoji": "Coin"},
+    {"text": "Gizlice hediye veren bu cömert piskoposun efsanesi, yüzyıllar içinde bugünkü Noel Baba'ya dönüştü.", "emoji": "Wrapped gift"},
+    {"text": "1087 yılında ise İtalyan denizciler, kemiklerinin bir kısmını İtalya'daki Bari kentine götürdü.", "emoji": "Sailboat", "big": "1087", "small": "Bari'ye götürüldü"},
+    {"text": "Demre'deki Aziz Nikolaos Kilisesi ise bugün hâlâ ziyaret edilebiliyor.", "emoji": "Round pushpin"}
+  ],
+  "description": "Noel Baba'nın hikâyesi, 4. yüzyılda yaşamış Aziz Nikolaos'a dayanıyor. Nikolaos bugünkü Antalya'nın Kaş ilçesindeki Patara'da doğdu, Myra'da (bugünkü Demre) piskopos oldu. Yoksullara gizlice hediye bırakmasıyla bilinen bu din adamının efsanesi, zamanla bugünkü Noel Baba figürüne dönüştü.",
+  "tags": ["noel baba", "aziz nikolaos", "demre", "antalya", "patara", "yılbaşı", "ilginç bilgiler", "bunu biliyor muydun", "tarih", "shorts"],
+  "hashtags": ["#shorts", "#noelbaba", "#antalya", "#ilginçbilgiler", "#bunubiliyormuydun"],
+  "sources": ["Encyclopaedia Britannica: Saint Nicholas", "T.C. Kültür ve Turizm Bakanlığı: Demre Aziz Nikolaos Anıt Müzesi"]
+}

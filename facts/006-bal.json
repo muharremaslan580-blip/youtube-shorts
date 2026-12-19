@@ -1,0 +1,55 @@
+{
+  "id": "006-bal",
+  "theme": "warm",
+  "kicker": "🍯 BUNU BİLİYOR MUYDUN?",
+  "title": "Bal Neden Bozulmaz? 🍯 #shorts",
+  "scenes": [
+    {
+      "text": "Bal, doğru saklanırsa neredeyse hiç bozulmaz!",
+      "emoji": "Honey pot"
+    },
+    {
+      "text": "Arkeologlar Mısır mezarlarında binlerce yıllık bal kavanozlarına rastladı.",
+      "emoji": "Amphora"
+    },
+    {
+      "text": "Balın sırrı, içindeki suyun çok az olması.",
+      "emoji": "Droplet",
+      "big": "%17",
+      "small": "kadar su"
+    },
+    {
+      "text": "Bakteriler ve mantarlar bu kadar şekerli ve susuz bir ortamda çoğalamıyor.",
+      "emoji": "Microbe"
+    },
+    {
+      "text": "Üstelik bal asidik ve arıların eklediği bir enzim sayesinde az miktarda hidrojen peroksit içeriyor.",
+      "emoji": "Honeybee"
+    },
+    {
+      "text": "Ama kapağını sıkı kapat: Bal nem çekerse bozulabilir.",
+      "emoji": "Spoon"
+    }
+  ],
+  "description": "Bal çok az su içerdiği, asidik olduğu ve arıların eklediği bir enzim sayesinde hidrojen peroksit ürettiği için mikropların çoğalmasına izin vermez. Kapağı sıkı kapalı saklanırsa yıllarca bozulmaz.",
+  "tags": [
+    "bal",
+    "arı",
+    "gıda",
+    "bilim",
+    "sağlık",
+    "ilginç bilgiler",
+    "bunu biliyor muydun",
+    "shorts"
+  ],
+  "hashtags": [
+    "#shorts",
+    "#bal",
+    "#bilim",
+    "#ilginçbilgiler",
+    "#bunubiliyormuydun"
+  ],
+  "sources": [
+    "Smithsonian Magazine: The Science Behind Honey's Eternal Shelf Life"
+  ]
+}

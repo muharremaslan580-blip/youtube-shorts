@@ -1,0 +1,54 @@
+{
+  "id": "011-saturn",
+  "theme": "space",
+  "kicker": "🚀 UZAY",
+  "title": "Satürn Suda Yüzebilirdi! 🪐 #shorts",
+  "scenes": [
+    {
+      "text": "Yeterince büyük bir küvet bulsaydık, Satürn suda yüzerdi!",
+      "emoji": "Ringed planet"
+    },
+    {
+      "text": "Çünkü Satürn'ün ortalama yoğunluğu sudan daha düşük.",
+      "emoji": "Droplet",
+      "big": "0,69",
+      "small": "Suyun yoğunluğu: 1"
+    },
+    {
+      "text": "Neredeyse tamamen hidrojen ve helyumdan oluşan dev bir gaz gezegeni.",
+      "emoji": "Balloon"
+    },
+    {
+      "text": "Buna rağmen içine yaklaşık 760 Dünya sığabilecek kadar büyük.",
+      "emoji": "Globe showing europe-africa",
+      "big": "760",
+      "small": "Dünya sığar"
+    },
+    {
+      "text": "Ünlü halkaları ise çoğunlukla buz ve kaya parçalarından oluşuyor.",
+      "emoji": "Ice"
+    }
+  ],
+  "description": "Satürn'ün ortalama yoğunluğu (0,69 g/cm³) suyunkinden düşük. Hidrojen ve helyumdan oluşan bu dev gezegene yaklaşık 760 Dünya sığar; halkaları ise çoğunlukla buz ve kayadır.",
+  "tags": [
+    "satürn",
+    "uzay",
+    "gezegen",
+    "astronomi",
+    "güneş sistemi",
+    "ilginç bilgiler",
+    "bunu biliyor muydun",
+    "bilim",
+    "shorts"
+  ],
+  "hashtags": [
+    "#shorts",
+    "#uzay",
+    "#satürn",
+    "#ilginçbilgiler",
+    "#bunubiliyormuydun"
+  ],
+  "sources": [
+    "NASA Science: Saturn Facts"
+  ]
+}

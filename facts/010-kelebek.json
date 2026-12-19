@@ -1,0 +1,50 @@
+{
+  "id": "010-kelebek",
+  "theme": "nature",
+  "kicker": "🌿 DOĞA",
+  "title": "Kelebekler Ayaklarıyla Tat Alır! 🦋 #shorts",
+  "scenes": [
+    {
+      "text": "Kelebekler tadı ayaklarıyla alıyor!",
+      "emoji": "Butterfly"
+    },
+    {
+      "text": "Ayaklarında, tıpkı dilimizdeki gibi tat alıcılar bulunuyor.",
+      "emoji": "Tongue"
+    },
+    {
+      "text": "Bir çiçeğe ya da yaprağa konduklarında, önce ayaklarıyla tadına bakıyorlar.",
+      "emoji": "Hibiscus"
+    },
+    {
+      "text": "Dişi kelebekler bu sayede yumurtalarını bırakacakları doğru bitkiyi seçiyor.",
+      "emoji": "Herb"
+    },
+    {
+      "text": "Çünkü yumurtadan çıkacak tırtıllar, çoğu zaman sadece belirli bitkileri yiyebiliyor.",
+      "emoji": "Bug"
+    }
+  ],
+  "description": "Kelebeklerin ayaklarında tat alıcılar vardır. Dişiler yaprakların tadına ayaklarıyla bakarak tırtılları için doğru bitkiyi seçer.",
+  "tags": [
+    "kelebek",
+    "böcekler",
+    "doğa",
+    "hayvanlar",
+    "bilim",
+    "ilginç bilgiler",
+    "bunu biliyor muydun",
+    "shorts"
+  ],
+  "hashtags": [
+    "#shorts",
+    "#kelebek",
+    "#doğa",
+    "#ilginçbilgiler",
+    "#bunubiliyormuydun"
+  ],
+  "sources": [
+    "Smithsonian Institution: Butterflies",
+    "Encyclopaedia Britannica: Lepidopteran (duyular)"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "id": "014-flamingo",
+  "theme": "warm",
+  "kicker": "🌿 DOĞA",
+  "title": "Flamingolar Pembe Doğmaz! 🦩 #shorts",
+  "scenes": [
+    {
+      "text": "Flamingolar pembe doğmaz!",
+      "emoji": "Flamingo"
+    },
+    {
+      "text": "Yavru flamingoların tüyleri gri ve beyaz.",
+      "emoji": "Hatching chick"
+    },
+    {
+      "text": "Pembe renk, yedikleri alg ve minik kabuklulardaki karotenoit denen boyalardan geliyor.",
+      "emoji": "Shrimp"
+    },
+    {
+      "text": "Yani flamingonun rengi, tam anlamıyla yediği yemekten.",
+      "emoji": "Fork and knife with plate"
+    },
+    {
+      "text": "Hayvanat bahçelerinde renklerini korumak için yemlerine özel takviyeler ekleniyor.",
+      "emoji": "Carrot"
+    },
+    {
+      "text": "Onları Türkiye'de de görebilirsin: İzmir'deki Gediz Deltası, flamingoların en önemli üreme alanlarından biri.",
+      "emoji": "Round pushpin",
+      "big": "GEDİZ DELTASI",
+      "small": "İzmir"
+    }
+  ],
+  "description": "Flamingolar gri-beyaz tüylerle doğar; pembe renk, yedikleri alg ve kabuklulardaki karotenoit pigmentlerinden gelir. İzmir'deki Gediz Deltası flamingoların önemli üreme alanlarından biridir.",
+  "tags": [
+    "flamingo",
+    "kuşlar",
+    "hayvanlar",
+    "doğa",
+    "izmir",
+    "gediz deltası",
+    "ilginç bilgiler",
+    "bunu biliyor muydun",
+    "shorts"
+  ],
+  "hashtags": [
+    "#shorts",
+    "#flamingo",
+    "#doğa",
+    "#ilginçbilgiler",
+    "#bunubiliyormuydun"
+  ],
+  "sources": [
+    "Encyclopaedia Britannica: Flamingo",
+    "Doğa Derneği / Ramsar: Gediz Deltası"
+  ]
+}

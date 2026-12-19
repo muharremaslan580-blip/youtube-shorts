@@ -1,0 +1,61 @@
+{
+  "id": "002-ahtapot",
+  "theme": "ocean",
+  "kicker": "🌊 DENİZ DÜNYASI",
+  "title": "Ahtapotun 3 Kalbi Var! 🐙 #shorts",
+  "scenes": [
+    {
+      "text": "Ahtapotların tam üç kalbi var!",
+      "emoji": "Octopus"
+    },
+    {
+      "text": "Kalplerden ikisi, kanı solungaçlara pompalıyor.",
+      "emoji": "Anatomical heart",
+      "big": "3 KALP",
+      "small": "2 solungaç + 1 vücut"
+    },
+    {
+      "text": "Üçüncüsü ise kanı vücudun geri kalanına gönderiyor.",
+      "emoji": "Drop of blood"
+    },
+    {
+      "text": "Üstelik kanları kırmızı değil, mavi!",
+      "emoji": "Blue heart"
+    },
+    {
+      "text": "Çünkü oksijeni demir yerine bakır içeren bir proteinle taşıyorlar.",
+      "emoji": "Microscope"
+    },
+    {
+      "text": "Daha da ilginci, ahtapot yüzerken vücuda kan pompalayan kalbi duruyor.",
+      "emoji": "Water wave"
+    },
+    {
+      "text": "Bu yüzden ahtapotlar çoğu zaman yüzmek yerine sürünmeyi tercih ediyor.",
+      "emoji": "Octopus"
+    }
+  ],
+  "description": "Ahtapotların üç kalbi var: ikisi kanı solungaçlara, biri vücuda pompalıyor. Kanları bakır içeren hemosiyanin yüzünden mavi. Yüzerken ana kalpleri durduğu için çoğu zaman sürünmeyi tercih ediyorlar.",
+  "tags": [
+    "ahtapot",
+    "üç kalp",
+    "mavi kan",
+    "deniz canlıları",
+    "hayvanlar",
+    "ilginç bilgiler",
+    "bunu biliyor muydun",
+    "bilim",
+    "shorts"
+  ],
+  "hashtags": [
+    "#shorts",
+    "#ahtapot",
+    "#denizcanlıları",
+    "#ilginçbilgiler",
+    "#bunubiliyormuydun"
+  ],
+  "sources": [
+    "Smithsonian Ocean: Octopus",
+    "Encyclopaedia Britannica: Hemocyanin"
+  ]
+}

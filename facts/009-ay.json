@@ -1,0 +1,57 @@
+{
+  "id": "009-ay",
+  "theme": "space",
+  "kicker": "🚀 UZAY",
+  "title": "Ay Her Yıl Bizden Uzaklaşıyor! 🌙 #shorts",
+  "scenes": [
+    {
+      "text": "Ay her yıl Dünya'dan biraz daha uzaklaşıyor!",
+      "emoji": "Crescent moon"
+    },
+    {
+      "text": "Bilim insanları bunu, Apollo astronotlarının Ay'a bıraktığı aynalarla ölçüyor.",
+      "emoji": "Rocket"
+    },
+    {
+      "text": "Dünya'dan gönderilen lazer ışığının gidiş dönüş süresi, mesafeyi milimetre hassasiyetinde veriyor.",
+      "emoji": "Satellite antenna"
+    },
+    {
+      "text": "Sonuç: Ay her yıl yaklaşık 3,8 santimetre uzaklaşıyor.",
+      "emoji": "Crescent moon",
+      "big": "3,8 CM",
+      "small": "her yıl"
+    },
+    {
+      "text": "Bu, aşağı yukarı tırnaklarımızın uzama hızı kadar.",
+      "emoji": "Nail polish"
+    },
+    {
+      "text": "Nedeni ise Dünya'daki gelgitlerin Ay'ı yavaş yavaş ileri itmesi.",
+      "emoji": "Water wave"
+    }
+  ],
+  "description": "Apollo görevlerinde Ay'a bırakılan aynalara gönderilen lazerler, Ay'ın her yıl yaklaşık 3,8 cm uzaklaştığını gösteriyor. Bu, tırnaklarımızın uzama hızına yakın.",
+  "tags": [
+    "ay",
+    "uzay",
+    "apollo",
+    "astronomi",
+    "nasa",
+    "ilginç bilgiler",
+    "bunu biliyor muydun",
+    "bilim",
+    "shorts"
+  ],
+  "hashtags": [
+    "#shorts",
+    "#uzay",
+    "#ay",
+    "#ilginçbilgiler",
+    "#bunubiliyormuydun"
+  ],
+  "sources": [
+    "NASA: Lunar Laser Ranging",
+    "NASA Science: Moon Facts"
+  ]
+}

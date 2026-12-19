@@ -1,0 +1,59 @@
+{
+  "id": "013-yildirim",
+  "theme": "science",
+  "kicker": "🔬 BİLİM",
+  "title": "Yıldırım Güneş'ten 5 Kat Sıcak! ⚡ #shorts",
+  "scenes": [
+    {
+      "text": "Bir yıldırım, Güneş'in yüzeyinden yaklaşık beş kat daha sıcak!",
+      "emoji": "High voltage"
+    },
+    {
+      "text": "Yıldırımın geçtiği hava bir anda yaklaşık 30.000 dereceye kadar ısınıyor.",
+      "emoji": "High voltage",
+      "big": "30.000 °C",
+      "small": "yıldırım kanalı"
+    },
+    {
+      "text": "Güneş'in yüzeyi ise yaklaşık 5.500 derece.",
+      "emoji": "Sun",
+      "big": "5.500 °C",
+      "small": "Güneş'in yüzeyi"
+    },
+    {
+      "text": "Bu ani ısınma havayı patlarcasına genişletiyor ve gök gürültüsünü oluşturuyor.",
+      "emoji": "Cloud with lightning and rain"
+    },
+    {
+      "text": "Şimşeği gördükten sonra gök gürültüsüne kadar geçen saniyeleri say ve üçe böl.",
+      "emoji": "Stopwatch"
+    },
+    {
+      "text": "Bulduğun sayı, fırtınanın yaklaşık kaç kilometre uzakta olduğunu söyler.",
+      "emoji": "Round pushpin"
+    }
+  ],
+  "description": "Yıldırım, geçtiği havayı yaklaşık 30.000 °C'ye ısıtır; bu, Güneş'in yüzeyinden (yaklaşık 5.500 °C) beş kat sıcaktır. Şimşek ile gök gürültüsü arasındaki saniyeyi üçe bölerek fırtınanın kaç km uzakta olduğunu tahmin edebilirsin.",
+  "tags": [
+    "yıldırım",
+    "şimşek",
+    "gök gürültüsü",
+    "fizik",
+    "hava durumu",
+    "bilim",
+    "ilginç bilgiler",
+    "bunu biliyor muydun",
+    "shorts"
+  ],
+  "hashtags": [
+    "#shorts",
+    "#bilim",
+    "#yıldırım",
+    "#ilginçbilgiler",
+    "#bunubiliyormuydun"
+  ],
+  "sources": [
+    "NOAA National Weather Service: Lightning Science",
+    "NASA: Sun Facts"
+  ]
+}

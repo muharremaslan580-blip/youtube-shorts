@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: 'Mont'; src: url('fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: #fff;
+  font-family: 'Mont', 'Inter', 'Noto Color Emoji', sans-serif; --accent: #FFD166; }
+canvas#bg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+#content { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 760px; }
+.emoji { position: absolute; width: 480px; height: 480px; left: 300px; top: 0; opacity: 0;
+  transform-origin: 50% 50%; filter: drop-shadow(0 30px 38px rgba(0,0,0,.50)); }
+#progress { position: absolute; top: 200px; left: 140px; width: 800px; height: 12px; border-radius: 8px;
+  background: rgba(255,255,255,.16); overflow: hidden; }
+#progress div { height: 100%; width: 0%; border-radius: 8px; background: var(--accent); box-shadow: 0 0 18px var(--accent); }
+#kicker { position: absolute; top: 246px; left: 0; right: 0; text-align: center; }
+#kicker span { display: inline-block; padding: 14px 36px 12px; border-radius: 999px; background: rgba(0,0,0,.30);
+  border: 3px solid rgba(255,255,255,.34); font-weight: 800; font-size: 36px; letter-spacing: 2px; white-space: nowrap; }
+#caption { position: absolute; left: 70px; width: 940px; top: 1165px; height: 390px;
+  display: flex; align-items: center; justify-content: center; text-align: center; }
+#cap { font-weight: 900; font-size: 96px; line-height: 1.14; transform-origin: 50% 50%; }
+#cap .w { display: inline-block; margin: 0 .11em; color: #fff; -webkit-text-stroke: .13em #000; paint-order: stroke fill;
+  text-shadow: 0 .07em 0 rgba(0,0,0,.55), 0 .12em .32em rgba(0,0,0,.55); transform-origin: 50% 60%; }
+#cap .w.on { color: var(--accent); }
+#cap .w.future { opacity: .30; }
+#big { position: absolute; left: 30px; right: 30px; top: 885px; text-align: center; opacity: 0; transform-origin: 50% 50%; }
+#big .num { display: inline-block; font-weight: 900; font-size: 150px; line-height: 1.02; color: var(--accent); white-space: nowrap;
+  -webkit-text-stroke: 11px #000; paint-order: stroke fill; text-shadow: 0 12px 32px rgba(0,0,0,.55); }
+#big .lbl { margin-top: 10px; font-weight: 800; font-size: 56px; letter-spacing: 1px;
+  -webkit-text-stroke: 7px #000; paint-order: stroke fill; }
+#follow { position: absolute; top: 955px; left: 0; right: 0; text-align: center; opacity: 0; }
+#follow span { display: inline-block; padding: 26px 66px 22px; border-radius: 999px; background: var(--accent); color: #141414;
+  font-weight: 900; font-size: 66px; letter-spacing: 2px; box-shadow: 0 16px 44px rgba(0,0,0,.45), 0 0 0 9px rgba(255,255,255,.20); }
+#hand { position: absolute; width: 200px; height: 200px; left: 700px; top: 1035px; opacity: 0; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="bg" width="1080" height="1920"></canvas>
+  <div id="content">
+    <div id="emojis"></div>
+    <div id="big"><div class="num"></div><div class="lbl"></div></div>
+    <div id="follow"><span>🔔 TAKİP ET</span></div>
+    <img id="hand" alt="">
+    <div id="caption"><div id="cap"></div></div>
+  </div>
+  <div id="progress"><div></div></div>
+  <div id="kicker"><span></span></div>
+</div>
+<script>
+'use strict';
+const TAU = Math.PI * 2;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const easeOutCubic = p => 1 - Math.pow(1 - p, 3);
+const easeOutBack = p => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); };
+const lerp = (a, b, p) => a + (b - a) * p;
+const mod = (v, m) => ((v % m) + m) % m;
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a);
+  t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const hex = h => { h = h.replace('#', ''); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
+const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+
+const THEMES = {
+  festive: { bg: ['#3a0a10', '#6b0f1a', '#1c0508'], blobs: ['#e63946', '#f4a261', '#2a9d8f', '#ffb703'], accent: '#FFD166', particles: 'snow', count: 90 },
+  space:   { bg: ['#07021a', '#1b1045', '#05010f'], blobs: ['#7b2ff7', '#00d4ff', '#f107a3', '#3a0ca3'], accent: '#FFE14D', particles: 'stars', count: 110 },
+  ocean:   { bg: ['#001d3d', '#003566', '#000814'], blobs: ['#00b4d8', '#48cae4', '#0077b6', '#90e0ef'], accent: '#FFD60A', particles: 'bubbles', count: 45 },
+  nature:  { bg: ['#06261a', '#14532d', '#03140c'], blobs: ['#22c55e', '#a3e635', '#14b8a6', '#facc15'], accent: '#FDE047', particles: 'dust', count: 70 },
+  history: { bg: ['#1f1408', '#4a3214', '#120b04'], blobs: ['#d4a373', '#e9c46a', '#bc6c25', '#f4e3b2'], accent: '#FFE8A3', particles: 'dust', count: 70 },
+  science: { bg: ['#0a0f2c', '#1e3a8a', '#020617'], blobs: ['#3b82f6', '#06b6d4', '#a855f7', '#22d3ee'], accent: '#FACC15', particles: 'stars', count: 80 },
+  warm:    { bg: ['#2d0f00', '#7c2d12', '#1c0a00'], blobs: ['#f97316', '#facc15', '#ef4444', '#fb7185'], accent: '#FFF3B0', particles: 'dust', count: 70 },
+};
+
+let TL, TH, ctx, rays, parts, emojiEls = [], capState = null, bigState = -1;
+
+window.init = async function (tl) {
+  TL = tl; TH = THEMES[tl.theme] || THEMES.space;
+  document.getElementById('stage').style.setProperty('--accent', TH.accent);
+  document.querySelector('#kicker span').textContent = tl.kicker;
+  ctx = document.getElementById('bg').getContext('2d');
+  // light rays, drawn once and rotated every frame
+  rays = document.createElement('canvas'); rays.width = rays.height = 1700;
+  const r = rays.getContext('2d'); r.translate(850, 850);
+  for (let i = 0; i < 20; i++) { r.rotate(TAU / 20); r.beginPath(); r.moveTo(0, 0); r.lineTo(850, -78); r.lineTo(850, 78); r.closePath(); r.fillStyle = '#fff'; r.fill(); }
+  r.setTransform(1, 0, 0, 1, 0, 0); r.globalCompositeOperation = 'destination-in';
+  const fade = r.createRadialGradient(850, 850, 40, 850, 850, 850);
+  fade.addColorStop(0, 'rgba(0,0,0,1)'); fade.addColorStop(0.55, 'rgba(0,0,0,.45)'); fade.addColorStop(1, 'rgba(0,0,0,0)');
+  r.fillStyle = fade; r.fillRect(0, 0, 1700, 1700);
+  const rnd = mulberry32(tl.seed || 7);
+  parts = Array.from({ length: TH.count }, () => ({ x: rnd() * 1080, y: rnd() * 1920, s: rnd(), p: rnd() * TAU, v: 0.3 + rnd() * 0.9 }));
+  const holder = document.getElementById('emojis');
+  for (const sc of tl.scenes) { const im = new Image(); im.className = 'emoji'; im.src = sc.emoji; holder.appendChild(im); emojiEls.push(im); }
+  if (tl.hand) document.getElementById('hand').src = tl.hand;
+  await document.fonts.load('900 96px Mont'); await document.fonts.load('800 36px Mont');
+  await Promise.all([...document.images].filter(i => i.getAttribute('src')).map(i => i.decode().catch(() => console.error('img fail ' + i.src))));
+  await document.fonts.ready;
+  return true;
+};
+
+function sceneAt(t) { let k = 0; for (let i = 0; i < TL.scenes.length; i++) if (t >= TL.scenes[i].start) k = i; return k; }
+function emojiY(s) { return (s.big || s.kind === 'outro') ? 600 : (s.kind === 'hook' ? 680 : 720); }
+
+function drawBg(t, si, ts) {
+  const W = 1080, H = 1920, sc = TL.scenes[si];
+  ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+  const g = ctx.createLinearGradient(0, 0, 360, H);
+  TH.bg.forEach((c, i) => g.addColorStop(i / (TH.bg.length - 1), c));
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.globalCompositeOperation = 'screen';
+  TH.blobs.forEach((col, k) => {
+    const c = hex(col);
+    const x = 540 + 430 * Math.sin(t * (0.11 + k * 0.037) + k * 2.4 + si * 0.9);
+    const y = 900 + 780 * Math.sin(t * (0.083 + k * 0.029) + k * 1.3 + si * 0.6);
+    const R = 640 + 100 * Math.sin(t * 0.5 + k);
+    const rg = ctx.createRadialGradient(x, y, 0, x, y, R);
+    rg.addColorStop(0, rgba(c, 0.42)); rg.addColorStop(0.5, rgba(c, 0.15)); rg.addColorStop(1, rgba(c, 0));
+    ctx.fillStyle = rg; ctx.fillRect(x - R, y - R, 2 * R, 2 * R);
+  });
+  const prev = si > 0 ? TL.scenes[si - 1] : sc;
+  const ey = lerp(emojiY(prev), emojiY(sc), easeOutCubic(clamp(ts / 0.35)));
+  ctx.save(); ctx.translate(540, ey); ctx.rotate(t * 0.13);
+  ctx.globalAlpha = 0.085 + 0.025 * Math.sin(t * 1.3); ctx.drawImage(rays, -850, -850); ctx.restore();
+  ctx.globalAlpha = 1;
+  const ac = hex(TH.accent), gr = ctx.createRadialGradient(540, ey, 0, 540, ey, 430);
+  gr.addColorStop(0, rgba(ac, 0.30 + 0.07 * Math.sin(t * 2.0))); gr.addColorStop(0.6, rgba(ac, 0.07)); gr.addColorStop(1, rgba(ac, 0));
+  ctx.fillStyle = gr; ctx.fillRect(540 - 430, ey - 430, 860, 860);
+  ctx.globalCompositeOperation = 'source-over';
+  drawParticles(t);
+  const vg = ctx.createRadialGradient(540, 900, 420, 540, 900, 1250);
+  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.62)');
+  ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+  if (si > 0 && ts < 0.18) { ctx.fillStyle = `rgba(255,255,255,${0.14 * (1 - ts / 0.18)})`; ctx.fillRect(0, 0, W, H); }
+}
+
+function drawParticles(t) {
+  const type = TH.particles;
+  for (const p of parts) {
+    let x, y, r, a;
+    if (type === 'snow') {
+      y = mod(p.y + t * (45 + p.v * 95), 2000) - 40; x = p.x + Math.sin(t * (0.6 + p.v) + p.p) * 34;
+      r = 2 + p.s * 5.5; a = 0.30 + 0.55 * p.s;
+      ctx.fillStyle = `rgba(255,255,255,${a})`; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
+    } else if (type === 'stars') {
+      x = p.x; y = mod(p.y - t * 7 * p.v, 1920); r = 1 + p.s * 2.8;
+      a = 0.2 + 0.65 * (0.5 + 0.5 * Math.sin(t * (1 + 2.2 * p.v) + p.p));
+      ctx.fillStyle = `rgba(255,255,255,${a})`; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
+    } else if (type === 'bubbles') {
+      y = 1960 - mod((1920 - p.y) + t * (55 + p.v * 85), 2020); x = p.x + Math.sin(t * 1.2 + p.p) * 20; r = 5 + p.s * 14;
+      ctx.strokeStyle = `rgba(255,255,255,${0.18 + 0.3 * p.s})`; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.stroke();
+    } else {
+      y = mod(p.y - t * (14 + p.v * 32), 1960) - 20; x = p.x + Math.sin(t * 0.7 + p.p) * 26; r = 1.5 + p.s * 3.2;
+      ctx.fillStyle = `rgba(255,255,255,${0.15 + 0.35 * p.s})`; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
+    }
+  }
+}
+
+function fit(el, base, maxW, maxH) {
+  let fs = base; el.style.fontSize = fs + 'px';
+  while (fs > 40 && (el.scrollWidth > maxW + 1 || el.offsetHeight > maxH)) { fs -= 4; el.style.fontSize = fs + 'px'; }
+}
+
+function buildCaption(key, idxs, hook) {
+  const cap = document.getElementById('cap');
+  cap.innerHTML = idxs.map(i => `<span class="w">${TL.words[i].d}</span>`).join(' ');
+  fit(cap, hook ? 104 : 96, 940, hook ? 390 : 330);
+  capState = { key, idxs, spans: [...cap.querySelectorAll('.w')] };
+}
+
+function renderCaption(t, si) {
+  const sc = TL.scenes[si], cap = document.getElementById('cap');
+  if (sc.kind === 'hook') {
+    const idxs = []; for (let i = sc.w0; i < sc.w1; i++) idxs.push(i);
+    if (!capState || capState.key !== 'hook') buildCaption('hook', idxs, true);
+    const p = clamp((t - sc.start) / 0.3);
+    cap.style.opacity = clamp(p * 2); cap.style.transform = `scale(${0.88 + 0.12 * easeOutBack(p)})`;
+    capState.spans.forEach((sp, j) => {
+      const w = TL.words[idxs[j]], nx = j + 1 < idxs.length ? TL.words[idxs[j + 1]].start : w.end + 0.4;
+      const fut = t < w.start - 0.03, on = !fut && t < nx - 0.03;
+      sp.className = 'w' + (fut ? ' future' : '') + (on ? ' on' : '');
+      const k = fut ? 0 : Math.exp(-(t - w.start) / 0.09);
+      sp.style.transform = `scale(${1 + 0.16 * k})`;
+    });
+    return;
+  }
+  let ci = -1;
+  for (let i = 0; i < TL.chunks.length; i++) if (TL.chunks[i].start - 0.04 <= t) ci = i;
+  if (ci < 0) { cap.style.opacity = 0; return; }
+  const ch = TL.chunks[ci];
+  if (!capState || capState.key !== ci) buildCaption(ci, ch.w, false);
+  const p = clamp((t - (ch.start - 0.04)) / 0.13);
+  cap.style.opacity = clamp(p * 1.6);
+  cap.style.transform = `translateY(${(1 - easeOutCubic(p)) * 22}px) scale(${0.84 + 0.16 * easeOutBack(p)})`;
+  capState.spans.forEach((sp, j) => {
+    const w = TL.words[ch.w[j]], nx = j + 1 < ch.w.length ? TL.words[ch.w[j + 1]].start : ch.end;
+    const on = t >= w.start - 0.04 && t < nx - 0.04;
+    sp.className = 'w' + (on ? ' on' : '');
+    sp.style.transform = on ? `scale(${1.07 + 0.06 * Math.exp(-(t - w.start) / 0.1)})` : 'scale(1)';
+  });
+}
+
+function parseBig(s) {
+  const m = s.match(/^(\D*?)(\d[\d.,]*)(.*)$/);
+  if (!m) return null;
+  const raw = m[2], grouped = /\d\.\d{3}/.test(raw), dec = raw.includes(',') ? raw.split(',')[1].length : 0;
+  const val = parseFloat(raw.replace(/\./g, '').replace(',', '.'));
+  if (!grouped && !dec && /^\d{4}$/.test(raw)) return null; // yıl gibi sayılar sayılmaz
+  return { pre: m[1], val, dec, grouped, post: m[3] };
+}
+
+function renderBig(t, si, ts) {
+  const sc = TL.scenes[si], el = document.getElementById('big');
+  if (!sc.big) { el.style.opacity = 0; return; }
+  if (bigState !== si) {
+    el.querySelector('.lbl').textContent = sc.small || ''; bigState = si;
+    el._pb = parseBig(sc.big);
+    el.querySelector('.num').textContent = sc.big;
+    fit(el.querySelector('.num'), 150, 1000, 200);
+  }
+  const p = clamp((ts - 0.12) / 0.35), q = clamp((t - (sc.end - 0.16)) / 0.16);
+  el.style.opacity = easeOutCubic(p) * (1 - q);
+  el.style.transform = `translateY(${(1 - easeOutCubic(p)) * 46}px) scale(${(0.82 + 0.18 * easeOutBack(p)) * (1 - 0.3 * q)})`;
+  const pb = el._pb;
+  if (pb) {
+    const v = pb.val * easeOutCubic(clamp((ts - 0.12) / 0.85));
+    const s = v.toLocaleString('tr-TR', { minimumFractionDigits: pb.dec, maximumFractionDigits: pb.dec, useGrouping: pb.grouped });
+    el.querySelector('.num').textContent = pb.pre + s + pb.post;
+  }
+}
+
+function renderOutro(t, si, ts) {
+  const sc = TL.scenes[si], f = document.getElementById('follow'), h = document.getElementById('hand');
+  if (sc.kind !== 'outro') { f.style.opacity = 0; h.style.opacity = 0; return; }
+  const p = clamp((ts - 0.35) / 0.4);
+  f.style.opacity = easeOutCubic(p);
+  f.style.transform = `scale(${(0.6 + 0.4 * easeOutBack(p)) * (1 + 0.035 * Math.sin(ts * 6.5))})`;
+  const hp = clamp((ts - 0.9) / 0.35);
+  h.style.opacity = TL.hand ? easeOutCubic(hp) : 0;
+  const tap = Math.max(0, Math.sin(ts * 5.2));
+  h.style.transform = `translate(${(1 - easeOutCubic(hp)) * 160}px, ${(1 - easeOutCubic(hp)) * 160 + 18 * tap}px) rotate(-18deg) scale(${1 - 0.06 * tap})`;
+}
+
+window.renderAt = function (t) {
+  const si = sceneAt(t), sc = TL.scenes[si], ts = t - sc.start;
+  drawBg(t, si, ts);
+  const punch = si > 0 ? 0.045 * Math.exp(-ts / 0.11) : 0;
+  const zoom = 1 + 0.03 * clamp(ts / Math.max(1, sc.end - sc.start)) + punch;
+  document.getElementById('content').style.transform = `scale(${zoom})`;
+  emojiEls.forEach((el, i) => {
+    const s = TL.scenes[i];
+    if (t < s.start - 0.01 || t > s.end + 0.02) { el.style.opacity = 0; return; }
+    const tt = t - s.start, p = clamp(tt / 0.42);
+    let scale = easeOutBack(p), op = clamp(p * 3);
+    const rot = (1 - easeOutCubic(p)) * -14 + Math.sin(tt * 1.5) * 3.2;
+    const bob = Math.sin(tt * 2.1) * 14;
+    scale *= 1 + 0.025 * Math.sin(tt * 2.8);
+    const q = clamp((t - (s.end - 0.16)) / 0.16);
+    if (i < TL.scenes.length - 1) { scale *= 1 - 0.55 * q; op *= 1 - q; }
+    const size = (s.big || s.kind === 'outro') ? 0.8 : 1;
+    el.style.top = (emojiY(s) - 240) + 'px';
+    el.style.opacity = op;
+    el.style.transform = `translateY(${bob}px) rotate(${rot}deg) scale(${scale * size})`;
+  });
+  renderBig(t, si, ts);
+  renderOutro(t, si, ts);
+  renderCaption(t, si);
+  document.querySelector('#progress div').style.width = (100 * clamp(t / TL.duration)) + '%';
+};
+</script>
+</body>
+</html>

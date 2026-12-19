@@ -1,0 +1,70 @@
+# Türkçe "İlginç Bilgiler" YouTube Shorts
+
+Her gün bir ilginç bilgiyi 30-45 saniyelik dikey videoya (1080x1920) çevirip YouTube'a yükler.
+
+- **Ses:** Microsoft'un doğal Türkçe sesi (varsayılan `tr-TR-EmelNeural`, kelime kelime zamanlamalı).
+  Bu ses resmi bir API değil, Edge tarayıcısının sesli okuma hizmetini kullanır; çalışmazsa video
+  otomatik olarak yedek açık kaynak sesle (Piper "fettah", CC0) üretilir.
+- **Görüntü:** Animasyonlu arka plan, 3D emoji görseller (Microsoft Fluent Emoji, MIT lisansı),
+  büyük sayı kartları, sarı vurgulu kalın altyazılar, "Takip et" kapanışı.
+- **Müzik ve efektler:** Kodla üretilir, telif sorunu yoktur.
+
+## Kullanım
+
+```bash
+bash bootstrap.sh                                   # yeni makinede bir kez
+python3 make_short.py facts/002-ahtapot.json --check    # dosyayı ve emojileri kontrol et
+python3 make_short.py facts/002-ahtapot.json            # videoyu üret -> out/002-ahtapot/
+python3 gunluk.py durum                             # kaç bilgi kaldı
+python3 gunluk.py hazirla                           # sıradaki bilgiyi üret, geçici linke koy
+python3 gunluk.py bitir 002-ahtapot <video_id>      # yüklendi olarak kaydet
+```
+
+Sesi değiştirmek için: `--voice tr-TR-AhmetNeural`.
+
+## Günlük akış
+
+1. `gunluk.py hazirla`: `published.json` içinde olmayan ilk bilgiyi seçer, videoyu üretir, videoyu
+   GitHub'daki geçici `video-temp` dalına koyar ve herkese açık linki yazar.
+2. Windsor.ai YouTube bağlantısı, `upload_video` ile o linkten videoyu herkese açık olarak yükler.
+3. `gunluk.py bitir`: yüklemeyi `published.json`'a yazar, geçici dalı siler, değişiklikleri gönderir.
+
+## Yeni bilgi yazma kuralları
+
+Her bilgi `facts/NNN-kisa-ad.json` dosyasıdır (sıra numarası dosya adıyla belirlenir).
+
+```json
+{
+  "id": "016-ornek",                 // dosya adıyla aynı
+  "theme": "space",                  // festive, space, ocean, nature, history, science, warm
+  "kicker": "🚀 UZAY",               // üstteki küçük etiket
+  "title": "Kısa, Merak Uyandıran Başlık! 🪐 #shorts",   // en fazla 100 karakter, < > yok
+  "scenes": [
+    {"text": "İlk sahne: tek cümlelik, şaşırtıcı iddia!", "emoji": "Ringed planet"},
+    {"text": "Açıklama cümlesi.", "emoji": "Sun", "big": "243 GÜN", "small": "kısa etiket"}
+  ],
+  "description": "1-3 cümlelik özet.",
+  "tags": ["..."], "hashtags": ["#shorts", "..."],
+  "sources": ["Güvenilir kaynak adı"]
+}
+```
+
+- **Doğruluk her şeyden önce gelir.** Sadece ansiklopedilerde, NASA/NOAA/UNESCO, bakanlık ya da
+  müze sitelerinde yer alan, iyi bilinen bilgileri kullan. Tartışmalı ya da "efsane" niteliğindeki
+  iddiaları kullanma; emin olmadığın sayıyı "yaklaşık" de ya da hiç kullanma.
+- Toplam 55-90 kelime, 5-8 sahne. Her sahne bir ya da iki kısa cümle. İlk sahne en çarpıcı iddia.
+- Kapanış ("takip et") sahnesi otomatik eklenir, yazma.
+- Doğal, akıcı, konuşma dilinde Türkçe yaz. Sayılar rakamla yazılabilir (ses doğru okur),
+  sıra sayılarını yazıyla yaz ("on altıncı yüzyıl").
+- `emoji`: Microsoft Fluent Emoji adı (İngilizce, ör. "Octopus", "Classical building") ya da
+  emoji karakteri. `--check` her emojiyi doğrular; "YOK" görürsen başka bir ad seç
+  (`assets/fluent3d.txt` tam listedir).
+- `big`/`small`: isteğe bağlı büyük kart. Sayı varsa ekranda sayarak büyür (yıllar sayılmaz).
+- Konuları çeşitlendir (uzay, hayvanlar, tarih, Türkiye, bilim, yiyecek) ve daha önce
+  yüklenenleri (`published.json`) tekrarlama.
+
+## Lisanslar
+
+- Emoji görselleri: [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT)
+- Yazı tipi: Montserrat (SIL Open Font License)
+- Yedek ses: Piper "fettah" (veri seti CC0), [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) ile
