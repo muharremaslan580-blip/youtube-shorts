@@ -16,7 +16,7 @@ bash bootstrap.sh                                   # yeni makinede bir kez
 python3 make_short.py facts/002-ahtapot.json --check    # dosyayı ve emojileri kontrol et
 python3 make_short.py facts/002-ahtapot.json            # videoyu üret -> out/002-ahtapot/
 python3 gunluk.py durum                             # kaç bilgi kaldı
-python3 gunluk.py hazirla                           # sıradaki bilgiyi üret, geçici linke koy
+python3 gunluk.py hazirla                           # sıradaki bilgiyi üret, linke koy
 python3 gunluk.py bitir 002-ahtapot <video_id>      # yüklendi olarak kaydet
 ```
 
@@ -24,10 +24,16 @@ Sesi değiştirmek için: `--voice tr-TR-AhmetNeural`.
 
 ## Günlük akış
 
+Her akşam 21:37'de (İstanbul) otomatik çalışır:
+
 1. `gunluk.py hazirla`: `published.json` içinde olmayan ilk bilgiyi seçer, videoyu üretir, videoyu
-   GitHub'daki geçici `video-temp` dalına koyar ve herkese açık linki yazar.
+   GitHub'daki `video/<id>` dalına koyar ve herkese açık linki yazar. O gün zaten yükleme yapıldıysa
+   4 koduyla, bilgi kalmadıysa 3 koduyla çıkar.
 2. Windsor.ai YouTube bağlantısı, `upload_video` ile o linkten videoyu herkese açık olarak yükler.
-3. `gunluk.py bitir`: yüklemeyi `published.json`'a yazar, geçici dalı siler, değişiklikleri gönderir.
+3. `gunluk.py bitir`: yüklemeyi `published.json`'a yazar ve GitHub'a gönderir.
+
+Video dalları silinmez (bu bulut ortamında dal silme izni yok); yer açmak istenirse GitHub'daki
+Branches sayfasından elle silinebilir. Microsoft sesi alınamazsa o gün video üretilmez.
 
 ## Yeni bilgi yazma kuralları
 

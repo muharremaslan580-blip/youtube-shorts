@@ -2,13 +2,18 @@
 """Günlük yayın yardımcısı.
 
     python3 gunluk.py durum                 # kaç bilgi kaldı, son yüklenenler
-    python3 gunluk.py hazirla [--yeniden]   # sıradaki bilgiyi seç, videoyu üret, geçici linke koy
-    python3 gunluk.py bitir <id> <youtube_video_id>   # kaydı yaz, geçici videoyu sil, GitHub'a gönder
+    python3 gunluk.py hazirla [--yeniden] [--zorla]   # sıradaki bilgiyi seç, videoyu üret, linke koy
+    python3 gunluk.py bitir <id> <youtube_video_id>   # kaydı yaz, GitHub'a gönder
 
 `hazirla` son satırda YouTube'a yükleme için gereken her şeyi JSON olarak yazar
 (video_url, title, description, tags, category_id, made_for_kids, privacy_status).
 Video daha önce üretilmişse onu kullanır; `--yeniden` ile baştan üretir.
 Bilgi kalmadıysa 3 koduyla çıkar: o zaman facts/ klasörüne yeni bir bilgi yazılmalı.
+Bugün (İstanbul saatiyle) zaten video yüklendiyse 4 koduyla çıkar (`--zorla` ile yine de hazırlar).
+Microsoft sesi alınamazsa video üretilmez (yedek ses kullanılmaz), ertesi gün yeniden denenir.
+
+Videolar GitHub'da `video/<id>` dallarında durur: bu bulut ortamında dal silme ve zorla gönderme
+izni olmadığı için dallar silinmez. İstenirse GitHub'daki Branches sayfasından elle silinebilir.
 """
 import datetime
 import glob
@@ -20,10 +25,16 @@ import shutil
 import subprocess
 import sys
 import time
+from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PUBLISHED = os.path.join(ROOT, "published.json")
-TEMP_BRANCH = "video-temp"
+VIDEO_BRANCH = "video/"
+TZ = ZoneInfo("Europe/Istanbul")
+
+
+def today():
+    return datetime.datetime.now(TZ).date().isoformat()
 
 
 def git(*args, check=True):
@@ -83,14 +94,23 @@ def ensure_deps():
         subprocess.run(["bash", os.path.join(ROOT, "bootstrap.sh")], check=True)
 
 
-def push_temp_video(path):
-    """Videoyu, çalışma klasörüne dokunmadan tek dosyalık geçici bir dala koyar; raw linkini döndürür."""
+def push_video(path):
+    """Videoyu, çalışma klasörüne dokunmadan tek dosyalık bir dala koyar; değişmez raw linkini döndürür."""
     name = os.path.basename(path)
+    fid = os.path.splitext(name)[0]
     blob = git("hash-object", "-w", path)
     tree = subprocess.run(["git", "-C", ROOT, "mktree"], input=f"100644 blob {blob}\t{name}\n",
                           capture_output=True, text=True, check=True).stdout.strip()
-    commit = git("commit-tree", tree, "-m", f"geçici video: {name}")
-    git_push("-f", "origin", f"{commit}:refs/heads/{TEMP_BRANCH}")
+    # Tarih dosyadan alınır: aynı video tekrar gönderilirse aynı commit çıkar, push boşa gider.
+    stamp = f"{int(os.path.getmtime(path))} +0000"
+    env = dict(os.environ, GIT_AUTHOR_DATE=stamp, GIT_COMMITTER_DATE=stamp)
+    commit = subprocess.run(["git", "-C", ROOT, "commit-tree", tree, "-m", f"video: {name}"],
+                            capture_output=True, text=True, check=True, env=env).stdout.strip()
+    branch = VIDEO_BRANCH + fid
+    remote = git("ls-remote", "origin", f"refs/heads/{branch}").split("\t")[0]
+    if remote and remote != commit:  # video yeniden üretilmiş: yeni dal aç (eskisi silinemiyor)
+        branch = f"{branch}-{commit[:7]}"
+    git_push("origin", f"{commit}:refs/heads/{branch}")
     owner, repo = owner_repo()
     url = f"https://raw.githubusercontent.com/{owner}/{repo}/{commit}/{name}"
     for _ in range(10):  # raw sunucusunun dosyayı görmesini bekle
@@ -99,7 +119,7 @@ def push_temp_video(path):
         if r.stdout.startswith("200"):
             return url
         time.sleep(3)
-    raise SystemExit(f"geçici video linkine ulaşılamadı: {url}")
+    raise SystemExit(f"video linkine ulaşılamadı: {url}")
 
 
 def cmd_durum():
@@ -113,7 +133,11 @@ def cmd_durum():
         print("sıradaki:", os.path.basename(left[0]))
 
 
-def cmd_hazirla(yeniden=False):
+def cmd_hazirla(yeniden=False, zorla=False):
+    pub = load_published()
+    if pub and pub[-1].get("date") == today() and not zorla:
+        print(f"BUGÜN ZATEN YÜKLENDİ: {pub[-1]['fact_id']} ({pub[-1].get('url', '')})")
+        sys.exit(4)
     fid, path = next_fact()
     if not fid:
         print("BİLGİ BİTTİ: facts/ klasörüne yeni bir bilgi dosyası yazılmalı (README'deki kurallarla).")
@@ -127,10 +151,10 @@ def cmd_hazirla(yeniden=False):
         print("daha önce üretilmiş video kullanılıyor", flush=True)
     else:
         ensure_deps()
-        subprocess.run([sys.executable, os.path.join(ROOT, "make_short.py"), path], check=True)
+        subprocess.run([sys.executable, os.path.join(ROOT, "make_short.py"), path, "--no-fallback"], check=True)
     with open(meta_path, encoding="utf-8") as f:
         meta = json.load(f)
-    url = push_temp_video(video)
+    url = push_video(video)
     out = {"fact_id": fid, "video_url": url, "title": meta["title"], "description": meta["description"],
            "tags": meta["tags"], "category_id": meta["category_id"], "made_for_kids": meta["made_for_kids"],
            "privacy_status": "public", "duration": meta["duration"]}
@@ -141,12 +165,11 @@ def cmd_bitir(fid, video_id):
     pub = load_published()
     if not any(p["fact_id"] == fid for p in pub):
         pub.append({"fact_id": fid, "video_id": video_id, "url": f"https://youtube.com/shorts/{video_id}",
-                    "date": datetime.date.today().isoformat()})
+                    "date": today()})
         with open(PUBLISHED, "w", encoding="utf-8") as f:
             json.dump(pub, f, ensure_ascii=False, indent=1)
             f.write("\n")
-    subprocess.run(["git", "-C", ROOT, "push", "-q", "origin", "--delete", TEMP_BRANCH], capture_output=True)
-    git("prune", "--expire=now")  # geçici videonun yerel kopyası da gitsin
+    git("prune", "--expire=now")  # GitHub'a giden videonun yerel git kopyası yer kaplamasın
     git("add", "published.json", "facts")
     if git("diff", "--cached", "--name-only"):
         msg = f"Yayınlandı: {fid}"
@@ -163,7 +186,7 @@ if __name__ == "__main__":
     if cmd == "durum":
         cmd_durum()
     elif cmd == "hazirla":
-        cmd_hazirla(yeniden="--yeniden" in sys.argv[2:])
+        cmd_hazirla(yeniden="--yeniden" in sys.argv[2:], zorla="--zorla" in sys.argv[2:])
     elif cmd == "bitir" and len(sys.argv) == 4:
         cmd_bitir(sys.argv[2], sys.argv[3])
     else:
