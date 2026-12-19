@@ -1,0 +1,63 @@
+{
+  "id": "005-kola-kuyusu",
+  "theme": "science",
+  "kicker": "🔍 GİZEM",
+  "title": "İnsanlığın Kazdığı En Derin Delik! 🕳️ #shorts",
+  "scenes": [
+    {
+      "text": "İnsanlığın kazdığı en derin delik 12 kilometreden derin!",
+      "emoji": "Hole"
+    },
+    {
+      "text": "Sovyetler Birliği 1970'te Rusya'nın kuzeyindeki Kola Yarımadası'nda kazmaya başladı.",
+      "emoji": "Snow-capped mountain"
+    },
+    {
+      "text": "Kuyu 1989'da 12.262 metreye ulaştı. Bu, okyanusun en derin noktasından bile derin.",
+      "emoji": "Hole",
+      "big": "12.262 m",
+      "small": "Kola Kuyusu"
+    },
+    {
+      "text": "Ama deliğin genişliği sadece 23 santim, yani bir tabak kadar.",
+      "emoji": "Fork and knife with plate"
+    },
+    {
+      "text": "Dipte sıcaklık 180 dereceyi buldu. Bilim insanları 100 derece bekliyordu.",
+      "emoji": "Fire",
+      "big": "180 °C",
+      "small": "kuyunun dibi"
+    },
+    {
+      "text": "Bu sıcaklıkta kazmaya devam etmek imkânsızlaştı ve proje durduruldu.",
+      "emoji": "Thinking face"
+    },
+    {
+      "text": "Bugün dünyanın en derin deliği paslı bir metal kapakla kapalı duruyor.",
+      "emoji": "Locked"
+    }
+  ],
+  "description": "Kola Süper Derin Kuyusu, Sovyetler Birliği'nin 1970'te başlattığı bir bilim projesiydi. 1989'da 12.262 metreye ulaşarak insan yapımı en derin delik oldu. Sadece 23 cm genişliğindeki kuyunun dibinde sıcaklık beklenen 100 °C yerine yaklaşık 180 °C'ye çıktı ve kazı 1990'larda durduruldu.",
+  "tags": [
+    "kola kuyusu",
+    "en derin delik",
+    "rusya",
+    "jeoloji",
+    "gizem",
+    "bilim",
+    "ilginç bilgiler",
+    "bunu biliyor muydun",
+    "shorts"
+  ],
+  "hashtags": [
+    "#shorts",
+    "#gizem",
+    "#bilim",
+    "#ilginçbilgiler",
+    "#bunubiliyormuydun"
+  ],
+  "sources": [
+    "Scientific American: How Deep Is the Deepest Hole in the World?",
+    "Wikipedia: Kola Superdeep Borehole"
+  ]
+}

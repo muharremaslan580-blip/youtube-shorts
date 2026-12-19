@@ -1,0 +1,59 @@
+{
+  "id": "010-mariana",
+  "theme": "ocean",
+  "kicker": "🌊 OKYANUS",
+  "title": "Okyanusun Dibine Everest Bile Sığar! 🏔️ #shorts",
+  "scenes": [
+    {
+      "text": "Everest'i okyanusun en derin yerine koysan, zirvesi suyun yaklaşık 2 kilometre altında kalır!",
+      "emoji": "Snow-capped mountain"
+    },
+    {
+      "text": "Burası Pasifik'teki Mariana Çukuru'nun en derin noktası.",
+      "emoji": "Water wave"
+    },
+    {
+      "text": "Derinliği yaklaşık 11 kilometre. Everest'in yüksekliği ise 8.849 metre.",
+      "emoji": "Water wave",
+      "big": "11 KM",
+      "small": "yaklaşık derinlik"
+    },
+    {
+      "text": "Orada su basıncı, deniz seviyesindekinin 1.000 katından fazla.",
+      "emoji": "Diving mask",
+      "big": "1.000 KAT",
+      "small": "su basıncı"
+    },
+    {
+      "text": "Yani her santimetrekareye 1 tondan fazla ağırlık biniyor.",
+      "emoji": "Exploding head"
+    },
+    {
+      "text": "İnsanlar oraya ilk kez 1960'ta, özel bir dalış aracıyla inebildi.",
+      "emoji": "Anchor"
+    }
+  ],
+  "description": "Mariana Çukuru'ndaki Challenger Derinliği yaklaşık 11 km derinliğindedir; 8.849 metrelik Everest oraya konsa zirvesi suyun yaklaşık 2 km altında kalırdı. Dipteki basınç deniz seviyesinin 1.000 katından fazladır. İlk insanlı dalış 1960'ta Trieste aracıyla yapıldı.",
+  "tags": [
+    "mariana çukuru",
+    "everest",
+    "okyanus",
+    "derin deniz",
+    "basınç",
+    "deniz",
+    "ilginç bilgiler",
+    "bunu biliyor muydun",
+    "shorts"
+  ],
+  "hashtags": [
+    "#shorts",
+    "#okyanus",
+    "#mariana",
+    "#ilginçbilgiler",
+    "#bunubiliyormuydun"
+  ],
+  "sources": [
+    "NOAA Ocean Service: How deep is the ocean?",
+    "Encyclopaedia Britannica: Mariana Trench"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "007-voynich",
+  "theme": "space",
+  "kicker": "🔍 GİZEM",
+  "title": "600 Yıldır Kimsenin Okuyamadığı Kitap! 📜 #shorts",
+  "scenes": [
+    {
+      "text": "Yaklaşık 600 yıldır kimsenin okuyamadığı bir kitap var!",
+      "emoji": "Closed book"
+    },
+    {
+      "text": "Adı Voynich El Yazması. Sayfaları on beşinci yüzyılın başlarından kalma.",
+      "emoji": "Scroll"
+    },
+    {
+      "text": "Yaklaşık 240 sayfası, dünyada başka hiçbir yerde görülmeyen bir yazıyla dolu.",
+      "emoji": "Writing hand",
+      "big": "240 SAYFA",
+      "small": "bilinmeyen yazı"
+    },
+    {
+      "text": "Çizimlerdeki bitkilerin çoğu, bilinen hiçbir bitkiye benzemiyor.",
+      "emoji": "Herb"
+    },
+    {
+      "text": "Dünyanın en ünlü şifre çözücüleri bile denedi ama kimse çözemedi.",
+      "emoji": "Magnifying glass tilted left"
+    },
+    {
+      "text": "Kitap bugün ABD'deki Yale Üniversitesi'nde saklanıyor ve tamamı internette yayında.",
+      "emoji": "Classical building"
+    },
+    {
+      "text": "Belki de onu çözecek kişi sensin!",
+      "emoji": "Thinking face"
+    }
+  ],
+  "description": "Voynich El Yazması'nın parşömeni radyokarbon yöntemiyle 1404-1438 yıllarına tarihlendi. Yaklaşık 240 sayfalık kitap, bilinmeyen bir yazı ve tanımlanamayan bitki çizimleriyle dolu; bugüne kadar kimse çözemedi. Kitap, Yale Üniversitesi Beinecke Kütüphanesi'nde saklanıyor.",
+  "tags": [
+    "voynich",
+    "el yazması",
+    "şifre",
+    "gizem",
+    "çözülemeyen gizemler",
+    "tarih",
+    "ilginç bilgiler",
+    "bunu biliyor muydun",
+    "shorts"
+  ],
+  "hashtags": [
+    "#shorts",
+    "#gizem",
+    "#voynich",
+    "#ilginçbilgiler",
+    "#bunubiliyormuydun"
+  ],
+  "sources": [
+    "Yale Beinecke Library: Voynich Manuscript (MS 408)",
+    "University of Arizona: Voynich manuscript radiocarbon dating (2011)"
+  ]
+}
