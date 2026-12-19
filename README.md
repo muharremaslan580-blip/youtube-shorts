@@ -64,7 +64,8 @@ Her bilgi `facts/NNN-kisa-ad.json` dosyasıdır (sıra numarası dosya adıyla b
   sıra sayılarını yazıyla yaz ("on altıncı yüzyıl").
 - `emoji`: Microsoft Fluent Emoji adı (İngilizce, ör. "Octopus", "Classical building") ya da
   emoji karakteri. `--check` her emojiyi doğrular; "YOK" görürsen başka bir ad seç
-  (`assets/fluent3d.txt` tam listedir).
+  (`assets/fluent3d.txt` tam listedir). Fluent görseli anlatımla çelişirse (ör. 3D futbol
+  topu mavi-beyaz) depodaki kendi PNG'ni ver: `"emoji": "assets/custom/soccer_ball_bw.png"`.
 - `big`/`small`: isteğe bağlı büyük kart. Sayı varsa ekranda sayarak büyür (yıllar sayılmaz).
 - Konuları çeşitlendir (uzay, hayvanlar, tarih, Türkiye, bilim, yiyecek) ve daha önce
   yüklenenleri (`published.json`) tekrarlama.

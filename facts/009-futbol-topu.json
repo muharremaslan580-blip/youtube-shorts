@@ -6,7 +6,7 @@
   "scenes": [
     {
       "text": "Futbol topunun siyah beyaz olmasının sebebi televizyon!",
-      "emoji": "Soccer ball"
+      "emoji": "assets/custom/soccer_ball_bw.png"
     },
     {
       "text": "1970 Dünya Kupası'nı milyonlarca kişi televizyondan izledi ama çoğu evde televizyon siyah beyazdı.",
@@ -18,20 +18,20 @@
     },
     {
       "text": "Adidas da 12 siyah, 20 beyaz parçalı Telstar topunu yaptı.",
-      "emoji": "Soccer ball",
+      "emoji": "assets/custom/soccer_ball_bw.png",
       "big": "32 PARÇA",
       "small": "12 siyah + 20 beyaz"
     },
     {
-      "text": "Topun adı, televizyon yıldızı sözünden geliyor.",
+      "text": "Adidas'a göre topun adı da televizyon yıldızı sözünden geliyor.",
       "emoji": "Glowing star"
     },
     {
-      "text": "Bu desen o kadar sevildi ki futbol topu emojisi bile hâlâ siyah beyaz!",
+      "text": "Bu desen o kadar sevildi ki çoğu telefonda futbol topu emojisi bile hâlâ siyah beyaz!",
       "emoji": "Exploding head"
     }
   ],
-  "description": "Adidas'ın 1970 Dünya Kupası için ürettiği Telstar, 12 siyah beşgen ve 20 beyaz altıgenden oluşuyordu. Bu yüksek kontrastlı desen, topun siyah-beyaz televizyonlarda daha kolay görünmesi için seçildi; adı da 'televizyon yıldızı'ndan geliyor.",
+  "description": "Adidas'ın 1970 Dünya Kupası için ürettiği Telstar, 12 siyah beşgen ve 20 beyaz altıgenden oluşuyordu. Bu yüksek kontrastlı desen, topun siyah-beyaz televizyonlarda daha kolay görünmesi için seçildi; Adidas'a göre adı da 'televizyon yıldızı'ndan geliyor.",
   "tags": [
     "futbol topu",
     "telstar",

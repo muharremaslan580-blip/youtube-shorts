@@ -282,7 +282,19 @@ def emoji_path(spec):
     return p
 
 
+def custom_path(spec):
+    """Kendi görselimiz (ör. assets/custom/soccer_ball_bw.png): depo içindeki bir PNG yolu."""
+    s = spec.strip()
+    if not s.lower().endswith(".png"):
+        return None
+    p = os.path.normpath(os.path.join(ROOT, s))
+    return p if p.startswith(ROOT + os.sep) and os.path.isfile(p) else None
+
+
 def resolve_emoji(spec, download=True):
+    c = custom_path(spec)
+    if c:
+        return c
     p = emoji_path(spec)
     if not p:
         log(f"   ! emoji bulunamadı: {spec!r} (yerine ampul kullanılacak)")
@@ -588,7 +600,8 @@ def main():
     if a.check:
         ok = True
         for sc in fact["scenes"]:
-            p = emoji_path(sc.get("emoji", "light bulb"))
+            spec = sc.get("emoji", "light bulb")
+            p = custom_path(spec) or emoji_path(spec)
             ok &= bool(p)
             log(("   ok  " if p else "   YOK ") + f"{sc.get('emoji')!r:28} {sc['text'][:70]}")
         words = sum(len(s["text"].split()) for s in fact["scenes"])
