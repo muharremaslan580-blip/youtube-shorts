@@ -27,13 +27,13 @@ Sesi değiştirmek için: `--voice tr-TR-AhmetNeural`.
 Her akşam 21:37'de (İstanbul) otomatik çalışır:
 
 1. `gunluk.py hazirla`: `published.json` içinde olmayan ilk bilgiyi seçer, videoyu üretir, videoyu
-   GitHub'daki `video/<id>` dalına koyar ve herkese açık linki yazar. O gün zaten yükleme yapıldıysa
-   4 koduyla, bilgi kalmadıysa 3 koduyla çıkar.
+   GitHub'daki geçici `video-temp` dalına (üzerine yazarak) koyar ve herkese açık linki yazar. O gün
+   zaten yükleme yapıldıysa 4 koduyla, bilgi kalmadıysa 3 koduyla çıkar.
 2. Windsor.ai YouTube bağlantısı, `upload_video` ile o linkten videoyu herkese açık olarak yükler.
 3. `gunluk.py bitir`: yüklemeyi `published.json`'a yazar ve GitHub'a gönderir.
 
-Video dalları silinmez (bu bulut ortamında dal silme izni yok); yer açmak istenirse GitHub'daki
-Branches sayfasından elle silinebilir. Microsoft sesi alınamazsa o gün video üretilmez.
+Eski videolar GitHub'da birikmez: geçici dal her gün yeni videoyla üzerine yazılır. Microsoft sesi
+alınamazsa edge-tts güncellenip bir kez daha denenir; yine olmazsa o gün video üretilmez.
 
 ## Yeni bilgi yazma kuralları
 

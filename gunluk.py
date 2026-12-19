@@ -10,10 +10,11 @@
 Video daha önce üretilmişse onu kullanır; `--yeniden` ile baştan üretir.
 Bilgi kalmadıysa 3 koduyla çıkar: o zaman facts/ klasörüne yeni bir bilgi yazılmalı.
 Bugün (İstanbul saatiyle) zaten video yüklendiyse 4 koduyla çıkar (`--zorla` ile yine de hazırlar).
-Microsoft sesi alınamazsa video üretilmez (yedek ses kullanılmaz), ertesi gün yeniden denenir.
+Microsoft sesi alınamazsa edge-tts güncellenip bir kez daha denenir; yine olmazsa video üretilmez
+(yedek ses kullanılmaz), ertesi gün yeniden denenir.
 
-Videolar GitHub'da `video/<id>` dallarında durur: bu bulut ortamında dal silme ve zorla gönderme
-izni olmadığı için dallar silinmez. İstenirse GitHub'daki Branches sayfasından elle silinebilir.
+Video, GitHub'daki tek bir `video-temp` dalına her gün üzerine yazılarak konur; eski videolar
+dalda birikmez (bu ortamda dal silme izni yok, üzerine yazma var).
 """
 import datetime
 import glob
@@ -29,7 +30,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PUBLISHED = os.path.join(ROOT, "published.json")
-VIDEO_BRANCH = "video/"
+TEMP_BRANCH = "video-temp"
 TZ = ZoneInfo("Europe/Istanbul")
 
 
@@ -95,9 +96,8 @@ def ensure_deps():
 
 
 def push_video(path):
-    """Videoyu, çalışma klasörüne dokunmadan tek dosyalık bir dala koyar; değişmez raw linkini döndürür."""
+    """Videoyu tek dosyalık geçici dala koyar (üzerine yazarak); değişmez raw linkini döndürür."""
     name = os.path.basename(path)
-    fid = os.path.splitext(name)[0]
     blob = git("hash-object", "-w", path)
     tree = subprocess.run(["git", "-C", ROOT, "mktree"], input=f"100644 blob {blob}\t{name}\n",
                           capture_output=True, text=True, check=True).stdout.strip()
@@ -106,11 +106,7 @@ def push_video(path):
     env = dict(os.environ, GIT_AUTHOR_DATE=stamp, GIT_COMMITTER_DATE=stamp)
     commit = subprocess.run(["git", "-C", ROOT, "commit-tree", tree, "-m", f"video: {name}"],
                             capture_output=True, text=True, check=True, env=env).stdout.strip()
-    branch = VIDEO_BRANCH + fid
-    remote = git("ls-remote", "origin", f"refs/heads/{branch}").split("\t")[0]
-    if remote and remote != commit:  # video yeniden üretilmiş: yeni dal aç (eskisi silinemiyor)
-        branch = f"{branch}-{commit[:7]}"
-    git_push("origin", f"{commit}:refs/heads/{branch}")
+    git_push("-f", "origin", f"{commit}:refs/heads/{TEMP_BRANCH}")
     owner, repo = owner_repo()
     url = f"https://raw.githubusercontent.com/{owner}/{repo}/{commit}/{name}"
     for _ in range(10):  # raw sunucusunun dosyayı görmesini bekle
@@ -151,7 +147,12 @@ def cmd_hazirla(yeniden=False, zorla=False):
         print("daha önce üretilmiş video kullanılıyor", flush=True)
     else:
         ensure_deps()
-        subprocess.run([sys.executable, os.path.join(ROOT, "make_short.py"), path, "--no-fallback"], check=True)
+        cmd = [sys.executable, os.path.join(ROOT, "make_short.py"), path, "--no-fallback"]
+        if subprocess.run(cmd).returncode != 0:
+            # Microsoft sesi bazen kütüphanenin yeni sürümünü ister: güncelleyip bir kez daha dene.
+            print("üretim başarısız; edge-tts güncellenip yeniden deneniyor", flush=True)
+            subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-U", "edge-tts"])
+            subprocess.run(cmd, check=True)
     with open(meta_path, encoding="utf-8") as f:
         meta = json.load(f)
     url = push_video(video)
