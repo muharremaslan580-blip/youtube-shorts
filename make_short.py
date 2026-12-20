@@ -604,6 +604,10 @@ def main():
             p = custom_path(spec) or emoji_path(spec)
             ok &= bool(p)
             log(("   ok  " if p else "   YOK ") + f"{sc.get('emoji')!r:28} {sc['text'][:70]}")
+            if re.search(r"\d\.(?=\s|$)", sc["text"]):
+                ok = False
+                log("   NOKTA sayıdan sonra nokta var: ses sıra sayısı okur (\"Yıl 1941.\" = bin dokuz yüz kırk birinci)."
+                    " Virgül kullan: \"Yıl 1941, ...\"")
         words = sum(len(s["text"].split()) for s in fact["scenes"])
         log(f"   {len(fact['scenes'])} sahne, {words} kelime (~{words / 2.3:.0f} sn), başlık {len(fact['title'])} karakter")
         sys.exit(0 if ok else 1)

@@ -14,6 +14,7 @@ Her gün bir ilginç bilgiyi 30-45 saniyelik dikey videoya (1080x1920) çevirip 
 ```bash
 bash bootstrap.sh                                   # yeni makinede bir kez
 python3 make_short.py facts/002-ahtapot.json --check    # dosyayı ve emojileri kontrol et
+python3 dinle.py facts/002-ahtapot.json                 # seslendirmeyi Whisper'a dinletip kontrol et
 python3 make_short.py facts/002-ahtapot.json            # videoyu üret -> out/002-ahtapot/
 python3 gunluk.py durum                             # kaç bilgi kaldı
 python3 gunluk.py hazirla                           # sıradaki bilgiyi üret, linke koy
@@ -69,6 +70,14 @@ Her bilgi `facts/NNN-kisa-ad.json` dosyasıdır (sıra numarası dosya adıyla b
 - Kapanış ("takip et") sahnesi otomatik eklenir, yazma.
 - Doğal, akıcı, konuşma dilinde Türkçe yaz. Sayılar rakamla yazılabilir (ses doğru okur),
   sıra sayılarını yazıyla yaz ("on altıncı yüzyıl").
+- **Sayıdan sonra nokta koyma.** Ses bunu sıra sayısı okur: "Yıl 1941." → "bin dokuz yüz kırk
+  birinci". "Yıl 1941, Beşiktaş..." yaz. `--check` bunu yakalar. Skorları yazıyla yaz ("bir sıfır").
+- Yabancı kelime ve zor ses dizilerinden kaçın. Emel bazı kelimeleri bozuyor: "Audace" → "odacı",
+  "padişah" → "fadişah", "rakip" → "rekip", "Kartal lakabı" → "kartallığa kabı". Böyle yerlerde
+  cümleyi değiştir ("Beşiktaş'a neden Kara Kartal denir?" net okunuyor).
+- **Yazdıktan sonra dinlet:** `python3 dinle.py facts/<dosya>.json`. Her sahneyi Emel'e okutup
+  Whisper'a dinletir ve farklı duyulan kelimeleri listeler. Yazım farklarını ("klübün", "fener
+  bahçe") geç, anlamı değişen kelime varsa cümleyi değiştirip tekrar dinlet.
 - `emoji`: Microsoft Fluent Emoji adı (İngilizce, ör. "Octopus", "Classical building") ya da
   emoji karakteri. `--check` her emojiyi doğrular; "YOK" görürsen başka bir ad seç
   (`assets/fluent3d.txt` tam listedir). Fluent görseli anlatımla çelişirse (ör. 3D futbol
