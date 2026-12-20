@@ -93,6 +93,9 @@ Her bilgi `facts/NNN-kisa-ad.json` dosyasıdır (sıra numarası dosya adıyla b
 - `big`/`small`: isteğe bağlı büyük kart. Sayı varsa ekranda sayarak büyür (yıllar sayılmaz).
 - Konuları çeşitlendir (uzay, hayvanlar, tarih, Türkiye, bilim, yiyecek) ve daha önce
   yüklenenleri (`published.json`) tekrarlama.
+- Hashtag: konunun ana hashtag'ini başlığa da koy ("... 🦅 #beşiktaş #karakartal #shorts").
+  Açıklamada Türkçe karakterli ve karaktersiz hâli birlikte olsun (#beşiktaş #besiktas), lakapları
+  da ekle (#karakartal, #cimbom). 6-8 hashtag yeter; 60'ı geçerse YouTube hepsini yok sayar.
 
 ## Lisanslar
 
