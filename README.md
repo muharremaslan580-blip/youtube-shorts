@@ -72,6 +72,10 @@ Her bilgi `facts/NNN-kisa-ad.json` dosyasıdır (sıra numarası dosya adıyla b
   sıra sayılarını yazıyla yaz ("on altıncı yüzyıl").
 - **Sayıdan sonra nokta koyma.** Ses bunu sıra sayısı okur: "Yıl 1941." → "bin dokuz yüz kırk
   birinci". "Yıl 1941, Beşiktaş..." yaz. `--check` bunu yakalar. Skorları yazıyla yaz ("bir sıfır").
+- Binlik noktalı sayının hemen ardından virgül gelirse ses "nokta" okur: "yaklaşık 6.000, ..." →
+  "altı nokta sıfır sıfır sıfır". "6 bin" yaz (`--check` yakalar).
+- Sahne "P" ile başlarsa ilk ses bazen zayıf çıkıyor ("Paketin" → "faketin", "Pembe" → "hem be"). Başa bir
+  kelime ekle: "Ve paketin...", "Bu pembe renk...".
 - Yabancı kelime ve zor ses dizilerinden kaçın. Emel bazı kelimeleri bozuyor: "Audace" → "odacı",
   "padişah" → "fadişah", "rakip" → "rekip", "Kartal lakabı" → "kartallığa kabı". Böyle yerlerde
   cümleyi değiştir ("Beşiktaş'a neden Kara Kartal denir?" net okunuyor).

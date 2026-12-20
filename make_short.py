@@ -608,6 +608,10 @@ def main():
                 ok = False
                 log("   NOKTA sayıdan sonra nokta var: ses sıra sayısı okur (\"Yıl 1941.\" = bin dokuz yüz kırk birinci)."
                     " Virgül kullan: \"Yıl 1941, ...\"")
+            if re.search(r"\d\.\d{3}(?=[,;:!?])", sc["text"]):
+                ok = False
+                log("   NOKTA binlik noktalı sayıdan hemen sonra noktalama var: ses \"nokta\" diye okur"
+                    " (\"6.000,\" = altı nokta sıfır sıfır sıfır). \"6 bin\" yaz.")
         words = sum(len(s["text"].split()) for s in fact["scenes"])
         log(f"   {len(fact['scenes'])} sahne, {words} kelime (~{words / 2.3:.0f} sn), başlık {len(fact['title'])} karakter")
         sys.exit(0 if ok else 1)
