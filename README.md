@@ -77,11 +77,15 @@ Her bilgi `facts/NNN-kisa-ad.json` dosyasıdır (sıra numarası dosya adıyla b
 - Sahne "P" ile başlarsa ilk ses bazen zayıf çıkıyor ("Paketin" → "faketin", "Pembe" → "hem be"). Başa bir
   kelime ekle: "Ve paketin...", "Bu pembe renk...".
 - Yabancı kelime ve zor ses dizilerinden kaçın. Emel bazı kelimeleri bozuyor: "Audace" → "odacı",
-  "padişah" → "fadişah", "rakip" → "rekip", "Kartal lakabı" → "kartallığa kabı". Böyle yerlerde
-  cümleyi değiştir ("Beşiktaş'a neden Kara Kartal denir?" net okunuyor).
+  "padişah" → "fadişah", "rakip" → "rekip", "Kartal lakabı" → "kartallığa kabı", "Üstelik" →
+  "üsterik" ("Ayrıca" yaz). Böyle yerlerde cümleyi değiştir.
+- **Yumuşak l:** Emel çıplak "kartal"ı ince l ile, "kartel" gibi okuyor. Ekli hâlleri kalın
+  çıkıyor: "Kara Kartallar", "kartaldır", "kartaldan". Bazen bağlam da yumuşatıyor: "Bal nem
+  çekerse" ince, "Bal, nem çekerse" kalın. Whisper bunu duymaz; `dinle.py` sesten ölçüp uyarır.
 - **Yazdıktan sonra dinlet:** `python3 dinle.py facts/<dosya>.json`. Her sahneyi Emel'e okutup
-  Whisper'a dinletir ve farklı duyulan kelimeleri listeler. Yazım farklarını ("klübün", "fener
-  bahçe") geç, anlamı değişen kelime varsa cümleyi değiştirip tekrar dinlet.
+  Whisper'a dinletir, farklı duyulan kelimeleri ve ince okunan l'leri ("YUMUŞAK L") listeler.
+  Yazım farklarını ("klübün", "fener bahçe") geç; anlamı değişen kelime ya da yumuşak l varsa
+  cümleyi değiştirip tekrar dinlet.
 - `emoji`: Microsoft Fluent Emoji adı (İngilizce, ör. "Octopus", "Classical building") ya da
   emoji karakteri. `--check` her emojiyi doğrular; "YOK" görürsen başka bir ad seç
   (`assets/fluent3d.txt` tam listedir). Fluent görseli anlatımla çelişirse (ör. 3D futbol

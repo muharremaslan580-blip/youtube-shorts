@@ -13,7 +13,7 @@
       "emoji": "Amphora"
     },
     {
-      "text": "Balın sırrı, içindeki suyun çok az olması.",
+      "text": "Bunun sırrı, balın içindeki suyun çok az olması.",
       "emoji": "Droplet",
       "big": "%17",
       "small": "kadar su"
@@ -23,11 +23,11 @@
       "emoji": "Microbe"
     },
     {
-      "text": "Üstelik bal asidik ve arıların eklediği bir enzim sayesinde az miktarda hidrojen peroksit içeriyor.",
+      "text": "Ayrıca bal asidik ve arıların eklediği bir enzim sayesinde az miktarda hidrojen peroksit içeriyor.",
       "emoji": "Honeybee"
     },
     {
-      "text": "Ama kapağını sıkı kapat: Bal nem çekerse bozulabilir.",
+      "text": "Ama kapağını sıkı kapat: Bal, nem çekerse bozulabilir.",
       "emoji": "Spoon"
     }
   ],
