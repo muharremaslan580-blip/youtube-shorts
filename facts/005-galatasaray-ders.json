@@ -1,0 +1,58 @@
+{
+  "id": "005-galatasaray-ders",
+  "theme": "gs",
+  "kicker": "💛❤️ GALATASARAY",
+  "title": "Galatasaray Bir Derste Kuruldu! 💛❤️ #shorts",
+  "scenes": [
+    {
+      "text": "Galatasaray bir ders sırasında kuruldu!",
+      "emoji": "School"
+    },
+    {
+      "text": "Yıl 1905. Galatasaray Lisesi öğrencisi Ali Sami Yen ve arkadaşları, edebiyat dersinde fısıldaşıyor.",
+      "emoji": "Books",
+      "big": "1905",
+      "small": "Galatasaray Lisesi"
+    },
+    {
+      "text": "Ve o derste bir futbol kulübü kurmaya karar veriyorlar.",
+      "emoji": "assets/custom/soccer_ball_bw.png"
+    },
+    {
+      "text": "İsim için önce zafer anlamına gelen Gloria ve cesaret anlamına gelen Audace düşünülüyor.",
+      "emoji": "Trophy"
+    },
+    {
+      "text": "Ama sonunda kulüp adını okuldan alıyor: Galatasaray.",
+      "emoji": "Classical building"
+    },
+    {
+      "text": "Renkler mi? Ali Sami Yen'e göre sarı kırmızı, ateşin parlaklığını takımda görmek için seçildi.",
+      "emoji": "Fire"
+    }
+  ],
+  "description": "Galatasaray, 1905'te Galatasaray Lisesi öğrencisi Ali Sami Yen ve arkadaşlarının bir edebiyat dersinde aldığı kararla kuruldu. İsim için Gloria (zafer) ve Audace (cesaret) de düşünüldü ama kulüp adını okuldan aldı. Ali Sami Yen'e göre sarı-kırmızı, ateşin parlaklığını takımda görmek için seçildi.",
+  "tags": [
+    "galatasaray",
+    "cimbom",
+    "ali sami yen",
+    "galatasaray lisesi",
+    "futbol",
+    "süper lig",
+    "futbol tarihi",
+    "ilginç bilgiler",
+    "shorts"
+  ],
+  "hashtags": [
+    "#shorts",
+    "#galatasaray",
+    "#cimbom",
+    "#futbol",
+    "#ilginçbilgiler"
+  ],
+  "sources": [
+    "Wikipedia: Galatasaray S.K.",
+    "Ali Sami Yen, Ellinci Yıl (Habertürk, Sabah)",
+    "TFF Tamsaha dergisi"
+  ]
+}

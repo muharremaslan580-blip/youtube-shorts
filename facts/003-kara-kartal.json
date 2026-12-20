@@ -1,0 +1,60 @@
+{
+  "id": "003-kara-kartal",
+  "theme": "bjk",
+  "kicker": "🦅 BEŞİKTAŞ",
+  "title": "Beşiktaş'a Neden Kara Kartal Denir? 🦅 #shorts",
+  "scenes": [
+    {
+      "text": "Beşiktaş'ın Kara Kartal lakabı, aslında tribündeki bir taraftarın bağırışından doğdu!",
+      "emoji": "assets/custom/black_eagle.png"
+    },
+    {
+      "text": "Yıl 1941. Beşiktaş, Süleymaniye ile karşılaşıyor.",
+      "emoji": "Stadium",
+      "big": "1941",
+      "small": "Beşiktaş - Süleymaniye"
+    },
+    {
+      "text": "Beşiktaş bir sıfır öne geçiyor ama geri çekilmiyor, rakip kaleye durmadan hücum ediyor.",
+      "emoji": "assets/custom/soccer_ball_bw.png"
+    },
+    {
+      "text": "Tribündeki bir taraftar heyecanla bağırıyor: Haydi Kara Kartallar!",
+      "emoji": "Megaphone"
+    },
+    {
+      "text": "Beşiktaş o maçı altı sıfır kazanıyor.",
+      "emoji": "Trophy",
+      "big": "6-0",
+      "small": "Beşiktaş kazandı"
+    },
+    {
+      "text": "Maçtan sonra gazeteler de Beşiktaş'a Kara Kartal demeye başlıyor ve kartal, kulübün sembolü oluyor.",
+      "emoji": "Newspaper"
+    }
+  ],
+  "description": "Beşiktaş'ın Kara Kartal lakabı 1941'deki Süleymaniye maçından geliyor. Beşiktaş öne geçtikten sonra da hücuma devam edince tribündeki bir taraftar 'Haydi Kara Kartallar!' diye bağırdı. Maç 6-0 bitti, gazeteler de takımı bu adla anmaya başladı ve kartal kulübün sembolü oldu.",
+  "tags": [
+    "beşiktaş",
+    "kara kartal",
+    "bjk",
+    "futbol",
+    "süper lig",
+    "futbol tarihi",
+    "ilginç bilgiler",
+    "bunu biliyor muydun",
+    "shorts"
+  ],
+  "hashtags": [
+    "#shorts",
+    "#beşiktaş",
+    "#karakartal",
+    "#futbol",
+    "#ilginçbilgiler"
+  ],
+  "sources": [
+    "Beşiktaş JK: Tarihçe",
+    "TFF Tamsaha dergisi",
+    "Goal: Beşiktaş'a neden Kara Kartal deniyor?"
+  ]
+}

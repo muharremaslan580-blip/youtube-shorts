@@ -49,7 +49,7 @@ Her bilgi `facts/NNN-kisa-ad.json` dosyasıdır (sıra numarası dosya adıyla b
 ```json
 {
   "id": "016-ornek",                 // dosya adıyla aynı
-  "theme": "space",                  // festive, space, ocean, nature, history, science, warm
+  "theme": "space",                  // festive, space, ocean, nature, history, science, warm, bjk, fb, gs
   "kicker": "🚀 UZAY",               // üstteki küçük etiket
   "title": "Kısa, Merak Uyandıran Başlık! 🪐 #shorts",   // en fazla 100 karakter, < > yok
   "scenes": [
