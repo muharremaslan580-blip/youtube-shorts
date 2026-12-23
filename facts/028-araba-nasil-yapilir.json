@@ -1,0 +1,63 @@
+{
+  "id": "028-araba-nasil-yapilir",
+  "theme": "science",
+  "kicker": "🏭 NASIL YAPILIR",
+  "title": "Bir Araba Nasıl Yapılır? 🚗 #araba #nasılyapılır #shorts",
+  "description": "Bir otomobil yaklaşık 30 bin parçadan oluşuyor. Fabrikada önce presler çelik levhaları şekillendiriyor, robotlar gövdeyi binlerce noktadan kaynaklıyor, gövde boya havuzuna daldırılıp kat kat boyanıyor. Montaj hattında motor gövdeye takılıyor; üreticiler bu ana 'evlilik' (marriage) diyor. Hareketli montaj hattı 1913'te Ford'da başladı ve bir arabanın yapımını 12,5 saatten 93 dakikaya indirdi.",
+  "tags": [
+    "araba",
+    "otomobil",
+    "araba nasıl yapılır",
+    "fabrika",
+    "montaj hattı",
+    "henry ford",
+    "robot",
+    "ilginç bilgiler",
+    "bunu biliyor muydun",
+    "shorts"
+  ],
+  "hashtags": [
+    "#araba",
+    "#otomobil",
+    "#nasılyapılır",
+    "#fabrika",
+    "#shorts",
+    "#ilginçbilgiler"
+  ],
+  "sources": [
+    "Toyota: Sanal fabrika turu (pres, kaynak, boya, montaj)",
+    "Toyota Times: Bir araba yaklaşık 30.000 parçadan oluşur",
+    "The Henry Ford: Ford Methods and the Ford Shops",
+    "Porsche Newsroom: Marriages at Porsche"
+  ],
+  "scenes": [
+    {
+      "text": "Bir arabada yaklaşık 30 bin parça var! Peki bunlar nasıl birleşiyor?",
+      "emoji": "Automobile",
+      "big": "30.000",
+      "small": "parça"
+    },
+    {
+      "text": "İlk adımda dev makineler, düz çelik sacı kapıya ve tavana dönüştürüyor.",
+      "emoji": "Factory"
+    },
+    {
+      "text": "Sonra robotlar bu parçaları binlerce noktadan kaynaklayıp gövdeyi oluşturuyor.",
+      "emoji": "Robot"
+    },
+    {
+      "text": "Gövde, boya dolu bir havuza daldırılıyor, ardından kat kat boyanıyor.",
+      "emoji": "Artist palette"
+    },
+    {
+      "text": "Montaj hattında motor gövdeye takılıyor. Otomobil üreticileri bu ana evlilik diyor!",
+      "emoji": "Ring"
+    },
+    {
+      "text": "Ford'un 1913'te kurduğu hareketli bant sayesinde, bir arabanın yapımı 12 buçuk saatten 93 dakikaya düştü.",
+      "emoji": "Stopwatch",
+      "big": "93 DK",
+      "small": "eskiden 12,5 saat"
+    }
+  ]
+}
