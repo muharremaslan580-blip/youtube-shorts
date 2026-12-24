@@ -5,11 +5,11 @@
   "title": "Yıldırım Güneş'ten 5 Kat Sıcak! ⚡ #shorts",
   "scenes": [
     {
-      "text": "Bir yıldırım, Güneş'in yüzeyinden yaklaşık beş kat daha sıcak!",
+      "text": "Yıldırım, Güneş'in yüzeyinden 5 kat sıcak!",
       "emoji": "High voltage"
     },
     {
-      "text": "Yıldırımın geçtiği hava bir anda yaklaşık 30.000 dereceye kadar ısınıyor.",
+      "text": "Geçtiği hava bir anda yaklaşık 30.000 dereceye kadar ısınıyor.",
       "emoji": "High voltage",
       "big": "30.000 °C",
       "small": "yıldırım kanalı"
@@ -25,12 +25,8 @@
       "emoji": "Cloud with lightning and rain"
     },
     {
-      "text": "Şimşeği gördükten sonra gök gürültüsüne kadar geçen saniyeleri say ve üçe böl.",
+      "text": "Şimşekle gök gürültüsü arasındaki saniyeleri üçe böl: fırtına yaklaşık o kadar kilometre uzakta!",
       "emoji": "Stopwatch"
-    },
-    {
-      "text": "Bulduğun sayı, fırtınanın yaklaşık kaç kilometre uzakta olduğunu söyler.",
-      "emoji": "Round pushpin"
     }
   ],
   "description": "Yıldırım, geçtiği havayı yaklaşık 30.000 °C'ye ısıtır; bu, Güneş'in yüzeyinden (yaklaşık 5.500 °C) beş kat sıcaktır. Şimşek ile gök gürültüsü arasındaki saniyeyi üçe bölerek fırtınanın kaç km uzakta olduğunu tahmin edebilirsin.",

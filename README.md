@@ -84,7 +84,11 @@ Her bilgi `facts/NNN-kisa-ad.json` dosyasıdır (sıra numarası dosya adıyla b
 - Yabancı kelime ve zor ses dizilerinden kaçın. Emel bazı kelimeleri bozuyor: "Audace" → "odacı",
   "padişah" → "fadişah", "rakip" → "rekip", "Kartal lakabı" → "kartallığa kabı", "Üstelik" →
   "üsterik" ("Ayrıca" yaz), cümle başında "Hindi de" → "şimdi de" ("Sonra hindi de" yaz).
-  Böyle yerlerde cümleyi değiştir.
+  Cümle başında ilk ses sık sık bozuluyor: "Kurayı" → "burayı", "Okyanusun" → "o kenosun",
+  "Avrupalılar" → "avrupadırlar", "Venüs'te" → "ve niste"; kelimeyi cümlenin ortasına al. Ayrıca
+  "tırnaklarımızın" → "tüneklerimizin" ("bir tırnağın" temiz), "yününe" → "yönüne" ("yumuşacık
+  yününe" temiz), "içi boş" → "içi borç" ("içleri boş" temiz), "sığar" → "sar". Yabancı özel adları
+  (Telstar, Stonehenge, Pickles) bozuk okuyor, kullanma. Böyle yerlerde cümleyi değiştir.
 - **Yumuşak l:** Emel çıplak "kartal"ı ince l ile, "kartel" gibi okuyor. Ekli hâlleri kalın
   çıkıyor: "Kara Kartallar", "kartaldır", "kartaldan". Bazen bağlam da yumuşatıyor: "Bal nem
   çekerse" ince, "Bal, nem çekerse" kalın. Whisper bunu duymaz; `dinle.py` sesten ölçüp uyarır.

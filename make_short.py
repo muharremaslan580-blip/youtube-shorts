@@ -611,6 +611,9 @@ def main():
                 ok = False
                 log("   NOKTA binlik noktalı sayıdan hemen sonra noktalama var: ses \"nokta\" diye okur"
                     " (\"6.000,\" = altı nokta sıfır sıfır sıfır). \"6 bin\" yaz.")
+        if fact["scenes"][0].get("big"):
+            ok = False
+            log("   İLK SAHNEDE big KARTI: ilk cümle kocaman yazıyla ekranda, kart onunla çakışır. Kartı sonraki sahneye koy.")
         hook = len(fact["scenes"][0]["text"].split())
         if hook > HOOK_MAX_WORDS:
             ok = False

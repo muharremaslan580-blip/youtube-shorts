@@ -32,29 +32,27 @@
   ],
   "scenes": [
     {
-      "text": "Bir arabada yaklaşık 30 bin parça var! Peki bunlar nasıl birleşiyor?",
-      "emoji": "Automobile",
-      "big": "30.000",
-      "small": "parça"
+      "text": "Bir arabada 30 bin parça var!",
+      "emoji": "Automobile"
     },
     {
       "text": "İlk adımda dev makineler, düz çelik sacı kapıya ve tavana dönüştürüyor.",
       "emoji": "Factory"
     },
     {
-      "text": "Sonra robotlar bu parçaları binlerce noktadan kaynaklayıp gövdeyi oluşturuyor.",
+      "text": "Sonra robotlar parçaları binlerce noktadan kaynaklayıp gövdeyi oluşturuyor.",
       "emoji": "Robot"
     },
     {
-      "text": "Gövde, boya dolu bir havuza daldırılıyor, ardından kat kat boyanıyor.",
+      "text": "Gövde, boya dolu bir havuza daldırılıyor.",
       "emoji": "Artist palette"
     },
     {
-      "text": "Montaj hattında motor gövdeye takılıyor. Otomobil üreticileri bu ana evlilik diyor!",
+      "text": "Motor gövdeye takılıyor. Üreticiler bu ana evlilik diyor!",
       "emoji": "Ring"
     },
     {
-      "text": "Ford'un 1913'te kurduğu hareketli bant sayesinde, bir arabanın yapımı 12 buçuk saatten 93 dakikaya düştü.",
+      "text": "Ford'un hareketli bandıyla bir arabanın yapımı 12 buçuk saatten 93 dakikaya düştü.",
       "emoji": "Stopwatch",
       "big": "93 DK",
       "small": "eskiden 12,5 saat"

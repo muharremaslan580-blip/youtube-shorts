@@ -5,8 +5,12 @@
   "title": "Satürn Suda Yüzebilirdi! 🪐 #shorts",
   "scenes": [
     {
-      "text": "Yeterince büyük bir küvet bulsaydık, Satürn suda yüzerdi!",
+      "text": "Satürn suda yüzebilirdi!",
       "emoji": "Ringed planet"
+    },
+    {
+      "text": "Yeter ki onu sığdıracak bir küvet olsun.",
+      "emoji": "Bathtub"
     },
     {
       "text": "Çünkü Satürn'ün ortalama yoğunluğu sudan daha düşük.",
@@ -19,14 +23,10 @@
       "emoji": "Balloon"
     },
     {
-      "text": "Buna rağmen içine yaklaşık 760 Dünya sığabilecek kadar büyük.",
+      "text": "Yine de içine yaklaşık 760 Dünya girebilir!",
       "emoji": "Globe showing europe-africa",
       "big": "760",
       "small": "Dünya sığar"
-    },
-    {
-      "text": "Ünlü halkaları ise çoğunlukla buz ve kaya parçalarından oluşuyor.",
-      "emoji": "Ice"
     }
   ],
   "description": "Satürn'ün ortalama yoğunluğu (0,69 g/cm³) suyunkinden düşük. Hidrojen ve helyumdan oluşan bu dev gezegene yaklaşık 760 Dünya sığar; halkaları ise çoğunlukla buz ve kayadır.",

@@ -13,7 +13,7 @@
       "emoji": "Egg"
     },
     {
-      "text": "Erkek, yumurtaları bu kesede döllüyor ve haftalarca taşıyor.",
+      "text": "Erkek onları bu kesede döllüyor ve haftalarca taşıyor.",
       "emoji": "Hourglass done"
     },
     {
@@ -21,14 +21,10 @@
       "emoji": "Water wave"
     },
     {
-      "text": "Türüne göre bir seferde binden fazla yavru doğabiliyor.",
+      "text": "Türüne göre bir seferde binden fazla yavru doğabiliyor!",
       "emoji": "Tropical fish",
       "big": "1.000+",
       "small": "yavru"
-    },
-    {
-      "text": "Doğadaki bu ender durum, erkek deniz atını gerçek bir babalık şampiyonu yapıyor.",
-      "emoji": "Trophy"
     }
   ],
   "description": "Deniz atlarında dişi yumurtalarını erkeğin karnındaki keseye bırakır; erkek yumurtaları döller, haftalarca taşır ve doğumu yapar. Bazı türlerde bir seferde binden fazla yavru doğar.",
