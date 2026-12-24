@@ -1,12 +1,13 @@
 # Türkçe "İlginç Bilgiler" YouTube Shorts
 
-Her gün bir ilginç bilgiyi 30-45 saniyelik dikey videoya (1080x1920) çevirip YouTube'a yükler.
+Her gün bir ilginç bilgiyi 20-25 saniyelik dikey videoya (1080x1920) çevirip YouTube'a yükler.
 
 - **Ses:** Microsoft'un doğal Türkçe sesi (varsayılan `tr-TR-EmelNeural`, kelime kelime zamanlamalı).
   Bu ses resmi bir API değil, Edge tarayıcısının sesli okuma hizmetini kullanır; çalışmazsa video
   otomatik olarak yedek açık kaynak sesle (Piper "fettah", CC0) üretilir.
 - **Görüntü:** Animasyonlu arka plan, 3D emoji görseller (Microsoft Fluent Emoji, MIT lisansı),
-  büyük sayı kartları, sarı vurgulu kalın altyazılar, "Takip et" kapanışı.
+  büyük sayı kartları, sarı vurgulu kalın altyazılar. İlk cümle ilk karede kocaman yazıyla ekranda;
+  kapanış yok, video son cümleden hemen sonra başa döner.
 - **Müzik ve efektler:** Kodla üretilir, telif sorunu yoktur.
 
 ## Kullanım
@@ -66,8 +67,12 @@ Her bilgi `facts/NNN-kisa-ad.json` dosyasıdır (sıra numarası dosya adıyla b
 - **Doğruluk her şeyden önce gelir.** Sadece ansiklopedilerde, NASA/NOAA/UNESCO, bakanlık ya da
   müze sitelerinde yer alan, iyi bilinen bilgileri kullan. Tartışmalı ya da "efsane" niteliğindeki
   iddiaları kullanma; emin olmadığın sayıyı "yaklaşık" de ya da hiç kullanma.
-- Toplam 55-90 kelime, 5-8 sahne. Her sahne bir ya da iki kısa cümle. İlk sahne en çarpıcı iddia.
-- Kapanış ("takip et") sahnesi otomatik eklenir, yazma.
+- **Kısa ve vurucu:** toplam 45-55 kelime (20-25 saniye), 5-7 sahne, her sahne bir ya da iki kısa
+  cümle. İlk sahne en çarpıcı bilgi, en fazla 6 kelime (~2 saniye): ilk karede kocaman yazıyla
+  görünür. Kapanış ("takip et") yok; son sahne merakı kapatan vurucu cümle olsun, video başa döner.
+  Sebep (ilk videoların verileri): izleyicilerin yarısından fazlası ilk saniyelerde kaydırıyordu,
+  kalanların çoğu da "takip et" kapanışında çıkıyordu. `--check` uzun ilk cümleyi ve 55 kelimeyi
+  geçen metni yakalar.
 - Doğal, akıcı, konuşma dilinde Türkçe yaz. Sayılar rakamla yazılabilir (ses doğru okur),
   sıra sayılarını yazıyla yaz ("on altıncı yüzyıl").
 - **Sayıdan sonra nokta koyma.** Ses bunu sıra sayısı okur: "Yıl 1941." → "bin dokuz yüz kırk
@@ -78,7 +83,8 @@ Her bilgi `facts/NNN-kisa-ad.json` dosyasıdır (sıra numarası dosya adıyla b
   kelime ekle: "Ve paketin...", "Bu pembe renk...".
 - Yabancı kelime ve zor ses dizilerinden kaçın. Emel bazı kelimeleri bozuyor: "Audace" → "odacı",
   "padişah" → "fadişah", "rakip" → "rekip", "Kartal lakabı" → "kartallığa kabı", "Üstelik" →
-  "üsterik" ("Ayrıca" yaz). Böyle yerlerde cümleyi değiştir.
+  "üsterik" ("Ayrıca" yaz), cümle başında "Hindi de" → "şimdi de" ("Sonra hindi de" yaz).
+  Böyle yerlerde cümleyi değiştir.
 - **Yumuşak l:** Emel çıplak "kartal"ı ince l ile, "kartel" gibi okuyor. Ekli hâlleri kalın
   çıkıyor: "Kara Kartallar", "kartaldır", "kartaldan". Bazen bağlam da yumuşatıyor: "Bal nem
   çekerse" ince, "Bal, nem çekerse" kalın. Whisper bunu duymaz; `dinle.py` sesten ölçüp uyarır.

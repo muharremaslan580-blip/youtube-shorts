@@ -20,6 +20,7 @@ canvas#bg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; 
   border: 3px solid rgba(255,255,255,.34); font-weight: 800; font-size: 36px; letter-spacing: 2px; white-space: nowrap; }
 #caption { position: absolute; left: 70px; width: 940px; top: 1165px; height: 390px;
   display: flex; align-items: center; justify-content: center; text-align: center; }
+#caption.hook { top: 1030px; height: 490px; }
 #cap { font-weight: 900; font-size: 96px; line-height: 1.14; transform-origin: 50% 50%; }
 #cap .w { display: inline-block; margin: 0 .11em; color: #fff; -webkit-text-stroke: .13em #000; paint-order: stroke fill;
   text-shadow: 0 .07em 0 rgba(0,0,0,.55), 0 .12em .32em rgba(0,0,0,.55); transform-origin: 50% 60%; }
@@ -103,7 +104,7 @@ window.init = async function (tl) {
 };
 
 function sceneAt(t) { let k = 0; for (let i = 0; i < TL.scenes.length; i++) if (t >= TL.scenes[i].start) k = i; return k; }
-function emojiY(s) { return (s.big || s.kind === 'outro') ? 600 : (s.kind === 'hook' ? 680 : 720); }
+function emojiY(s) { return (s.big || s.kind === 'outro') ? 600 : (s.kind === 'hook' ? 610 : 720); }
 
 function drawBg(t, si, ts) {
   const W = 1080, H = 1920, sc = TL.scenes[si];
@@ -167,7 +168,8 @@ function fit(el, base, maxW, maxH) {
 function buildCaption(key, idxs, hook) {
   const cap = document.getElementById('cap');
   cap.innerHTML = idxs.map(i => `<span class="w">${TL.words[i].d}</span>`).join(' ');
-  fit(cap, hook ? 104 : 96, 940, hook ? 390 : 330);
+  document.getElementById('caption').className = hook ? 'hook' : '';
+  fit(cap, hook ? 124 : 96, 940, hook ? 480 : 330);
   capState = { key, idxs, spans: [...cap.querySelectorAll('.w')] };
 }
 
@@ -176,12 +178,13 @@ function renderCaption(t, si) {
   if (sc.kind === 'hook') {
     const idxs = []; for (let i = sc.w0; i < sc.w1; i++) idxs.push(i);
     if (!capState || capState.key !== 'hook') buildCaption('hook', idxs, true);
+    // ilk karede bütün cümle tam parlaklıkta ekranda: izleyici sesi beklemeden okusun
     const p = clamp((t - sc.start) / 0.3);
-    cap.style.opacity = clamp(p * 2); cap.style.transform = `scale(${0.88 + 0.12 * easeOutBack(p)})`;
+    cap.style.opacity = 1; cap.style.transform = `scale(${1.06 - 0.06 * easeOutCubic(p)})`;
     capState.spans.forEach((sp, j) => {
       const w = TL.words[idxs[j]], nx = j + 1 < idxs.length ? TL.words[idxs[j + 1]].start : w.end + 0.4;
       const fut = t < w.start - 0.03, on = !fut && t < nx - 0.03;
-      sp.className = 'w' + (fut ? ' future' : '') + (on ? ' on' : '');
+      sp.className = 'w' + (on ? ' on' : '');
       const k = fut ? 0 : Math.exp(-(t - w.start) / 0.09);
       sp.style.transform = `scale(${1 + 0.16 * k})`;
     });
@@ -253,7 +256,7 @@ window.renderAt = function (t) {
   emojiEls.forEach((el, i) => {
     const s = TL.scenes[i];
     if (t < s.start - 0.01 || t > s.end + 0.02) { el.style.opacity = 0; return; }
-    const tt = t - s.start, p = clamp(tt / 0.42);
+    const tt = t - s.start, p = clamp(tt / 0.42 + (s.kind === 'hook' ? 0.5 : 0)); // ilk sahnenin emojisi ilk karede görünür
     let scale = easeOutBack(p), op = clamp(p * 3);
     const rot = (1 - easeOutCubic(p)) * -14 + Math.sin(tt * 1.5) * 3.2;
     const bob = Math.sin(tt * 2.1) * 14;

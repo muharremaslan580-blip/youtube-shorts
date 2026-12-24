@@ -173,8 +173,10 @@ def cmd_hazirla(yeniden=False, zorla=False):
     print(f"sıradaki bilgi: {fid}", flush=True)
     meta_path = os.path.join(ROOT, "out", fid, "meta.json")
     video = os.path.join(ROOT, "out", fid, f"{fid}.mp4")
+    # bilgi dosyası ya da video formatı (üretici, şablon) videodan yeniyse yeniden üret
+    inputs = (path, os.path.join(ROOT, "make_short.py"), os.path.join(ROOT, "assets", "template.html"))
     fresh = (os.path.exists(meta_path) and os.path.exists(video)
-             and os.path.getmtime(video) >= os.path.getmtime(path))
+             and os.path.getmtime(video) >= max(os.path.getmtime(p) for p in inputs))
     if fresh and not yeniden:
         print("daha önce üretilmiş video kullanılıyor", flush=True)
     else:

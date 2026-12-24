@@ -37,11 +37,9 @@ PIPER_URL = "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/
 CA_BUNDLE = "/root/.ccr/ca-bundle.crt"
 SR = 48000
 DEFAULT_VOICE = "tr-TR-EmelNeural"
-OUTROS = [
-    "Sen bunu biliyor muydun? Yorumlara yaz, daha fazlası için takip et!",
-    "Bunu bilen var mıydı? Yorumlarda buluşalım, her gün yeni bir bilgi için takip et!",
-    "Şaşırdın mı? Her gün yeni bir ilginç bilgi için takip etmeyi unutma!",
-]
+LOOP_TAIL = 0.6     # son cümleden sonraki es (sn): video hemen başa dönsün
+HOOK_MAX_WORDS = 6  # ilk cümle ~2 saniyede bitmeli
+MAX_WORDS = 55      # hedef 20-25 saniye
 
 
 def log(*a):
@@ -451,8 +449,7 @@ def load_fact(path):
         raise ValueError("başlık 100 karakteri geçmemeli ve < > içermemeli")
     seed = int(hashlib.md5(fact["id"].encode()).hexdigest()[:8], 16)
     scenes = [dict(s) for s in fact["scenes"]]
-    if not any(s.get("outro") for s in scenes):
-        scenes.append({"text": OUTROS[seed % len(OUTROS)], "emoji": "bell", "outro": True})
+    # "Takip et" kapanışı eklenmez: izleyicilerin çoğu orada çıkıyordu. Video son cümlede bitip başa döner.
     for i, s in enumerate(scenes):
         s["kind"] = "outro" if s.get("outro") else ("hook" if i == 0 else "normal")
     fact["scenes"] = scenes
@@ -523,7 +520,7 @@ def build(fact, voice, rate, allow_fallback=True):
                 engine = "piper"
                 continue
             raise
-    duration = round(t + 1.8, 3)
+    duration = round(t + (1.8 if scenes[-1]["kind"] == "outro" else LOOP_TAIL), 3)
     scenes[0]["start"] = 0.0
     for i, sc in enumerate(scenes):
         if i > 0:
@@ -550,6 +547,8 @@ def mix_audio(tl, voice_track, seed, out_wav):
     mix[:, 1] += v
     music = synth_music(dur, seed)[:n]
     mix[: len(music)] += music * (0.17 * duck_curve(v)[: len(music)])[:, None]
+    f = int(0.05 * SR)
+    mix[-f:] *= np.linspace(1, 0, f)[:, None]  # döngü noktasında tık sesi olmasın
     rng = np.random.default_rng(seed)
     add_at(mix, sfx_pop(), 0.03, 0.9)
     for sc in tl["scenes"][1:]:
@@ -612,8 +611,17 @@ def main():
                 ok = False
                 log("   NOKTA binlik noktalı sayıdan hemen sonra noktalama var: ses \"nokta\" diye okur"
                     " (\"6.000,\" = altı nokta sıfır sıfır sıfır). \"6 bin\" yaz.")
+        hook = len(fact["scenes"][0]["text"].split())
+        if hook > HOOK_MAX_WORDS:
+            ok = False
+            log(f"   UZUN İLK CÜMLE: {hook} kelime. İlk sahne en çarpıcı bilgi olsun ve ~2 saniyede bitsin"
+                f" (en fazla {HOOK_MAX_WORDS} kelime).")
         words = sum(len(s["text"].split()) for s in fact["scenes"])
-        log(f"   {len(fact['scenes'])} sahne, {words} kelime (~{words / 2.3:.0f} sn), başlık {len(fact['title'])} karakter")
+        if words > MAX_WORDS:
+            ok = False
+            log(f"   UZUN: {words} kelime. Hedef 20-25 saniye, en fazla {MAX_WORDS} kelime.")
+        est = words / 2.45 + 0.32 * (len(fact["scenes"]) - 1) + 0.75
+        log(f"   {len(fact['scenes'])} sahne, {words} kelime (~{est:.0f} sn), başlık {len(fact['title'])} karakter")
         sys.exit(0 if ok else 1)
 
     out = os.path.join(a.out, fact["id"])
@@ -628,7 +636,12 @@ def main():
         sc["emoji"] = resolve_emoji(sc["emoji"])
     with open(os.path.join(out, "timeline.json"), "w", encoding="utf-8") as f:
         json.dump(tl, f, ensure_ascii=False, indent=1)
-    log(f"   süre {tl['duration']:.1f} sn, {len(tl['words'])} kelime, ses: {tl['engine']}")
+    hook_end = tl["words"][tl["scenes"][0]["w1"] - 1]["end"]
+    log(f"   süre {tl['duration']:.1f} sn (ilk cümle {hook_end:.1f} sn), {len(tl['words'])} kelime, ses: {tl['engine']}")
+    if hook_end > 2.6:
+        log("   UYARI: ilk cümle 2,5 saniyeyi geçiyor, kısalt")
+    if tl["duration"] > 26:
+        log("   UYARI: video 25 saniyeyi geçiyor, kısalt")
 
     render = ["node", os.path.join(ROOT, "render.cjs"), os.path.join(out, "timeline.json"), out, str(a.fps), str(a.workers)]
     if a.stills:
