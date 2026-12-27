@@ -1,0 +1,68 @@
+{
+  "id": "030-buyuk-taarruz-mac",
+  "theme": "turk",
+  "kicker": "⚔️ SAVAŞ TARİHİ",
+  "title": "Atatürk Düşmanı Futbol Maçıyla Kandırdı! ⚽ #atatürk #shorts",
+  "scenes": [
+    {
+      "text": "Atatürk düşmanı futbol maçıyla kandırdı!",
+      "emoji": "assets/custom/soccer_ball_bw.png"
+    },
+    {
+      "text": "Büyük Taarruz gizlice hazırlanıyordu.",
+      "emoji": "World map",
+      "big": "1922",
+      "small": "Kurtuluş Savaşı"
+    },
+    {
+      "text": "Komutanlar Akşehir'e futbol maçı izlemeye çağrıldı.",
+      "emoji": "Goal net"
+    },
+    {
+      "text": "Maç bahaneydi. O gece saldırı planını konuştular.",
+      "emoji": "Shushing face"
+    },
+    {
+      "text": "Ağustosta gazeteler onun Ankara'da çay daveti vereceğini yazdı.",
+      "emoji": "Newspaper",
+      "big": "ÇAY DAVETİ",
+      "small": "gazetelerdeki haber"
+    },
+    {
+      "text": "Oysa o çoktan gizlice cepheye gitmişti!",
+      "emoji": "Automobile"
+    },
+    {
+      "text": "26 Ağustos'ta taarruz başladı, 14 gün sonra ordu İzmir'deydi!",
+      "emoji": "Sunrise over mountains",
+      "big": "14 GÜN",
+      "small": "Kocatepe'den İzmir'e"
+    }
+  ],
+  "description": "1922 yazında Büyük Taarruz hazırlığı sıkı bir gizlilikle yürütüldü. Nutuk'ta anlatıldığı gibi komutanlar 28 Temmuz'da bir futbol maçını izleme bahanesiyle Akşehir'e çağrıldı ve o gece taarruz görüşüldü. Ağustosta gazeteler Mustafa Kemal'in Çankaya'da çay daveti vereceğini yazarken o, Akşehir'deki cephe karargâhındaydı. Taarruz 26 Ağustos'ta başladı, ordu 9 Eylül'de İzmir'e girdi.",
+  "tags": [
+    "büyük taarruz",
+    "atatürk",
+    "kurtuluş savaşı",
+    "30 ağustos",
+    "akşehir",
+    "türk tarihi",
+    "savaş tarihi",
+    "ilginç bilgiler",
+    "shorts"
+  ],
+  "hashtags": [
+    "#shorts",
+    "#büyüktaarruz",
+    "#buyuktaarruz",
+    "#atatürk",
+    "#30ağustos",
+    "#türktarihi",
+    "#turktarihi",
+    "#ilginçbilgiler"
+  ],
+  "sources": [
+    "Atatürk: Nutuk (28-29 Temmuz 1922, Akşehir)",
+    "TRT Haber: Tarihin seyrini değiştiren maç 100 yıl sonra canlandırıldı"
+  ]
+}
