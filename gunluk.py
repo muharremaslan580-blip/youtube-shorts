@@ -2,7 +2,7 @@
 """Günlük yayın yardımcısı.
 
     python3 gunluk.py durum                 # kaç bilgi kaldı, son yüklenenler
-    python3 gunluk.py plan                  # hangi gün hangi video çıkacak (sıra: sira.json)
+    python3 gunluk.py plan                  # hangi gün hangi video çıkacak (sira.json + bilgideki "gun")
     python3 gunluk.py hazirla [--yeniden] [--zorla]   # sıradaki bilgiyi seç, videoyu üret, linke koy
     python3 gunluk.py bitir <id> <youtube_video_id>   # kaydı yaz, GitHub'a gönder
 
@@ -116,13 +116,36 @@ def fact_files():
     return sorted(files, key=lambda p: rank.get(fact_id(p), len(order)))
 
 
-def next_fact():
-    done = {p["fact_id"] for p in load_published()}
-    for path in fact_files():
-        fid = os.path.splitext(os.path.basename(path))[0]
-        if fid not in done:
-            return fid, path
+def pinned_day(path):
+    """Özel gün videosu: bilgideki "gun" (YYYY-AA-GG) gelmeden yayınlanmaz, o gün gelince öne geçer."""
+    with open(path, encoding="utf-8") as f:
+        gun = json.load(f).get("gun")
+    if not gun:
+        return None
+    try:
+        return datetime.date.fromisoformat(gun)
+    except (TypeError, ValueError):
+        print(f"UYARI: {fact_id(path)} içindeki 'gun' okunamadı, tarihsiz sayılıyor: {gun}")
+        return None
+
+
+def next_fact(day=None, done=None):
+    day = day or datetime.date.fromisoformat(today())
+    if done is None:
+        done = {p["fact_id"] for p in load_published()}
+    waiting = [(p, pinned_day(p)) for p in fact_files() if fact_id(p) not in done]
+    due = [p for p, gun in waiting if gun and gun <= day]
+    undated = [p for p, gun in waiting if not gun]
+    for path in due + undated:
+        return fact_id(path), path
     return None, None
+
+
+def next_publish_day():
+    """Bugün yükleme yapıldıysa yarın, yapılmadıysa bugün."""
+    pub = load_published()
+    day = datetime.date.fromisoformat(today())
+    return day + datetime.timedelta(days=1) if pub and pub[-1].get("date") == today() else day
 
 
 def owner_repo():
@@ -171,25 +194,30 @@ def cmd_durum():
     for p in pub[-5:]:
         print(f"  {p['date']}  {p['fact_id']}  {p.get('url', '')}")
     if left:
-        print("sıradaki:", os.path.basename(left[0]))
+        print("sıradaki:", next_fact(next_publish_day())[0])
 
 
 def cmd_plan():
-    pub = load_published()
-    done = {x["fact_id"] for x in pub}
-    day = datetime.date.fromisoformat(today())
-    if pub and pub[-1].get("date") == today():
-        day += datetime.timedelta(days=1)
+    done = {x["fact_id"] for x in load_published()}
     names = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"]
-    files = fact_files()
-    for path in files:
-        fid = fact_id(path)
-        if fid in done:
-            continue
+
+    def show(day, path, note=""):
         with open(path, encoding="utf-8") as f:
             title = json.load(f)["title"]
-        print(f"{day:%d.%m.%Y} {names[day.weekday()]}  {fid:26s} {title}")
+        print(f"{day:%d.%m.%Y} {names[day.weekday()]}  {fact_id(path):26s} {title}{note}")
+
+    day = next_publish_day()
+    while True:
+        fid, path = next_fact(day, done)
+        if not fid:
+            break
+        show(day, path, "  [güne sabit]" if pinned_day(path) else "")
+        done.add(fid)
         day += datetime.timedelta(days=1)
+    files = fact_files()
+    for path in files:
+        if fact_id(path) not in done:
+            show(pinned_day(path), path, "  [güne sabit, gününü bekliyor]")
     for fid in set(publish_order()) - {fact_id(p) for p in files}:
         print(f"UYARI: sira.json içindeki '{fid}' facts/ klasöründe yok")
 

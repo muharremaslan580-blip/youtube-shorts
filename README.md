@@ -29,7 +29,7 @@ Sesi değiştirmek için: `--voice tr-TR-AhmetNeural`.
 
 Her sabah 07:40'ta (İstanbul) otomatik çalışır; video 08:00'de yayına girer:
 
-1. `gunluk.py hazirla`: `sira.json` sırasına göre, `published.json` içinde olmayan ilk bilgiyi seçer, videoyu üretir, videoyu
+1. `gunluk.py hazirla`: `published.json` içinde olmayan ilk bilgiyi seçer (önce günü gelmiş özel gün videosu, sonra `sira.json` sırası), videoyu üretir, videoyu
    GitHub'daki geçici `video-temp` dalına (üzerine yazarak) koyar ve herkese açık linki yazar. O gün
    zaten yükleme yapıldıysa 4 koduyla, bilgi kalmadıysa 3 koduyla çıkar.
 2. Windsor.ai YouTube bağlantısı, `upload_video` ile o linkten videoyu gizli yükler ve `publish_at`
@@ -49,11 +49,13 @@ alınamazsa edge-tts güncellenip bir kez daha denenir; yine olmazsa o gün vide
 
 Her bilgi `facts/NNN-kisa-ad.json` dosyasıdır. Yayın sırası `sira.json`'daki id listesidir; orada
 olmayan bilgiler dosya adı sırasıyla en sona kalır. Türk tarihi, Türkiye ve futbol videolarını diğer
-konularla dönüşümlü diz.
+konularla dönüşümlü diz. Özel gün videosuna `"gun"` yaz: o tarihten önce yayınlanmaz, günü gelince
+sıranın önüne geçer (ör. `031-takvim-585`, 1 Ocak); `sira.json`'a eklemen gerekmez.
 
 ```json
 {
   "id": "016-ornek",                 // dosya adıyla aynı
+  "gun": "2027-03-18",               // yalnız özel gün videolarında (YYYY-AA-GG)
   "theme": "space",                  // festive, space, ocean, nature, history, science, warm, bjk, fb, gs, turk (Türk tarihi)
   "kicker": "🚀 UZAY",               // üstteki küçük etiket
   "title": "Kısa, Merak Uyandıran Başlık! 🪐 #shorts",   // en fazla 100 karakter, < > yok
@@ -127,7 +129,7 @@ Kullanıcı Türk tarihi ve Türk savaş tarihi istiyor; yeni bilgi yazarken ön
 - Kut'ül Amare (1916): İngilizlerin 2 milyon sterlinlik teklifi reddedildi, yaklaşık 13 bin asker
   teslim oldu.
 - Malazgirt (1071): Alp Arslan esir aldığı imparatoru serbest bıraktı; onu sonra Bizanslılar kör etti.
-- Nusret mayın gemisi: 18 Mart (Çanakkale Zaferi) günü yayınlamak için sakla. Mayın sayısı kaynaklarda
+- Nusret mayın gemisi: 18 Mart (Çanakkale Zaferi) günü için sakla (`"gun": "2027-03-18"`). Mayın sayısı kaynaklarda
   26 ya da 20; Bouvet, Irresistible ve Ocean battı.
 
 ## Lisanslar
