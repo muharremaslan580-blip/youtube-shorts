@@ -2,6 +2,7 @@
 """Günlük yayın yardımcısı.
 
     python3 gunluk.py durum                 # kaç bilgi kaldı, son yüklenenler
+    python3 gunluk.py plan                  # hangi gün hangi video çıkacak (sıra: sira.json)
     python3 gunluk.py hazirla [--yeniden] [--zorla]   # sıradaki bilgiyi seç, videoyu üret, linke koy
     python3 gunluk.py bitir <id> <youtube_video_id>   # kaydı yaz, GitHub'a gönder
 
@@ -37,6 +38,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PUBLISHED = os.path.join(ROOT, "published.json")
+ORDER = os.path.join(ROOT, "sira.json")
 TEMP_BRANCH = "video-temp"
 TZ = ZoneInfo("Europe/Istanbul")
 PUBLISH_HOUR = 8  # her gün bu saatte (İstanbul) yayına girer
@@ -95,8 +97,23 @@ def load_published():
     return []
 
 
+def fact_id(path):
+    return os.path.splitext(os.path.basename(path))[0]
+
+
+def publish_order():
+    """sira.json: yayın sırası (id listesi). Listede olmayan bilgiler dosya adı sırasıyla sona kalır."""
+    if os.path.exists(ORDER):
+        with open(ORDER, encoding="utf-8") as f:
+            return json.load(f)
+    return []
+
+
 def fact_files():
-    return sorted(glob.glob(os.path.join(ROOT, "facts", "*.json")))
+    order = publish_order()
+    rank = {fid: i for i, fid in enumerate(order)}
+    files = sorted(glob.glob(os.path.join(ROOT, "facts", "*.json")))
+    return sorted(files, key=lambda p: rank.get(fact_id(p), len(order)))
 
 
 def next_fact():
@@ -155,6 +172,26 @@ def cmd_durum():
         print(f"  {p['date']}  {p['fact_id']}  {p.get('url', '')}")
     if left:
         print("sıradaki:", os.path.basename(left[0]))
+
+
+def cmd_plan():
+    pub = load_published()
+    done = {x["fact_id"] for x in pub}
+    day = datetime.date.fromisoformat(today())
+    if pub and pub[-1].get("date") == today():
+        day += datetime.timedelta(days=1)
+    names = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"]
+    files = fact_files()
+    for path in files:
+        fid = fact_id(path)
+        if fid in done:
+            continue
+        with open(path, encoding="utf-8") as f:
+            title = json.load(f)["title"]
+        print(f"{day:%d.%m.%Y} {names[day.weekday()]}  {fid:26s} {title}")
+        day += datetime.timedelta(days=1)
+    for fid in set(publish_order()) - {fact_id(p) for p in files}:
+        print(f"UYARI: sira.json içindeki '{fid}' facts/ klasöründe yok")
 
 
 def cmd_hazirla(yeniden=False, zorla=False):
@@ -222,6 +259,8 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "durum":
         cmd_durum()
+    elif cmd == "plan":
+        cmd_plan()
     elif cmd == "hazirla":
         cmd_hazirla(yeniden="--yeniden" in sys.argv[2:], zorla="--zorla" in sys.argv[2:])
     elif cmd == "bitir" and len(sys.argv) == 4:

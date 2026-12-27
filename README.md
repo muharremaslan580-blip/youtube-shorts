@@ -18,6 +18,7 @@ python3 make_short.py facts/002-ahtapot.json --check    # dosyayı ve emojileri 
 python3 dinle.py facts/002-ahtapot.json                 # seslendirmeyi Whisper'a dinletip kontrol et
 python3 make_short.py facts/002-ahtapot.json            # videoyu üret -> out/002-ahtapot/
 python3 gunluk.py durum                             # kaç bilgi kaldı
+python3 gunluk.py plan                              # hangi gün hangi video çıkacak
 python3 gunluk.py hazirla                           # sıradaki bilgiyi üret, linke koy
 python3 gunluk.py bitir 002-ahtapot <video_id>      # yüklendi olarak kaydet
 ```
@@ -28,7 +29,7 @@ Sesi değiştirmek için: `--voice tr-TR-AhmetNeural`.
 
 Her sabah 07:40'ta (İstanbul) otomatik çalışır; video 08:00'de yayına girer:
 
-1. `gunluk.py hazirla`: `published.json` içinde olmayan ilk bilgiyi seçer, videoyu üretir, videoyu
+1. `gunluk.py hazirla`: `sira.json` sırasına göre, `published.json` içinde olmayan ilk bilgiyi seçer, videoyu üretir, videoyu
    GitHub'daki geçici `video-temp` dalına (üzerine yazarak) koyar ve herkese açık linki yazar. O gün
    zaten yükleme yapıldıysa 4 koduyla, bilgi kalmadıysa 3 koduyla çıkar.
 2. Windsor.ai YouTube bağlantısı, `upload_video` ile o linkten videoyu gizli yükler ve `publish_at`
@@ -46,7 +47,9 @@ alınamazsa edge-tts güncellenip bir kez daha denenir; yine olmazsa o gün vide
 
 ## Yeni bilgi yazma kuralları
 
-Her bilgi `facts/NNN-kisa-ad.json` dosyasıdır (sıra numarası dosya adıyla belirlenir).
+Her bilgi `facts/NNN-kisa-ad.json` dosyasıdır. Yayın sırası `sira.json`'daki id listesidir; orada
+olmayan bilgiler dosya adı sırasıyla en sona kalır. Türk tarihi, Türkiye ve futbol videolarını diğer
+konularla dönüşümlü diz.
 
 ```json
 {
@@ -107,6 +110,25 @@ Her bilgi `facts/NNN-kisa-ad.json` dosyasıdır (sıra numarası dosya adıyla b
 - Hashtag: konunun ana hashtag'ini başlığa da koy ("... 🦅 #beşiktaş #karakartal #shorts").
   Açıklamada Türkçe karakterli ve karaktersiz hâli birlikte olsun (#beşiktaş #besiktas), lakapları
   da ekle (#karakartal, #cimbom). 6-8 hashtag yeter; 60'ı geçerse YouTube hepsini yok sayar.
+
+## Konu fikirleri (kaynakları tutuyor, henüz yazılmadı)
+
+Kullanıcı Türk tarihi ve Türk savaş tarihi istiyor; yeni bilgi yazarken önce bunlardan seç
+(`turk` teması, "📜 TÜRK TARİHİ" / "⚔️ SAVAŞ TARİHİ" etiketi). Yazınca listeden sil.
+
+- Ertuğrul gemisi: 1890'da Japon köylüler 69 denizciyi kurtardı; 1985'te Türk Hava Yolları Tahran'da
+  mahsur kalan 215 Japon'u aldı (95 yıl sonra).
+- Kanuni'nin ölümü: 1566 Zigetvar kuşatmasında öldü, ordudan 40 günden fazla saklandı (kaynaklarda 42
+  ya da 48 gün; kesin sayı verme).
+- Piri Reis haritası: 1513'te çizildi, 1929'da Topkapı Sarayı'nda bulundu, Kolomb'un kayıp haritasından
+  izler taşıyor.
+- Orhun Yazıtları: Türkçenin en eski metinlerini 1893'te Danimarkalı Vilhelm Thomsen çözdü.
+- Kadınların milletvekili seçme hakkı: Türkiye 1934, Fransa 1944, İsviçre 1971.
+- Kut'ül Amare (1916): İngilizlerin 2 milyon sterlinlik teklifi reddedildi, yaklaşık 13 bin asker
+  teslim oldu.
+- Malazgirt (1071): Alp Arslan esir aldığı imparatoru serbest bıraktı; onu sonra Bizanslılar kör etti.
+- Nusret mayın gemisi: 18 Mart (Çanakkale Zaferi) günü yayınlamak için sakla. Mayın sayısı kaynaklarda
+  26 ya da 20; Bouvet, Irresistible ve Ocean battı.
 
 ## Lisanslar
 
