@@ -51,7 +51,7 @@ Her bilgi `facts/NNN-kisa-ad.json` dosyasıdır (sıra numarası dosya adıyla b
 ```json
 {
   "id": "016-ornek",                 // dosya adıyla aynı
-  "theme": "space",                  // festive, space, ocean, nature, history, science, warm, bjk, fb, gs
+  "theme": "space",                  // festive, space, ocean, nature, history, science, warm, bjk, fb, gs, turk (Türk tarihi)
   "kicker": "🚀 UZAY",               // üstteki küçük etiket
   "title": "Kısa, Merak Uyandıran Başlık! 🪐 #shorts",   // en fazla 100 karakter, < > yok
   "scenes": [
@@ -88,7 +88,8 @@ Her bilgi `facts/NNN-kisa-ad.json` dosyasıdır (sıra numarası dosya adıyla b
   "Avrupalılar" → "avrupadırlar", "Venüs'te" → "ve niste"; kelimeyi cümlenin ortasına al. Ayrıca
   "tırnaklarımızın" → "tüneklerimizin" ("bir tırnağın" temiz), "yününe" → "yönüne" ("yumuşacık
   yününe" temiz), "içi boş" → "içi borç" ("içleri boş" temiz), "sığar" → "sar". Yabancı özel adları
-  (Telstar, Stonehenge, Pickles) bozuk okuyor, kullanma. Böyle yerlerde cümleyi değiştir.
+  (Telstar, Stonehenge, Pickles) bozuk okuyor, kullanma. "Üçgen kelimesini Atatürk türetti" →
+  "ata türktüretti" ("Üçgen kelimesi Atatürk'ün buluşu" temiz). Böyle yerlerde cümleyi değiştir.
 - **Yumuşak l:** Emel çıplak "kartal"ı ince l ile, "kartel" gibi okuyor. Ekli hâlleri kalın
   çıkıyor: "Kara Kartallar", "kartaldır", "kartaldan". Bazen bağlam da yumuşatıyor: "Bal nem
   çekerse" ince, "Bal, nem çekerse" kalın. Whisper bunu duymaz; `dinle.py` sesten ölçüp uyarır.

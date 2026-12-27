@@ -1,0 +1,64 @@
+{
+  "id": "029-ucgen-ataturk",
+  "theme": "turk",
+  "kicker": "📜 TÜRK TARİHİ",
+  "title": "Üçgen Kelimesini Atatürk Türetti! 📐 #atatürk #shorts",
+  "scenes": [
+    {
+      "text": "Üçgen kelimesi Atatürk'ün buluşu!",
+      "emoji": "Triangular ruler"
+    },
+    {
+      "text": "Eskiden okulda üçgenin adı müsellesti!",
+      "emoji": "Books",
+      "big": "MÜSELLES",
+      "small": "üçgenin eski adı"
+    },
+    {
+      "text": "1937'de bir geometri kitabı çıktı ama kapağında yazarın adı yoktu.",
+      "emoji": "Blue book"
+    },
+    {
+      "text": "Kitabı yazan Atatürk'tü!",
+      "emoji": "Pencil"
+    },
+    {
+      "text": "Açı, çember, yarıçap, artı ve eksi de onun kelimeleri.",
+      "emoji": "Plus"
+    },
+    {
+      "text": "Aynı yıl Sivas'ta bir liseye gidip geometri dersi bile verdi!",
+      "emoji": "School"
+    },
+    {
+      "text": "Matematikte bugün hâlâ onun kelimelerini kullanıyoruz!",
+      "emoji": "Graduation cap"
+    }
+  ],
+  "description": "Atatürk 1936-37 kışında Dolmabahçe Sarayı'nda 44 sayfalık bir geometri kitabı yazdı; kitap 1937'de yazar adı olmadan basıldı. Agop Dilaçar'ın önsözüne göre üçgen, açı, çember, yarıçap, artı, eksi ve toplam gibi terimleri Atatürk türetti. 13 Kasım 1937'de Sivas Lisesi'nde geometri dersi de verdi.",
+  "tags": [
+    "atatürk",
+    "üçgen",
+    "geometri",
+    "türk tarihi",
+    "türk dil kurumu",
+    "matematik",
+    "ilginç bilgiler",
+    "bunu biliyor muydun",
+    "shorts"
+  ],
+  "hashtags": [
+    "#shorts",
+    "#atatürk",
+    "#ataturk",
+    "#türktarihi",
+    "#turktarihi",
+    "#geometri",
+    "#ilginçbilgiler",
+    "#bunubiliyormuydun"
+  ],
+  "sources": [
+    "Atatürk: Geometri (Türk Dil Kurumu baskısı, A. Dilaçar'ın önsözü)",
+    "Millî Eğitim Bakanlığı: Atatürk Sivas Lisesi'nde geometri dersinde, 13 Kasım 1937"
+  ]
+}
