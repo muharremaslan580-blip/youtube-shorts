@@ -150,6 +150,9 @@ kalırsa aynı komut çizilmiş kareleri atlayıp sürdürür.
   `yazi/` başlık ve alt yazılar, `birlestir.py` renk, ışık ve son video.
 - Yeni konu: bir JSON (metin + `cekimler` listesi) ve `cekimler.py` içine çekim başına bir `c_<ad>(sure)` işlevi. Kesmeler
   seslendirmenin kelime zamanlarından hesaplanır (`"sahne"`, istenirse `"kelime"`).
+- Yayın: `python3 uc_boyut/uret.py <json> --adim yayin` videoyu yükleme linkine koyar ve Windsor'a verilecek bilgiyi yazar.
+  Yükledikten sonra `python3 gunluk.py bitir <id> <video_id>`: o günün otomatik görevi "zaten yüklendi" deyip durur,
+  sıradaki videolar bir gün kayar.
 - Önce küçük önizleme: `cd uc_boyut && ../cache/bpy-venv/bin/python cekimler.py tepe /tmp/on --sure 3 --kare 0,36,71 --gen 288`.
   Her çekimin ilk ve son karesine bak: kamera duvara, askere girmesin.
 - Aynı düzlemde üst üste binen iki yüzey simsiyah çıkar; birini 20 cm kaydır.

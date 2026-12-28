@@ -3,6 +3,8 @@
     python3 uc_boyut/uret.py uc_boyut/fatih-gemiler.json [--adim kare,yazi,ses,birlestir] [--isci 4]
 
 Çizilmiş kareler atlanır; yarıda kesilirse aynı komut kaldığı yerden sürer.
+Yayın: --adim yayin videoyu yükleme linkine koyup yükleme bilgisini yazar. Windsor'a yükledikten sonra
+python3 gunluk.py bitir <id> <video_id>; o günün otomatik görevi "zaten yüklendi" deyip durur, sıradaki videolar bir gün kayar.
 Blender (bpy) yoksa: python3 -m venv cache/bpy-venv && cache/bpy-venv/bin/pip install bpy
 """
 import argparse
@@ -103,6 +105,21 @@ def sesi_kur(tl, ses, plan, cikis):
     return yol
 
 
+def yayina_hazirla(bilgi, hedef):
+    """Videoyu yükleme linkine koyar; son satıra gunluk.py hazirla ile aynı düzende JSON yazar."""
+    import gunluk as g
+    pub = g.load_published()
+    if pub and pub[-1].get("date") == g.today():
+        sys.exit(f"bugün zaten video yüklendi: {pub[-1]['fact_id']}")
+    if sum(p.get("pacific_day") == g.pacific_day() for p in pub) >= g.WINDSOR_DAILY_LIMIT:
+        sys.exit(f"Windsor günlük hakkı dolu, yenisi {g.windsor_reset():%d.%m.%Y %H:%M}'de açılır")
+    ne_zaman = g.publish_time()
+    aciklama = ms.build_description(bilgi).split("\n\nEmoji görselleri:")[0]       # 3D videoda emoji görseli yok
+    print(json.dumps({"fact_id": bilgi["id"], "video_url": g.push_video(hedef), "title": bilgi["title"], "description": aciklama, "tags": bilgi.get("tags", []),
+                      "category_id": "27", "made_for_kids": False, "privacy_status": "private" if ne_zaman else "public",
+                      "publish_at": ne_zaman.isoformat() if ne_zaman else None}, ensure_ascii=False))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("bilgi")
@@ -113,6 +130,9 @@ def main():
     bilgi = ms.load_fact(a.bilgi)
     cikis = os.path.join(KOK, "out", bilgi["id"])
     os.makedirs(cikis, exist_ok=True)
+    hedef = os.path.join(cikis, bilgi["id"] + ".mp4")
+    if a.adim == "yayin":
+        return yayina_hazirla(bilgi, hedef)
     tl, ses = ms.build(bilgi, ms.DEFAULT_VOICE, "+6%", allow_fallback=False)
     plan = kesimler(bilgi, tl)
     print("çekimler:", ", ".join(f"{c['ad']} {c['ilk']}-{c['son']}" for c in plan), flush=True)
@@ -125,7 +145,6 @@ def main():
         sesi_kur(tl, ses, plan, cikis)
     if "birlestir" in adim:
         from birlestir import birlestir
-        hedef = os.path.join(cikis, bilgi["id"] + ".mp4")
         birlestir(plan, cikis, FPS, os.path.join(cikis, "ses.wav"), hedef, a.isci, bilgi["title"])
         print("video:", hedef, f"{os.path.getsize(hedef) / 1e6:.1f} MB")
 
