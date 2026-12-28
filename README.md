@@ -132,8 +132,31 @@ Kullanıcı Türk tarihi ve Türk savaş tarihi istiyor; yeni bilgi yazarken ön
 - Nusret mayın gemisi: 18 Mart (Çanakkale Zaferi) günü için sakla (`"gun": "2027-03-18"`). Mayın sayısı kaynaklarda
   26 ya da 20; Bouvet, Irresistible ve Ocean battı.
 
+## 3D videolar (`uc_boyut/`)
+
+Emojili günlük formatın yanında, yüzsüz figürlü 3D tarih hikâyeleri için ayrı bir üretici. Günlük otomasyon buraya dokunmaz.
+
+```bash
+python3 -m venv cache/bpy-venv && cache/bpy-venv/bin/pip install bpy     # bir kez; Blender, ~1 GB
+python3 uc_boyut/uret.py uc_boyut/fatih-gemiler.json                     # hepsi: kare, yazı, ses, birleştirme
+python3 uc_boyut/uret.py uc_boyut/fatih-gemiler.json --adim yazi,ses,birlestir   # kareler durur, gerisi yenilenir
+```
+
+Çıktı `out/<id>/<id>.mp4` (1080x1920, 24 kare/sn). 24 saniyelik video 4 çekirdekte yaklaşık 45 dakikada çizilir; yarıda
+kalırsa aynı komut çizilmiş kareleri atlayıp sürdürür.
+
+- `yapi.py` ağ ve malzemeler, `varlik.py` hazır parçalar (yeniçeri, Bizanslı, Fatih, kadırga, zincir, sur, Ayasofya, Galata,
+  çadır, tuğ, sancak, ağaç), `sahne.py` gök, ışık ve kamera, `cekimler.py` çekimler, `ses.py` müzik ve sahne sesleri,
+  `yazi/` başlık ve alt yazılar, `birlestir.py` renk, ışık ve son video.
+- Yeni konu: bir JSON (metin + `cekimler` listesi) ve `cekimler.py` içine çekim başına bir `c_<ad>(sure)` işlevi. Kesmeler
+  seslendirmenin kelime zamanlarından hesaplanır (`"sahne"`, istenirse `"kelime"`).
+- Önce küçük önizleme: `cd uc_boyut && ../cache/bpy-venv/bin/python cekimler.py tepe /tmp/on --sure 3 --kare 0,36,71 --gen 288`.
+  Her çekimin ilk ve son karesine bak: kamera duvara, askere girmesin.
+- Aynı düzlemde üst üste binen iki yüzey simsiyah çıkar; birini 20 cm kaydır.
+- Malzemelerde `emission_sampling = "NONE"` kalsın; kalkarsa sis katmanı ışık sayılır ve çizim iki kat yavaşlar.
+
 ## Lisanslar
 
 - Emoji görselleri: [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT)
-- Yazı tipi: Montserrat (SIL Open Font License)
+- Yazı tipleri: Montserrat ve 3D başlıklarda Anton (SIL Open Font License)
 - Yedek ses: Piper "fettah" (veri seti CC0), [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) ile

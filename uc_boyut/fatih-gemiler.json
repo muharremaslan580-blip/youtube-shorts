@@ -1,0 +1,108 @@
+{
+  "id": "3d-fatih-gemiler",
+  "theme": "turk",
+  "kicker": "⚔️ SAVAŞ TARİHİ",
+  "title": "Fatih Gemileri Karadan Yürüttü! ⛵ #fatihsultanmehmet #shorts",
+  "scenes": [
+    {
+      "text": "Fatih 21 yaşında gemileri karadan yürüttü!"
+    },
+    {
+      "text": "Bizans, Haliç'in girişini dev bir zincirle kapatmıştı."
+    },
+    {
+      "text": "Fatih Sultan Mehmet inanılmaz bir emir verdi:",
+      "bol": [
+        3,
+        1,
+        3
+      ]
+    },
+    {
+      "text": "Gemiler karadan gidecek!"
+    },
+    {
+      "text": "Askerler yola yağlı kütükler dizdi."
+    },
+    {
+      "text": "Yaklaşık 70 gemiyi halatlarla tepeden aşırdılar.",
+      "bol": [
+        3,
+        1,
+        2
+      ]
+    },
+    {
+      "text": "Bizanslılar gemileri bir anda Haliç'te görünce donup kaldı!"
+    },
+    {
+      "text": "37 gün sonra İstanbul fethedildi!",
+      "bol": [
+        3,
+        2
+      ]
+    }
+  ],
+  "cekimler": [
+    {
+      "ad": "tepe",
+      "sahne": 0,
+      "baslik": "GEMİLERİ KARADAN\nYÜRÜTTÜ!",
+      "alt": "Fatih, 21 yaşında",
+      "boy": 168
+    },
+    {
+      "ad": "zincir",
+      "sahne": 1,
+      "baslik": "HALİÇ",
+      "alt": "İstanbul'un limanı"
+    },
+    {
+      "ad": "durdu",
+      "sahne": 1,
+      "kelime": 3,
+      "baslik": "DEV ZİNCİR"
+    },
+    {
+      "ad": "emir",
+      "sahne": 2,
+      "baslik": "NİSAN 1453",
+      "alt": "İstanbul kuşatması"
+    },
+    {
+      "ad": "kilic",
+      "sahne": 3,
+      "baslik": "KARADAN!",
+      "boy": 236
+    },
+    {
+      "ad": "kutuk",
+      "sahne": 4,
+      "baslik": "YAĞLI KÜTÜKLER"
+    },
+    {
+      "ad": "yetmis",
+      "sahne": 5,
+      "baslik": "70 GEMİ",
+      "boy": 236
+    },
+    {
+      "ad": "surdan",
+      "sahne": 6,
+      "baslik": "SÜRPRİZ!"
+    },
+    {
+      "ad": "dondu",
+      "sahne": 6,
+      "kelime": 6,
+      "baslik": "ŞOK!",
+      "boy": 250
+    },
+    {
+      "ad": "fetih",
+      "sahne": 7,
+      "baslik": "29 MAYIS 1453",
+      "alt": "İstanbul'un fethi"
+    }
+  ]
+}

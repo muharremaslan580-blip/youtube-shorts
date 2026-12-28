@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<style>
+/* 3D videoların saydam yazı katmanı: üstte sarı başlık, altta kelime kelime alt yazı, toz ve ışık */
+@font-face { font-family: 'Anton'; src: url('anton-latin-ext-400-normal.woff2') format('woff2'); unicode-range: U+0100-02FF, U+1E00-1EFF, U+20A0-20CF; }
+@font-face { font-family: 'Anton'; src: url('anton-latin-400-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+2000-206F; }
+@font-face { font-family: 'Mont'; src: url('../../assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+* { margin: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+#golge { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4,10,24,.34) 0, rgba(4,10,24,0) 27%, rgba(4,6,12,0) 60%, rgba(4,6,12,.16) 73%, rgba(4,6,12,.10) 100%); }
+canvas { position: absolute; inset: 0; }
+#ust { position: absolute; left: 0; width: 1080px; top: 196px; text-align: center; transform-origin: 50% 45%; }
+#bas { font-family: 'Anton'; font-size: 200px; line-height: 1.12; letter-spacing: .012em; color: #FFD60A; -webkit-text-stroke: 30px #000; paint-order: stroke fill;
+  white-space: pre; display: inline-block; filter: drop-shadow(0 12px 14px rgba(0,0,0,.45)); }
+#alt { font-family: 'Mont'; font-weight: 900; font-size: 58px; line-height: 1.1; color: #fff; -webkit-text-stroke: 13px #000; paint-order: stroke fill; margin-top: 16px; white-space: pre;
+  filter: drop-shadow(0 6px 8px rgba(0,0,0,.45)); }
+#yazi { position: absolute; left: 120px; width: 840px; top: 1190px; height: 300px; display: flex; align-items: center; justify-content: center; text-align: center; }
+#ic { font-family: 'Mont'; font-weight: 900; font-size: 88px; line-height: 1.14; text-wrap: balance; filter: drop-shadow(0 8px 9px rgba(0,0,0,.5)); }
+#ic span { display: inline-block; margin: 0 .03em; color: #fff; -webkit-text-stroke: .2em #000; paint-order: stroke fill; transform-origin: 50% 60%; }
+#parla { position: absolute; inset: 0; background: #FFF4DA; opacity: 0; }
+</style></head>
+<body>
+<div id="golge"></div><canvas id="toz" width="1080" height="1920"></canvas>
+<div id="ust"><div id="bas"></div><div id="alt"></div></div>
+<div id="yazi"><div id="ic"></div></div><div id="parla"></div>
+<script>
+const $ = i => document.getElementById(i);
+let D, son = {}, zerre = [];
+const kis = (x, a, b) => Math.min(b, Math.max(a, x)), cik = p => 1 - (1 - p) ** 3;
+const esneme = p => p >= 1 ? 1 : 1 + 2.6 * (p - 1) ** 3 + 1.6 * (p - 1) ** 2;   // hafif taşarak oturur
+
+window.init = async d => {
+  D = d;
+  await Promise.all(['200px Anton', '900 88px Mont'].map(f => document.fonts.load(f, 'İıŞşĞğÇçÖöÜü 21!')));
+  let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  zerre = Array.from({ length: 46 }, () => ({ x: r() * 1080, y: r() * 1920, r: 1.6 + 5.5 * r() ** 2.2, vx: 8 + 26 * r(), vy: -6 - 20 * r(), f: r() * 6.28, a: .22 + .5 * r() }));
+};
+
+function baslik(t) {
+  const b = D.baslik.find(x => t >= x.bas - 1e-6 && t < x.son - 1e-6);
+  if (son.b !== b) {
+    son.b = b;
+    $('ust').style.display = b ? '' : 'none';
+    if (b) {
+      $('bas').textContent = b.yazi; $('alt').textContent = b.alt || '';
+      $('alt').style.marginTop = /[ÇŞ]/.test(b.yazi.split('\n').pop()) ? '46px' : '14px';      // çengel alt satıra değmesin
+      $('bas').style.fontSize = (b.boy || 200) + 'px';
+      const w = $('bas').offsetWidth;
+      if (w > 900) $('bas').style.fontSize = (b.boy || 200) * 900 / w + 'px';
+    }
+  }
+  if (!b) return;
+  const p = kis((t - b.bas) / .24, 0, 1), ilk = b.bas < .01;
+  const o = 1.45 - .45 * esneme(p), k = ilk ? 1.05 - .05 * cik(p) : o;
+  const nefes = 1 + .016 * (t - b.bas);
+  $('ust').style.transform = `scale(${k * nefes}) rotate(${(ilk ? 0 : -3 * (1 - cik(p))).toFixed(3)}deg)`;
+  $('ust').style.opacity = ilk ? 1 : kis(p * 2.4, 0, 1);
+  $('alt').style.opacity = ilk ? 1 : kis((t - b.bas - .14) / .14, 0, 1);
+}
+
+function altyazi(t) {
+  const c = D.parca.find(x => t >= x.bas - .06 && t < x.son - .06);
+  if (son.c !== c) {
+    son.c = c;
+    $('ic').innerHTML = c ? c.k.map(k => `<span>${k.y}</span>`).join(' ') : '';
+  }
+  if (!c) return;
+  const p = cik(kis((t - c.bas + .06) / .13, 0, 1));
+  $('ic').style.transform = `scale(${.86 + .14 * p})`;
+  $('ic').style.opacity = .35 + .65 * p;
+  let on = -1;
+  c.k.forEach((k, i) => { if (t >= k.bas - .03) on = i; });
+  [...$('ic').children].forEach((e, i) => {
+    const q = i === on ? kis((t - c.k[i].bas + .03) / .12, 0, 1) : 0;
+    e.style.color = i === on ? '#FFD60A' : '#fff';
+    e.style.transform = i === on ? `scale(${1 + .10 * Math.sin(q * Math.PI)})` : '';
+  });
+}
+
+window.renderAt = t => {
+  baslik(t); altyazi(t);
+  const g = $('toz').getContext('2d'); g.clearRect(0, 0, 1080, 1920);
+  for (const z of zerre) {
+    const x = ((z.x + z.vx * t * 2 + 14 * Math.sin(t * .9 + z.f)) % 1100 + 1100) % 1100 - 10, y = ((z.y + z.vy * t * 2) % 1940 + 1940) % 1940 - 10;
+    const a = z.a * (.55 + .45 * Math.sin(t * 1.7 + z.f)), gr = g.createRadialGradient(x, y, 0, x, y, z.r * 2.2);
+    gr.addColorStop(0, `rgba(255,240,208,${a})`); gr.addColorStop(.45, `rgba(255,232,190,${a * .45})`); gr.addColorStop(1, 'rgba(255,225,170,0)');
+    g.fillStyle = gr; g.fillRect(x - z.r * 2.2, y - z.r * 2.2, z.r * 4.4, z.r * 4.4);
+  }
+  let f = 0;
+  for (const k of D.parla) if (t >= k.t - 1e-6) f = Math.max(f, k.g * Math.exp(-(t - k.t) / .055));
+  $('parla').style.opacity = f < .02 ? 0 : f;
+};
+</script></body></html>
