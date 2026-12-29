@@ -7,7 +7,7 @@ bu videonun yerini aldığı bilgi), çekimlerde vurus ve parla (kesmedeki sars�
 Çizilmiş kareler atlanır; yarıda kesilirse aynı komut kaldığı yerden sürer.
 Yayın: JSON'da "yerine" varsa gunluk.py hazirla bu videoyu kendisi bulur. Yoksa --adim yayin videoyu yükleme linkine koyup yükleme bilgisini yazar. Windsor'a yükledikten sonra
 python3 gunluk.py bitir <id> <video_id>; o günün otomatik görevi "zaten yüklendi" deyip durur, sıradaki videolar bir gün kayar.
-Blender (bpy) yoksa: python3 -m venv cache/bpy-venv && cache/bpy-venv/bin/pip install bpy
+Blender (bpy) yoksa: python3 -m venv cache/bpy-venv && cache/bpy-venv/bin/pip install bpy pillow
 """
 import argparse
 import importlib

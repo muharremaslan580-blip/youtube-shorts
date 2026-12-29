@@ -1,0 +1,120 @@
+{
+  "id": "3d-ucgen",
+  "yerine": "029-ucgen-ataturk",
+  "sahneler": "ucgen.py",
+  "hazirlik": "ucgen_cizim.py",
+  "ses": "ucgen_ses",
+  "ornek": 3,
+  "theme": "turk",
+  "kicker": "📜 TÜRK TARİHİ",
+  "title": "Üçgen Kelimesini Atatürk Türetti! 📐 #atatürk #shorts",
+  "description": "Atatürk 1936-37 kışında Dolmabahçe Sarayı'nda 44 sayfalık bir geometri kitabı yazdı; kitap 1937'de yazar adı olmadan basıldı. Agop Dilaçar'ın önsözüne göre üçgen, açı, çember, yarıçap, artı, eksi ve toplam gibi terimleri Atatürk türetti. 13 Kasım 1937'de Sivas Lisesi'nde geometri dersi de verdi. (Videodaki sınıf, saray ve kitap kapağı temsilî 3D çizimlerdir.)",
+  "tags": [
+    "atatürk",
+    "üçgen",
+    "geometri",
+    "türk tarihi",
+    "türk dil kurumu",
+    "matematik",
+    "ilginç bilgiler",
+    "3d animasyon",
+    "shorts"
+  ],
+  "hashtags": [
+    "#shorts",
+    "#atatürk",
+    "#ataturk",
+    "#türktarihi",
+    "#turktarihi",
+    "#geometri",
+    "#ilginçbilgiler",
+    "#bunubiliyormuydun"
+  ],
+  "sources": [
+    "Atatürk: Geometri (Türk Dil Kurumu baskısı, A. Dilaçar'ın önsözü)",
+    "Millî Eğitim Bakanlığı: Atatürk Sivas Lisesi'nde geometri dersinde, 13 Kasım 1937"
+  ],
+  "scenes": [
+    {
+      "text": "Üçgen kelimesi Atatürk'ün buluşu!"
+    },
+    {
+      "text": "Eskiden okulda üçgenin adı müsellesti!"
+    },
+    {
+      "text": "1937'de bir geometri kitabı çıktı ama kapağında yazarın adı yoktu."
+    },
+    {
+      "text": "Kitabı yazan Atatürk'tü!"
+    },
+    {
+      "text": "Açı, çember, yarıçap, artı ve eksi de onun kelimeleri."
+    },
+    {
+      "text": "Aynı yıl Sivas'ta bir liseye gidip geometri dersi bile verdi!"
+    },
+    {
+      "text": "Matematikte bugün hâlâ onun kelimelerini kullanıyoruz!"
+    }
+  ],
+  "cekimler": [
+    {
+      "ad": "ucgen",
+      "sahne": 0,
+      "baslik": "ÜÇGEN KELİMESİ\nATATÜRK'ÜN!",
+      "boy": 160
+    },
+    {
+      "ad": "musel",
+      "sahne": 1,
+      "baslik": "MÜSELLES",
+      "alt": "üçgenin eski adı"
+    },
+    {
+      "ad": "kitap",
+      "sahne": 2,
+      "baslik": "1937",
+      "alt": "Geometri kitabı çıktı",
+      "vurus": 0.5
+    },
+    {
+      "ad": "yazarsiz",
+      "sahne": 2,
+      "kelime": 5,
+      "baslik": "YAZARI KİM?"
+    },
+    {
+      "ad": "yazan",
+      "sahne": 3,
+      "baslik": "ATATÜRK\nYAZDI!",
+      "boy": 176,
+      "vurus": 0.6,
+      "parla": 0.45
+    },
+    {
+      "ad": "kelime",
+      "sahne": 4,
+      "baslik": "BUNLAR DA ONUN!",
+      "boy": 160
+    },
+    {
+      "ad": "sivas",
+      "sahne": 5,
+      "baslik": "SİVAS LİSESİ",
+      "alt": "13 Kasım 1937"
+    },
+    {
+      "ad": "ders",
+      "sahne": 5,
+      "kelime": 6,
+      "baslik": "DERS BİLE\nVERDİ!",
+      "boy": 176
+    },
+    {
+      "ad": "bugun",
+      "sahne": 6,
+      "baslik": "BUGÜN HÂLÂ\nONUN KELİMELERİ!",
+      "boy": 160
+    }
+  ]
+}

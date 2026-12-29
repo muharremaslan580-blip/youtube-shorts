@@ -138,7 +138,7 @@ Emojili günlük formatın yanında, yüzsüz figürlü 3D hikâyeler için ayr�
 olanı kullanır (aşağıda "Yayın").
 
 ```bash
-python3 -m venv cache/bpy-venv && cache/bpy-venv/bin/pip install bpy     # bir kez; Blender, ~1 GB
+python3 -m venv cache/bpy-venv && cache/bpy-venv/bin/pip install bpy pillow     # bir kez; Blender, ~1 GB
 python3 uc_boyut/uret.py uc_boyut/fatih-gemiler.json                     # hepsi: kare, yazı, ses, birleştirme
 python3 uc_boyut/uret.py uc_boyut/fatih-gemiler.json --adim yazi,ses,birlestir   # kareler durur, gerisi yenilenir
 ```

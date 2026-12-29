@@ -115,7 +115,9 @@ def _resim(ad):
 
 
 def m_sayfa(ad, arka=None, parla=None):
-    """Sayfa resmi. arka: yaprağın öteki yüzü. parla=(maske, güç): mürekkep üzerinde gezen ışık dalgası (DALGA düğümü)."""
+    """Sayfa resmi (ya da hazır malzeme). arka: yaprağın öteki yüzü. parla=(maske, güç): mürekkep üzerinde gezen ışık dalgası (DALGA düğümü)."""
+    if not isinstance(ad, str):
+        return ad
     def kur(nt, b, tc):
         t = _dugum(nt, "ShaderNodeTexImage", image=_resim(ad))
         nt.links.new(tc.outputs["UV"], t.inputs[0])
@@ -488,8 +490,17 @@ def kesis(eller, egim=.10, bas=(0, .10), parmak=(False, False), renk="#6C4C38", 
     return y.mesh("kesis", 60), uc
 
 
-def adam(eller, egim=0.0, bas=(0, 0), govde="#2C3242", kol=None, sac="#2B1C12", gozluk="#17171A", sapka=None, kravat="#9E2B2B", papyon=False, parmak=(False, False), yalniz_v=False):
-    """Takım elbiseli / yelekli adam. kol verilirse kollar o renk gömlek."""
+def _sac(y, B, renk, uzun=0.0):
+    """Kısa saç; uzun>0: arkada enseye doğru uzar (radyan)."""
+    q, A = np.meshgrid(np.linspace(.001, 1, 16), np.linspace(0, TAU, 48, endpoint=False), indexing="ij")
+    ph = q * (np.radians(86 - 41 * np.cos(A) + 5 * np.cos(2 * A) + 7 * np.sin(A) * np.maximum(0, np.cos(A))) + uzun * np.clip(-np.cos(A), 0, 1))      # alın açık, yandan ayrık
+    g = .017 * (1 - q ** 6) + .0015 + .0030 * np.sin(15 * A + 7 * q + .8 * np.sin(9 * q)) * np.minimum(1, 3 * q)
+    P = np.stack([.012 + (.102 + g) * np.sin(ph) * np.cos(A), (.086 + g) * np.sin(ph) * np.sin(A), 1.665 + (.132 + g) * np.cos(ph)], -1)
+    y.izgara(P, malzeme("sac" + renk, srgb(renk), .75, leke=.45, leke_olcek=34, kabart=(70, .5)), kv=True, M=B)
+
+
+def adam(eller, egim=0.0, bas=(0, 0), govde="#2C3242", kol=None, sac="#2B1C12", gozluk="#17171A", sapka=None, kravat="#9E2B2B", papyon=False, parmak=(False, False), yalniz_v=False, fes=None, sakal=None):
+    """Takım elbiseli / yelekli adam. kol verilirse kollar o renk gömlek; fes, sakal: renkleri."""
     y, ten = Yapi(), m_ten()
     kum, kk, beyaz = kumas(govde), kumas(kol or govde), kumas("#DDD8CA")
     G = tas(0, 0, .9) @ rot("Y", egim) @ tas(0, 0, -.9)
@@ -521,11 +532,12 @@ def adam(eller, egim=0.0, bas=(0, 0), govde="#2C3242", kol=None, sac="#2B1C12", 
     B = G @ tas(0, 0, 1.5) @ rot("Z", bas[0]) @ rot("Y", bas[1]) @ tas(0, 0, -1.5)
     _bas(y, B, ten)
     if sac:
-        q, A = np.meshgrid(np.linspace(.001, 1, 16), np.linspace(0, TAU, 48, endpoint=False), indexing="ij")
-        ph = q * np.radians(86 - 41 * np.cos(A) + 5 * np.cos(2 * A) + 7 * np.sin(A) * np.maximum(0, np.cos(A)))      # alın açık, yandan ayrık
-        g = .017 * (1 - q ** 6) + .0015 + .0030 * np.sin(15 * A + 7 * q + .8 * np.sin(9 * q)) * np.minimum(1, 3 * q)
-        P = np.stack([.012 + (.102 + g) * np.sin(ph) * np.cos(A), (.086 + g) * np.sin(ph) * np.sin(A), 1.665 + (.132 + g) * np.cos(ph)], -1)
-        y.izgara(P, malzeme("sac" + sac, srgb(sac), .75, leke=.45, leke_olcek=34, kabart=(70, .5)), kv=True, M=B)
+        _sac(y, B, sac)
+    if sakal:
+        sk = malzeme("sac" + sakal, srgb(sakal), .8, leke=.3, leke_olcek=34, kabart=(70, .5))
+        y.kure((.060, .066, .062), sk, c=(.058, 0, 1.585), nu=12, nv=20, M=B)
+        for s in (1, -1):
+            y.kure((.016, .030, .012), sk, c=(.108, .024 * s, 1.638), nu=7, nv=12, M=B)
     if gozluk:
         gm = malzeme("gozluk" + gozluk, srgb(gozluk), .25)
         for s in (1, -1):
@@ -538,6 +550,12 @@ def adam(eller, egim=0.0, bas=(0, 0), govde="#2C3242", kol=None, sac="#2B1C12", 
         y.donel([(1.752, .108, .094), (1.750, .150, .135), (1.758, .172, .156), (1.764, .172, .156), (1.760, .150, .135), (1.764, .112, .098), (1.80, .113, .099), (1.84, .110, .096),
                  (1.875, .092, .080), (1.893, .055, .048), (1.897, .001, .001)], sm, n=44, M=M)
         y.donel([(1.766, .1155, .1015), (1.792, .1155, .1015)], kur, n=44, M=M)
+    if fes:
+        M = B @ tas(.004, 0, 0) @ rot("Y", .05)
+        y.donel([(1.742, .110, .096), (1.746, .114, .100), (1.80, .106, .093), (1.862, .097, .085), (1.868, .092, .080), (1.869, .001, .001)], kumas(fes), n=44, M=M)
+        ip = malzeme("puskul", srgb("#15151A"), .8)
+        y.boru(_ara([(0, 0, 1.868), (-.04, .03, 1.884), (-.092, .062, 1.862), (-.108, .072, 1.815), (-.112, .074, 1.775)], 4), .0055, ip, n=7, M=M)
+        y.donel([(1.778, .006, .006), (1.768, .013, .013), (1.720, .017, .017), (1.716, .001, .001)], ip, n=12, M=M @ tas(-.112, .074, 0))
     if yalniz_v:
         return np.concatenate(y.V).astype(np.float32), uc
     return y.mesh("adam", 60), uc

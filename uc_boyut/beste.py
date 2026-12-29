@@ -1,0 +1,337 @@
+"""Müzik ve efekt takımı: her video kendi kısa notasını (<ad>_ses.py) bu çalgılar, sesler ve Beste sınıfıyla yazar. Hazır kayıt yok, hepsi burada üretilir."""
+import math
+
+import numpy as np
+
+import make_short as ms
+import ses as s
+from ses import SR, TAU, dum, gum, gur, hz, koro, pirinc, suz, tek, yayli, yukselis, zaman, zil  # noqa: F401
+from voynich_ses import celesta, geri_vurus, isilti, kagit_patlamasi, ped, ruzgar, saat, titrek, tus_sesi, tuy_sesi, yaprak_sesi  # noqa: F401
+
+R = np.random.default_rng(2027)
+
+
+def _son(y, d=.02):
+    """Tıkırtı olmasın diye sonu yumuşak kapat."""
+    n = min(len(y), int(d * SR))
+    y[-n:] *= np.linspace(1, 0, n)
+    return y
+
+
+# ---------------------------------------------------------------- çalgılar
+def cekme(f, d=.9, sonme=.35, parlak=1.0, konum=.22, cift=0.0, g=1.0):
+    """Çekmeli tel."""
+    t = zaman(d)
+    y = np.zeros(len(t))
+    for c in ((0,) if not cift else (-cift / 2, cift / 2)):
+        ff = f * 2 ** (c / 1200)
+        for h in range(1, 30):
+            fr = ff * h * math.sqrt(1 + .00012 * h * h)
+            if fr > 9500:
+                break
+            y += abs(math.sin(math.pi * h * konum)) / h ** (1.75 - .55 * parlak) * np.sin(TAU * fr * t + R.random() * .4) * np.exp(-t * (1 + .20 * h / max(.3, parlak)) / sonme)
+    y = y * (.6 if cift else 1) + .22 * suz(gur(d), 400, 5200) * np.exp(-t / .004)
+    return g * _son(y * np.minimum(1, t / .0012))
+
+
+def pizz(f, g=1.0):
+    """Yaylıyı parmakla çekme."""
+    return cekme(f, .55, .13, .8, .30, 0, g * 1.25)
+
+
+def ud(f, d=1.0, g=1.0):
+    return cekme(f, d, .42, .62, .16, 3, g * 1.15)
+
+
+def kanun(f, d=1.1, g=1.0):
+    return cekme(f, d, .60, 1.55, .11, 7, g * .9)
+
+
+def gitar(f, d=1.2, g=1.0):
+    return cekme(f, d, .55, .95, .19, 0, g)
+
+
+def marimba(f, d=.8, g=1.0):
+    t = zaman(d)
+    y = np.sin(TAU * f * t) * np.exp(-t / .24) + .30 * np.sin(TAU * f * 3.93 * t + 1) * np.exp(-t / .06) + .12 * np.sin(TAU * f * 9.4 * t) * np.exp(-t / .022)
+    return g * _son((y + .18 * suz(gur(d), 300, 3500) * np.exp(-t / .005)) * np.minimum(1, t / .0012))
+
+
+def piyano(f, d=1.0, g=1.0):
+    t = zaman(d + .3)
+    u = 1.5 * (220 / f) ** .45
+    y = np.zeros(len(t))
+    for c in (-1.5, 1.2):
+        for h in range(1, 20):
+            fr = f * 2 ** (c / 1200) * h * math.sqrt(1 + .0004 * h * h)
+            if fr > 8000:
+                break
+            y += np.sin(TAU * fr * t + R.random() * 6.28) / h ** 1.35 * (.75 * np.exp(-t * (1 + .28 * h) / (u * .45)) + .25 * np.exp(-t * (1 + .10 * h) / u))
+    y = y / 1.6 + .20 * suz(gur(d + .3), 200, 2600) * np.exp(-t / .008)
+    return g * _son(y * np.minimum(1, t / .002) * np.where(t > d, np.exp(-(t - d) / .07), 1))
+
+
+def flut(f, d, g=1.0):
+    t = zaman(d + .12)
+    e = np.minimum(1, t / .045) * np.where(t > d, np.clip(1 - (t - d) / .12, 0, 1), 1) * (.9 + .1 * np.sin(TAU * 5.2 * t))
+    faz = TAU * np.cumsum(f * (1 + .005 * np.sin(TAU * 5.2 * t) * np.clip((t - .12) / .2, 0, 1))) / SR
+    y = np.sin(faz) + .32 * np.sin(2 * faz + 1) + .14 * np.sin(3 * faz + 2) + .05 * np.sin(4 * faz)
+    return g * (y + .10 * suz(gur(d + .12), f * .9, f * 3.2)) * e
+
+
+def ney(f, d, g=1.0):
+    """Nefesli, hafif kayarak giren üfleme."""
+    t = zaman(d + .18)
+    kay = 1 - .035 * np.exp(-t / .05)
+    faz = TAU * np.cumsum(f * kay * (1 + .008 * np.sin(TAU * 4.6 * t) * np.clip((t - .2) / .3, 0, 1))) / SR
+    e = np.minimum(1, t / .08) * np.where(t > d, np.clip(1 - (t - d) / .18, 0, 1), 1)
+    y = np.sin(faz) + .55 * np.sin(2 * faz + .6) + .30 * np.sin(3 * faz + 1.4) + .10 * np.sin(4 * faz)
+    return g * .8 * (y + .30 * suz(gur(d + .18), f, f * 4)) * e
+
+
+def klarnet(f, d, g=1.0):
+    t = zaman(d + .08)
+    e = np.minimum(1, t / .03) * np.where(t > d, np.clip(1 - (t - d) / .08, 0, 1), 1)
+    faz = TAU * np.cumsum(f * (1 + .004 * np.sin(TAU * 5 * t) * np.clip((t - .15) / .2, 0, 1))) / SR
+    return g * sum(a * np.sin(h * faz) for h, a in ((1, 1), (3, .42), (5, .22), (7, .12), (2, .06), (9, .05))) * e
+
+
+def pad(f, d, g=1.0, art=.25):
+    """Yumuşak elektronik zemin."""
+    t = zaman(d + .5)
+    e = np.minimum(1, t / art) * np.where(t > d, np.clip(1 - (t - d) / .5, 0, 1), 1)
+    y = sum(np.sin(TAU * f * 2 ** (c / 1200) * h * t + R.random() * 6.28) / h ** 1.6 for c in (-7, 0, 6) for h in range(1, 9) if f * h < 4500)
+    return g * y / 3 * e * (.85 + .15 * np.sin(TAU * .7 * t))
+
+
+def bas(f, d, g=1.0):
+    """Yuvarlak bas (telefonda da duyulsun diye üst sesleri var)."""
+    t = zaman(d + .06)
+    y = sum(a * np.sin(TAU * f * h * t) for h, a in ((1, 1), (2, .55), (3, .32), (4, .20), (5, .10), (6, .06)))
+    return g * np.tanh(1.2 * y) * np.minimum(1, t / .006) * np.exp(-t / .55) * np.where(t > d, np.clip(1 - (t - d) / .06, 0, 1), 1)
+
+
+# ---------------------------------------------------------------- vurmalılar
+def kik():
+    t = zaman(.35)
+    return np.tanh(2.2 * np.sin(TAU * np.cumsum(48 + 130 * np.exp(-t / .018)) / SR) * np.exp(-t / .11)) + .25 * suz(gur(.35), 1500, 6000) * np.exp(-t / .003)
+
+
+def trampet(g=1.0):
+    t = zaman(.22)
+    return g * (.55 * np.sin(TAU * 195 * t) * np.exp(-t / .04) + .8 * suz(gur(.22), 1400, 8500) * np.exp(-t / .055)) * np.minimum(1, t / .001)
+
+
+def alkis():
+    t = zaman(.22)
+    e = sum(np.where(t > a, np.exp(-(t - a) / b), 0) for a, b in ((0, .006), (.011, .006), (.022, .006), (.030, .055)))
+    return suz(gur(.22), 900, 5200) * e * .8
+
+
+def marakas(g=1.0):
+    t = zaman(.07)
+    return g * suz(gur(.07), 4500, 12000) * np.sin(np.pi * np.clip(t / .06, 0, 1)) ** 2 * .6
+
+
+def dumbelek(k):
+    """Darbuka: D düm, t tek, k ka."""
+    t = zaman(.32)
+    if k == "D":
+        y = np.sin(TAU * np.cumsum(98 * (1 + .9 * np.exp(-t / .012))) / SR) * np.exp(-t / .13) + .3 * np.sin(TAU * 205 * t) * np.exp(-t / .05)
+        return np.tanh(1.8 * y) + .2 * suz(gur(.32), 300, 2500) * np.exp(-t / .006)
+    f, u = (560, .040) if k == "t" else (470, .028)
+    return (.8 * np.sin(TAU * f * t) + .4 * np.sin(TAU * f * 1.62 * t)) * np.exp(-t / u) + .7 * suz(gur(.32), 1800, 7500) * np.exp(-t / .012)
+
+
+# ---------------------------------------------------------------- efektler
+def pat(f=1.0):
+    """Baloncuk gibi 'pop'."""
+    t = zaman(.16)
+    y = np.sin(TAU * np.cumsum(f * (260 + 900 * np.clip(t / .07, 0, 1) ** 1.5)) / SR) * np.exp(-t / .035)
+    return (y + .35 * suz(gur(.16), 1200, 6000) * np.exp(-t / .004)) * np.minimum(1, t / .001)
+
+
+def soru(f=1.0):
+    """Meraklı 'hm?' : yukarı kayan ses."""
+    t = zaman(.34)
+    y = np.sin(TAU * np.cumsum(f * (330 + 330 * np.clip((t - .06) / .20, 0, 1) ** 1.4) * (1 + .02 * np.sin(TAU * 11 * t))) / SR)
+    return (y + .3 * np.sin(2 * np.arcsin(np.clip(y, -1, 1)))) * np.sin(np.pi * t / .34) ** .7 * .8
+
+
+def kitap_gum(ag=1.0):
+    """Masaya düşen kitap."""
+    t = zaman(.45)
+    y = np.sin(TAU * np.cumsum(ag * (85 + 90 * np.exp(-t / .02))) / SR) * np.exp(-t / .08) + .8 * suz(gur(.45), 180, 1500) * np.exp(-t / .035) + .45 * suz(gur(.45), 1500, 6000) * np.exp(-t / .012)
+    return y * np.minimum(1, t / .0008)
+
+
+def tahta_tik():
+    t = zaman(.12)
+    return (np.sin(TAU * 1050 * t) * np.exp(-t / .010) + .6 * np.sin(TAU * 420 * t) * np.exp(-t / .022) + .5 * suz(gur(.12), 1500, 6000) * np.exp(-t / .004)) * np.minimum(1, t / .0006)
+
+
+def tebesir(d, hizi=3.2):
+    """Tahtada tebeşir: çizgi çizgi hışırtı, arada ince gıcırtı."""
+    t = zaman(d)
+    c = np.clip(np.sin(TAU * hizi / 2 * t + .3), -1, 1)
+    e = np.abs(c) ** .5 * (.72 + .28 * np.sin(TAU * 47 * t + 2 * np.sin(TAU * 7 * t)))
+    y = suz(gur(d), 1500, 7200) * e
+    gic = np.sin(TAU * np.cumsum(2350 + 260 * np.sin(TAU * 1.3 * t)) / SR) * np.clip(np.sin(TAU * hizi / 4 * t + 1), 0, 1) ** 9
+    tik = np.zeros(len(t))
+    for k in range(int(d * hizi)):
+        a = int(k / hizi * SR)
+        q = tahta_tik()[: len(t) - a]
+        tik[a:a + len(q)] += .5 * q
+    return _son((y * .75 + .05 * gic + tik) * np.minimum(1, t / .02))
+
+
+def kursun(d):
+    """Kâğıtta kurşun kalem."""
+    t = zaman(d)
+    return _son(suz(gur(d), 1100, 5200) * (.35 + .65 * np.abs(np.sin(TAU * 2.4 * t))) * (.8 + .2 * np.sin(TAU * 31 * t)) * np.minimum(1, t / .03) * .7)
+
+
+def okul_zili(d=.9):
+    t = zaman(d + .5)
+    y = np.zeros(len(t))
+    v = zaman(.4)
+    b = sum(a * np.sin(TAU * f * v + p) * np.exp(-v / u) for f, a, u, p in ((1480, 1, .16, 0), (2210, .7, .12, 1), (3390, .6, .08, 2), (4710, .4, .05, 3), (6100, .25, .03, 4)))
+    for i in range(int(d * 17)):
+        a = int((i / 17) * SR)
+        y[a:a + len(b)] += b[: len(y) - a] * R.uniform(.7, 1)
+    return y * .5
+
+
+def can(f=880, d=2.0):
+    """Tek çan vuruşu."""
+    t = zaman(d)
+    return _son(sum(a * np.sin(TAU * f * k * t + p) * np.exp(-t / u) for k, a, u, p in ((1, 1, .8, 0), (2.0, .5, .5, 1), (2.76, .6, .4, 2), (4.07, .35, .25, 3), (5.4, .25, .15, 1), (.5, .4, 1.1, 2)))) * np.minimum(1, zaman(d) / .002) * .6
+
+
+def sihir(d=1.0, yukari=True):
+    """Pırıltılı yükseliş."""
+    y = np.zeros(int((d + .6) * SR))
+    dizi = [hz(k) for k in ("C5", "D5", "E5", "G5", "A5", "C6", "D6", "E6", "G6", "A6", "C7", "D7", "E7", "G7")]
+    dizi = dizi if yukari else dizi[::-1]
+    for i, f in enumerate(dizi):
+        c = celesta(f, .5, .5 + .5 * i / len(dizi))
+        a = int(d * (i / len(dizi)) ** .85 * SR)
+        y[a:a + len(c)] += c[: len(y) - a]
+    return y
+
+
+def kalabalik(d, f=1.0):
+    """Uzaktan sevinen kalabalık."""
+    t = zaman(d)
+    y = np.zeros(len(t))
+    for m, b in ((520, 160), (900, 240), (1500, 420), (2600, 700)):
+        y += suz(gur(d), m * f - b, m * f + b, 1.5) * (.7 + .3 * np.sin(TAU * R.uniform(2, 5) * t + R.random() * 6))
+    return y * np.minimum(1, t / .12) * np.minimum(1, (d - t) / .3)
+
+
+def dalga(d):
+    return s.deniz_sesi(d)
+
+
+def hisirti(d=.42, g=1.0):
+    return ms.sfx_whoosh(R, d) * g
+
+
+# ---------------------------------------------------------------- nota yazma
+class Beste:
+    """Kesmelere oturan beste: her çekim eşit vuruşlara bölünür. kes: çekim adı → başlangıç saniyesi."""
+    VUR = {"K": (kik, .80), "S": (trampet, .42), "A": (alkis, .55), "h": (marakas, .30), "D": (lambda: dumbelek("D"), .70), "t": (lambda: dumbelek("t"), .42), "k": (lambda: dumbelek("k"), .32),
+           "B": (dum, .85), "T": (tek, .50), "z": (lambda: zil(.35, .06), .16), "Z": (lambda: zil(2.0, .5), .30), "G": (gum, .80), "x": (lambda: saat(True), .60), "y": (lambda: saat(False), .60)}
+
+    def __init__(self, sure, kes):
+        self.sure, self.kes = sure, kes
+        self.n = int((sure + 3) * SR)
+        self.kuru, self.islak = np.zeros((self.n, 2)), np.zeros((self.n, 2))
+        ad = [k for k, _ in sorted(kes.items(), key=lambda q: q[1])]
+        self.son = {a: (kes[ad[i + 1]] if i + 1 < len(ad) else sure) for i, a in enumerate(ad)}
+
+    def cal(self, x, t, g=1.0, pan=.5, oda=.45):
+        ms.add_at(self.kuru, x, t, g, pan)
+        ms.add_at(self.islak, x, t, g * oda, 1 - pan)
+
+    def boy(self, a):
+        return self.son[a] - self.kes[a]
+
+    def ezgi(self, a, notalar, calgi=celesta, g=.2, okt=1, bas_=0.0, bit=1.0, tut=.9, pan=.5, gez=.35, oda=.7, adet=None):
+        """Çekimin [bas_, bit] arasına eşit aralıkla notalar. '.' susar, '-' öncekini uzatır, 'C5+E5' birlikte çalar."""
+        n = notalar.split() if isinstance(notalar, str) else list(notalar)
+        d = self.boy(a) * (bit - bas_) / (adet or len(n))
+        for i, k in enumerate(n):
+            if k in ".-":
+                continue
+            uz = 1
+            while i + uz < len(n) and n[i + uz] == "-":
+                uz += 1
+            for q in k.split("+"):
+                f = hz(q) * okt
+                try:
+                    x = calgi(f, d * uz * tut)
+                except TypeError:
+                    x = calgi(f)
+                self.cal(x, self.kes[a] + self.boy(a) * bas_ + i * d, g * (1.12 if i % 4 == 0 else .9), np.clip(pan + gez * (((i * 3) % 5) / 4 - .5), .1, .9), oda)
+
+    def akor(self, a, dizi, calgi=ped, g=.15, oda=.6):
+        """dizi: 'C3 G3 E4 | F3 A3 C4 *2' : | akorları ayırır, *n o akorun payı."""
+        p = []
+        for k in dizi.split("|"):
+            q = k.split()
+            pay = float(q.pop()[1:]) if q[-1].startswith("*") else 1.0
+            p.append((q, pay))
+        top, t = sum(x for _, x in p), self.kes[a]
+        for q, x in p:
+            d = self.boy(a) * x / top
+            for i, k in enumerate(q):
+                self.cal(calgi(hz(k), d * .98), t, g, .25 + .5 * i / max(1, len(q) - 1), oda)
+            t += d
+
+    def ritim(self, a, kalip, g=1.0, bas_=0.0, bit=1.0):
+        """kalip: her harf bir vuruş dilimi; boşlukla ayrılan dizeler aynı anda çalar."""
+        for dize in kalip.split():
+            d = self.boy(a) * (bit - bas_) / len(dize)
+            for i, k in enumerate(dize):
+                if k != ".":
+                    f, v = self.VUR[k]
+                    self.cal(f(), self.kes[a] + self.boy(a) * bas_ + i * d, v * g * (1.0 if i % 2 == 0 else .82), {"h": .68, "A": .42, "S": .55, "t": .62, "k": .38, "z": .66, "x": .6, "y": .4}.get(k, .5), .25 if k in "Kh" else .4)
+
+    def bitir(self, oda=.55, dip=.60, ust=5600):
+        tz = zaman(2.4)
+        for k in (0, 1):
+            ir = suz(np.random.default_rng(9 + k).standard_normal(len(tz)), 200, ust, 1) * np.exp(-tz / oda)
+            self.kuru[:, k] += ms.fft_convolve(self.islak[:, k], ir / np.sqrt((ir ** 2).sum()))[: self.n]
+        y = self.kuru[: int(self.sure * SR)]
+        for k in (0, 1):                             # telefon hoparlörü dipteki sesleri çalmaz
+            y[:, k] -= dip * suz(y[:, k], None, 120, 1)
+        y = np.tanh(.95 * y / np.percentile(np.abs(y), 99.5))
+        return y / np.abs(y).max()
+
+
+class Efekt:
+    """Sahne sesleri katmanı."""
+
+    def __init__(self, sure, kes, gecis=.5):
+        self.sure, self.kes, self.y = sure, kes, np.zeros((int(sure * SR), 2))
+        son = sorted(kes.values())[1:] + [sure]
+        self.bit = {a: next(q for q in son if q > t) for a, t in kes.items()}
+        for a, t in kes.items():
+            if t > 0 and gecis:
+                self.koy(ms.sfx_whoosh(R, .42), t - .22, gecis, R.uniform(.35, .65))
+
+    def koy(self, x, t, g=1.0, pan=.5):
+        ms.add_at(self.y, x, t, g, pan)
+
+    def an(self, a, dt, x, g=1.0, pan=.5):
+        """a çekiminin dt. saniyesine ses koy."""
+        self.koy(x, self.kes[a] + dt, g, pan)
+
+    def boy(self, a):
+        return self.bit[a] - self.kes[a]
+
+
+def karistirici(muzik, efekt, muzik_g=.30, efekt_g=.85):
+    """uret.py'nin çağırdığı karistir fonksiyonunu verir. efekt(sure, kes, an)"""
+    return lambda sure, ses, kes, an, cikis: s.karistir(sure, ses, kes, an, cikis, muzik_g, efekt_g, muzik, efekt)
