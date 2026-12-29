@@ -112,11 +112,12 @@ class Gunes:
             h.scale = (s, s, s)
 
 
-def uzay(renk="#3A3F8C", guc=.30, uzak=40.0, yer=(0, 0), kat=1.0):
-    """Yıldızlı fon; kamera -Y'den bakar. uzak: fonun y'si, yer: (x, z) ortası."""
+def uzay(renk="#3A3F8C", guc=.30, uzak=40.0, yer=(0, 0), kat=1.0, egik=0.0):
+    """Yıldızlı fon; kamera -Y'den bakar. uzak: fonun y'si, yer: (x, z) ortası, egik: kamera bu açıyla yukarıdan bakıyor."""
     oda_havasi(renk, guc, "#0A0D24", .0, .0)
     o = resimli("yildizlar", uzak * .95, uzak * .95 * 2560 / 1440, m_resim("g_yildizlar", 1, isima=kat))
-    o.location = (yer[0], uzak, yer[1])
+    o.location = (yer[0], uzak * math.cos(egik), yer[1] - uzak * math.sin(egik))
+    o.rotation_euler.x = -egik
     return _yalniz_kamera(o)
 
 
@@ -130,7 +131,7 @@ def m_yol(ad, renk="#FFC94D", guc=2.2, sonuk=.10):
         k = _mat(nt, "LESS_THAN", sx.outputs[0], d.outputs[0])
         nt.links.new(_mat(nt, "ADD", sonuk, _mat(nt, "MULTIPLY", k, guc)), b.inputs["Emission Strength"])
         b.inputs["Emission Color"].default_value = srgb(renk)
-    return malzeme(ad, srgb(renk), .5, kur=kur)
+    return malzeme(ad, srgb("#30365E"), .5, kur=kur)
 
 
 def cember_boru(r, k, mat, a0=0.0, a1=TAU, n=140, z=0.0, m=8):
@@ -161,7 +162,8 @@ def astronot(eller, egim=0.0, bas=(0, 0), renk="#FF7A2E", yalniz_v=False, **kw):
     """Yüzü açık kasklı astronot (ileri yön +X). Ayrıntılar ev.yuzlu'dan: goz, agiz, gul, kas, bak..."""
     giysi, ak, vur = kumas("#E9ECF2", .7), malzeme("kask", srgb("#F6F8FC"), .22, kat=.8), malzeme("astro" + renk, srgb(renk), .35, kat=.5)
     kaf = kw.pop("kafa", 1.30)
-    me, uc = yuzlu(eller, egim, bas, giysi=giysi, yaka=ak, kafa=kaf, sac=kw.pop("sac", "#5A3A22"), biyik=kw.pop("biyik", "#5A3A22"), yalniz_v=yalniz_v, ek=lambda y, G, B: _uzay_takimi(y, G, B, ak, vur, giysi), **kw)
+    ten = malzeme("ten_kask", srgb("#D2976A"), .5, isima=.22)                       # kaskın içinde yüz karanlıkta kalmasın
+    me, uc = yuzlu(eller, egim, bas, giysi=giysi, yaka=ak, kafa=kaf, etek=False, ten=ten, sac=kw.pop("sac", "#5A3A22"), biyik=kw.pop("biyik", "#5A3A22"), yalniz_v=yalniz_v, ek=lambda y, G, B: _uzay_takimi(y, G, B, ak, vur, giysi), **kw)
     return me, uc
 
 
@@ -169,7 +171,7 @@ def _uzay_takimi(y, G, B, ak, vur, giysi):
     """Kask, sırt çantası, göğüs paneli. G: gövde, B: baş dönüşümü."""
     R, m = .182, B @ tas(-.004, 0, 1.672)
     a = np.linspace(-math.pi, math.pi, 49)
-    acik = lambda q: .60 + .06 * np.cos(2 * q)                                   # yüz açıklığı: ön yönden açı
+    acik = lambda q: .84 - .04 * np.cos(2 * q)                                   # yüz açıklığı: ön yönden açı
     P = []
     for s in np.linspace(0, 1, 15):                                              # açıklığın kenarından enseye
         f = acik(a) + (math.pi - .02 - acik(a)) * s
@@ -196,8 +198,8 @@ def bacaklar(uz=.42, ayak=True, renk="#E9ECF2", bot="#FF7A2E"):
     """Ayakta duran figürün kısa bacakları; üstü orijinde (yuzlu'nun belinin altına, z=.95'e oturtulur)."""
     y, g, b = Yapi(), kumas(renk, .7), malzeme("astro" + bot, srgb(bot), .35, kat=.5)
     for s in (1, -1):
-        y.boru(np.array([[0, .092 * s, .10], [.004, .096 * s, -uz * .5], [0, .100 * s, -uz + .05]]), [.108, .092, .084], g, n=18)
+        y.boru(np.array([[0, .080 * s, .12], [.006, .098 * s, -uz * .35], [0, .108 * s, -uz + .05]]), [.110, .084, .076], g, n=18)
         if ayak:
-            y.kure((.135, .088, .070), b, c=(.035, .100 * s, -uz + .035), nu=10, nv=18)
-            y.donel([(-uz + .05, .092, .092), (-uz + .12, .094, .094)], b, n=22, M=tas(0, .100 * s, 0), kapak=True)
+            y.kure((.130, .084, .068), b, c=(.040, .110 * s, -uz + .035), nu=10, nv=18)
+            y.donel([(-uz + .05, .086, .086), (-uz + .13, .088, .088)], b, n=22, M=tas(0, .108 * s, 0), kapak=True)
     return y.nesne("bacak", 60)

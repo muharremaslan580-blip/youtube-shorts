@@ -62,9 +62,9 @@ def _kafa(egim, bas, kafa):
 
 
 def yuzlu(eller, egim=0.0, bas=(0, 0), giysi=None, sac="#3A2618", goz=1.0, bak=(0, 0), agiz=0.0, gul=.4, kas=0.0, biyik=None, takke=None, kulah=None,
-          yaka=None, kafa=1.30, etek=True, parmak=(False, False), ek=None, yalniz_v=False):
+          yaka=None, kafa=1.30, etek=True, parmak=(False, False), ten=None, ek=None, yalniz_v=False):
     """Çizgi film yüzlü adam. goz: 0 kapalı, 1 açık, 1.4 fal taşı; bak: göz bebeğinin yönü; agiz: açıklık 0-1; gul: gülümseme (-1..1); kas: kaş kalkması; ek: eklenti çizen fonksiyon."""
-    y, ten = Yapi(), m_ten()
+    y, ten = Yapi(), ten or m_ten()
     kum = giysi or kumas("#3C5A86")
     G, B = _kafa(egim, bas, kafa)
     if etek:

@@ -62,7 +62,7 @@ def c_terazi(sure):
     """Uzayda altın terazi: '1 GÜN' kefesi '1 YIL'dan ağır basıyor."""
     uzay("#4A4FA8", .45, 40, (0, 0))
     al = malzeme("terazi_altin", srgb("#E8A93A"), .24, metal=1.0, leke=.12, leke_olcek=8)
-    A, zp = .50, .56                                              # kol boyu, dönme noktası
+    A, zp = .42, .52                                              # kol boyu, dönme noktası
     y = Yapi()
     y.boru(np.array([[0, 0, zp + .02], [0, 0, 1.0], [0, 0, 2.6]]), .012, al, n=10)
     halka_z = [(0, 0, zp + .05 + .055 * math.cos(a)) for a in np.linspace(0, TAU, 25)]
@@ -71,7 +71,7 @@ def c_terazi(sure):
     del halka_z
     y.nesne("aski", 50)
     y = Yapi()
-    yol = _ara([(-A, 0, 0), (-A * .62, 0, .055), (-A * .28, 0, .018), (0, 0, .035), (A * .28, 0, .018), (A * .62, 0, .055), (A, 0, 0)], 7)
+    yol = _ara([(-A, 0, 0), (-A * .55, 0, .030), (0, 0, .050), (A * .55, 0, .030), (A, 0, 0)], 9)
     y.boru(yol, .020 + .010 * np.cos(np.linspace(-1.5, 1.5, len(yol))), al, n=14)
     for s in (-1, 1):
         y.kure(.030, al, c=(s * A, 0, 0), nu=10, nv=16)
@@ -82,52 +82,52 @@ def c_terazi(sure):
     for s in (-1, 1):
         y = Yapi()
         for a in (90, 210, 330):
-            p = np.array([.215 * math.cos(math.radians(a)), .215 * math.sin(math.radians(a)), -.60])
+            p = np.array([.262 * math.cos(math.radians(a)), .262 * math.sin(math.radians(a)), -.50])
             y.boru(np.array([[0, 0, 0], p / 2, p]), .0055, al, n=7)
-        y.donel([(-.600, .235, .235), (-.612, .228, .228), (-.660, .150, .150), (-.678, .02, .02)], al, n=44)
-        y.donel([(-.602, .222, .222), (-.640, .140, .140), (-.655, .001, .001)], al, n=44)
-        halka(y, .232, .232, -.602, .012, al, n=48, m=8)
+        y.donel([(-.500, .285, .285), (-.512, .278, .278), (-.565, .180, .180), (-.585, .02, .02)], al, n=48)
+        y.donel([(-.502, .272, .272), (-.545, .170, .170), (-.560, .001, .001)], al, n=48)
+        halka(y, .282, .282, -.502, .013, al, n=52, m=8)
         ke.append(y.nesne("kefe", 50))
-    gk, gz = gezegen("venus", .200, .12, .55)
-    gu = Gunes(.150, guc=1.5, hale_k=2.3)
-    e1 = [yazi3(m, .150, m_plastik("et", "#FFFFFF", isima=.5), .030, .005, kenar=m_plastik(k, r)) for m, k, r in (("1 GÜN", "et_k1", "#C8371E"), ("1 YIL", "et_k2", "#2452B8"))]
-    ok = donus_oku(.245, "#FFFFFF", -1, .030)
-    yb = cember_boru(.225, .0045, malzeme("yor", srgb("#FFE9B0"), .4, isima=1.4), n=70)
-    top = kivilcim_mesh(.020, "#FFD98A", 1.5)
+    gk, gz = gezegen("venus", .245, .12, .55)
+    gu = Gunes(.185, guc=1.5, hale_k=2.2)
+    e1 = [yazi3(m, .205, m_plastik("et", "#FFFFFF", isima=.5), .040, .007, kenar=m_plastik(k, r)) for m, k, r in (("1 GÜN", "et_k1", "#C8371E"), ("1 YIL", "et_k2", "#2452B8"))]
+    ok = donus_oku(.300, "#FFFFFF", -1, .034)
+    yb = cember_boru(.272, .0050, malzeme("yor", srgb("#FFE9B0"), .4, isima=1.4), n=70)
+    top = kivilcim_mesh(.026, "#FFD98A", 1.5)
     ge = nesne("mini", top)
     alan_isigi((-1.6, -2.4, 1.8), (0, 0, .1), 110, 1.0, "#FFE6C0")
     alan_isigi((1.9, -1.4, .3), (0, 0, 0), 60, 1.0, "#8EA2FF")
     alan_isigi((0, 1.6, 1.4), (0, 0, .2), 60, 1.0, "#FF9ED0")
-    pat = Patlama([kivilcim_mesh(.0085), kivilcim_mesh(.006, "#FFF3D0", 1.8)], 70, (-A, -.10, -.22), (.6, 1.7), (0, -.5, .7), 1.0, 1.6, 1.6, sure=.9)
+    pat = Patlama([kivilcim_mesh(.0085), kivilcim_mesh(.006, "#FFF3D0", 1.8)], 70, (-A, -.10, -.14), (.6, 1.7), (0, -.5, .7), 1.0, 1.6, 1.6, sure=.9)
     c = Kamera(35)
 
     def kare(t):
         p = float(np.clip((t - .74) / .42, 0, 1))
         q = t - 1.16
-        a = -.40 * p * p + (.085 * math.exp(-4.2 * q) * math.sin(15 * q) if q > 0 else 0) + .030 * math.sin(t * 2.6) * (1 - p)
+        a = -.36 * p * p + (.085 * math.exp(-4.2 * q) * math.sin(15 * q) if q > 0 else 0) + .030 * math.sin(t * 2.6) * (1 - p)
         kol.rotation_euler.y = a
         for s, k in zip((-1, 1), ke):
             u = np.array([s * A * math.cos(a), 0, zp - s * A * math.sin(a)])
             k.location = u
             sal = .05 * math.sin(t * 3.1 + s) * math.exp(-.4 * max(0, q))
             k.rotation_euler.y = sal
-            m = u + [-.44 * math.sin(sal), 0, -.44]
+            m = u + [-.34 * math.sin(sal), 0, -.34]
             if s < 0:
-                gk.location, ok.location, e1[0].location = m + [0, 0, .005], m + [0, 0, .005], m + [0, -.30, -.235]
+                gk.location, ok.location, e1[0].location = m + [0, 0, .045], m + [0, 0, .045], m + [0, -.33, -.255]
             else:
-                gu.kok.location, yb.location, e1[1].location = m, m, m + [0, -.30, -.235]
+                gu.kok.location, yb.location, e1[1].location = m + [0, 0, .010], m + [0, 0, .010], m + [0, -.33, -.255]
                 f = t * 2.6
-                ge.location = m + np.array([.225 * math.cos(f), .225 * math.sin(f) * math.cos(.35), .225 * math.sin(f) * math.sin(.35)])
-        yb.rotation_euler.x = .35
+                ge.location = m + np.array([.272 * math.cos(f), .272 * math.sin(f) * math.cos(.45), .010 + .272 * math.sin(f) * math.sin(.45)])
+        yb.rotation_euler.x = .45
         gz.rotation_euler.z = -.55 * t
-        ok.rotation_euler.z = -.5 * math.sin(t * 1.3)
+        ok.rotation_euler = (.42, 0, -.35 * math.sin(t * 1.6))
         gu.ayarla(t)
         z = 1 + (.22 * math.exp(-5 * q) * math.sin(14 * q) if q > 0 else 0)
         e1[0].scale = (z, z, z)
         pat.ayarla(q)
         k = yumusat(t / sure)
         r = .010 * math.exp(-7 * max(0, q)) * (q > 0)
-        c.bak(np.array([.10 - .16 * k, -2.86 + .20 * k, .12]) + el_titremesi(t, .006) + [r * math.sin(83 * t), 0, r * math.sin(97 * t)], (0, 0, .055))
+        c.bak(np.array([.10 - .16 * k, -2.74 + .16 * k, .10]) + el_titremesi(t, .006) + [r * math.sin(83 * t), 0, r * math.sin(97 * t)], (0, 0, .045))
     return kare
 
 
@@ -269,9 +269,9 @@ def c_tur(sure):
 # ---------------------------------------------------------------- 1 yıl: Güneş'in etrafında
 def c_yorunge(sure):
     """Astronot Venüs'e binmiş, Güneş'in çevresinde tur atıyor; bitiş çizgisinde sayaç 225'te kalıyor."""
-    uzay("#4A3F8C", .40, 40, (0, 0))
     E = math.radians(27)                                          # yörüngeye yukarıdan bakış
-    R = .84
+    uzay("#4A3F8C", .40, 40, (0, 0), egik=E)
+    R = .82
     kok = ekle(bpy.data.objects.new("duzlem", None))
     gu = Gunes(.40, (0, 0, 0), 1.6, 0, 2.3)
     l = lamba((0, 0, 0), 95, "#FFDFA0", .4)
@@ -292,17 +292,17 @@ def c_yorunge(sure):
             z0 = .37 + .044 * j
             y.izgara(np.array([[b0 * u0 - tg * .004 + [0, 0, z0], b0 * u0 - tg * .004 + [0, 0, z0 + .044]], [b0 * u1 - tg * .004 + [0, 0, z0], b0 * u1 - tg * .004 + [0, 0, z0 + .044]]]), ak if (i + j) % 2 else ka)
     y.nesne("bitis", 30)
-    vk, v = gezegen("venus", .135, .10, 0, .22)
+    vk, v = gezegen("venus", .165, .10, 0, .22)
     st = dict(t=0.0, g=0.0)
 
     def poz(_):
         t, g = st["t"], st["g"]
         s = .04 * math.sin(t * 15)
         return dict(eller=((.10, .34, 1.70 + .28 * g + s), (.10, -.34, 1.70 + .28 * g - s)), goz=1.1 + .2 * g, agiz=.45 + .15 * g, gul=1.0, kas=.4, bas=(.12 * math.sin(t * 3), .02))
-    a_ = Astro(poz, .20)
+    a_ = Astro(poz, .235)
     a_.kok.parent = vk
-    a_.kok.location = (0, 0, .125)
-    sy = Sayi([0, 1] + list(range(9, 225, 9)) + [225], .27, (0, -.52, .02), "#FFFFFF", "#C2410C")
+    a_.kok.location = (0, 0, .155)
+    sy = Sayi([0, 1] + list(range(9, 225, 9)) + [225], .34, (0, -.47 * math.cos(E), .47 * math.sin(E)), "#FFFFFF", "#B4330A")
     iz = [nesne("iz", kivilcim_mesh(.030, "#9FE0FF", 1.6)) for _ in range(22)]
     alan_isigi((-2.0, -3.4, 2.6), (0, 0, 0), 110, 1.2, "#FFF0D4")
     alan_isigi((2.2, -2.6, .4), (0, 0, 0), 50, 1.0, "#9FB0FF")
@@ -335,7 +335,7 @@ def c_yorunge(sure):
         w = .10 * math.sin(.6 * t)
         c.bak(np.array([d * math.cos(E) * math.sin(w), -d * math.cos(E) * math.cos(w), d * math.sin(E) + .06]) + el_titremesi(t, .006), (0, 0, .06))
         for o in sy.o:
-            o.rotation_euler = (-.36, 0, 0)
+            o.rotation_euler = (-E, 0, 0)
         gu.kok.rotation_euler = (0, 0, 0)
         for h in gu.h:
             h.rotation_euler = (math.pi / 2 - E, 0, 0)
@@ -345,19 +345,19 @@ def c_yorunge(sure):
 
 # ---------------------------------------------------------------- ters yön
 def c_ters(sure):
-    """Dünya, Mars ve Jüpiter bir yöne, Venüs öteki yöne dönüyor."""
+    """Ortada Venüs; sonra Jüpiter, Dünya ve Mars gelip bir yöne döner, en son Venüs'ün oku ters yönü gösterir."""
     uzay("#4A4FA8", .40, 40, (0, 0))
-    d = [("jupiter", .335, (0, .35, .46), .05, .10), ("dunya", .245, (-.70, 0, .40), .35, .30), ("mars", .215, (.72, 0, .38), .35, .50)]
+    d = [("jupiter", .335, (0, .35, .84), .05, .78), ("dunya", .235, (-.68, 0, .78), .35, .92), ("mars", .205, (.68, 0, .77), .35, 1.06)]
     G = []
     for ad, r, yer, eg, an in d:
         kok, k = gezegen(ad, r, eg, .45, .14)
         o = donus_oku(r * 1.24, "#FFFFFF", 1, .030)
         kok.location = o.location = yer
         G.append((kok, k, o, an, 1, r))
-    kok, k = gezegen("venus", .44, .06, .65, .14)
-    o = donus_oku(.44 * 1.20, "#FF3B30", -1, .034, .55)
-    yer_v = np.array([0, -.35, -.47])
-    G.append((kok, k, o, 1.38, -1, .44))
+    kok, k = gezegen("venus", .47, .06, .65, .14)
+    o = donus_oku(.47 * 1.20, "#FF3B30", -1, .036, .55)
+    yer_v = np.array([0, -.35, -.05])
+    G.append((kok, k, o, 1.60, -1, .47))
     alan_isigi((-2.8, -3.2, 2.6), (0, 0, 0), 420, 1.2, "#FFF0D4")
     alan_isigi((2.6, -1.6, -1.4), (0, 0, 0), 110, 1.0, "#9FB0FF")
     pat = Patlama([kivilcim_mesh(.010), kivilcim_mesh(.007, "#FFF3D0", 1.8)], 60, tuple(yer_v + [0, -.45, 0]), (.8, 2.0), (0, -.4, .2), 1.2, 1.0, 1.6, sure=.8)
@@ -365,19 +365,20 @@ def c_ters(sure):
 
     def kare(t):
         for i, (kk, ku, ok, an, yon, r) in enumerate(G):
-            s = zipla(t - an + (.55 if i < 3 else 0), .40)
-            kk.scale = (s,) * 3
+            s = zipla(t - an, .40) if i < 3 else 1 + .09 * math.exp(-5 * max(0, t - .38)) * math.sin(15 * max(0, t - .38))
+            kk.scale = (max(1e-4, s),) * 3
             ku.rotation_euler.z = (1.6 if i < 3 else 1.9) * yon * t + (0, -1.9, .4, .5)[i]
-            so = zipla(t - an - (.10 if i < 3 else .22), .35)
+            so = zipla(t - an - (.12 if i < 3 else 0), .35)
             ok.scale = (so, so, so)
-            ok.rotation_euler = (0, kk.rotation_euler.y, yon * (.55 * ((t * .9 + i * .3) % 1) - .30))
+            kk.rotation_euler.x = .30                              # hepsine hafif yukarıdan bakılsın, oklar yay görünsün
+            ok.rotation_euler = (.34, kk.rotation_euler.y * .4, yon * (.55 * ((t * .9 + i * .3) % 1) - .30))
             if i == 3:
-                kk.location = ok.location = yer_v + [0, 0, -.5 * (1 - min(1, s))]
-        pat.ayarla(t - 1.44)
+                kk.location = ok.location = yer_v
+        pat.ayarla(t - 1.64)
         s = yumusat(t / sure)
-        q = max(0, t - 1.44)
+        q = max(0, t - 1.64)
         r_ = .010 * math.exp(-7 * q) * (q > 0)
-        c.bak(np.array([-.12 + .24 * s, -4.20 + .24 * s, .10]) + el_titremesi(t, .008) + [r_ * math.sin(83 * t), 0, r_ * math.sin(97 * t)], (0, 0, .02))
+        c.bak(np.array([-.12 + .24 * s, -3.96 + .20 * s, .10]) + el_titremesi(t, .008) + [r_ * math.sin(83 * t), 0, r_ * math.sin(97 * t)], (0, 0, .02))
     return kare
 
 
@@ -399,8 +400,8 @@ def tabela(yazi, yon, renk):
 
 def c_batidan(sure):
     """Venüs yüzeyi: astronot doğuya bakıp bekliyor, Güneş arkasından, batıdan doğuyor."""
-    oda_havasi("#E08A3A", .55, "#F0A040", .020, .80)
-    g = resimli("ufuk", 60, 60, m_resim("venus_ufuk", 1, isima=.95))
+    oda_havasi("#C8702C", .50, "#D9772A", .010, .80)
+    g = resimli("ufuk", 60, 60, m_resim("venus_ufuk", 1, isima=.42))
     g.location = (0, 34, 60 * .5 - 3.2)
     def h(x, y):
         k = np.clip((y - 3.2) / 9, 0, 1)
@@ -420,23 +421,23 @@ def c_batidan(sure):
         a = np.linspace(0, TAU, 9)
         y.kure((b, b * r.uniform(.7, 1.2), b * r.uniform(.45, .8)), ky, c=(x, yy, z0(x, yy)), nu=6, nv=8)
     y.nesne("taslar", 25)
-    gu = Gunes(1.25, (-3.3, 24, 0), 2.0, 0, 3.2)
+    gu = Gunes(1.75, (-3.6, 24, 0), 7.0, 0, 3.6)
     isik = bpy.data.lights.new("dogan", "SUN")
     isik.angle, isik.color = .10, srgb("#FFD08A")[:3]
     io = ekle(bpy.data.objects.new("dogan", isik))
     ta = [tabela("BATI", -1, "#C8371E"), tabela("DOĞU", 1, "#2452B8")]
-    for o, x in zip(ta, (-.98, .98)):
-        o.location, o.rotation_euler = (x, .55, z0(x, .55)), (0, 0, -.10 * np.sign(x))
+    for o, x in zip(ta, (-.70, .70)):
+        o.location, o.rotation_euler, o.scale = (x, .75, z0(x, .75) + .08), (0, 0, -.10 * np.sign(x)), (.88,) * 3
     st = dict(t=0.0, s=0.0, d=0.0)
 
     def poz(_):
         t, s = st["t"], st["s"]
-        gx = np.array([.30, -.06, 1.74]) * (1 - s) + np.array([.22, -.40, 1.40]) * s                  # el gözün üstünde → iki yana
-        ex = np.array([.14, .27, 1.06]) * (1 - s) + np.array([.22, .40, 1.40]) * s
+        ex = np.array([.27, .10, 1.80]) * (1 - s) + np.array([.22, .40, 1.40]) * s                  # el gözün üstünde → iki yana
+        gx = np.array([.10, -.28, 1.04]) * (1 - s) + np.array([.22, -.40, 1.40]) * s
         return dict(eller=(tuple(ex), tuple(gx)), goz=.72 * (1 - s) + 1.42 * s, agiz=.02 + .85 * s, gul=.1 * (1 - s) - .2 * s, kas=1.1 * s, bas=(st["d"], .02), egim=.10 * (1 - s) - .06 * s)
     a_ = Astro(poz, .80)
     a_.kok.location = (0, .10, z0(0, .10) - .01)
-    un = [yazi3(m, .20, m_plastik("unlem", "#FF3B30", isima=.25), .045, .007, kenar=m_plastik("unlem_k", "#FFFFFF", isima=.3)) for m in ("!", "?")]
+    un = [yazi3(m, .32, m_plastik("unlem", "#E3170A", isima=.22), .070, .010, kenar=m_plastik("unlem_k", "#FFFFFF", isima=.45)) for m in ("!", "?")]
     alan_isigi((1.6, -3.4, 2.6), (0, 0, .8), 90, 1.4, "#FFE0B8")
     toz = Ucusan([kivilcim_mesh(.008, "#FFE0A8", 1.2)], 50, (0, 1.0, .9), (2.2, 2.4, 1.8), (.4, 1.2), .12, 3, .5)
     from mathutils import Vector
@@ -457,7 +458,7 @@ def c_batidan(sure):
         for i, o in enumerate(un):
             k = zipla(t - 1.34 - .07 * i, .30)
             o.scale = (k,) * 3
-            o.location, o.rotation_euler = (.30 + .15 * i, -.05, 1.36 + .02 * math.sin(9 * t + i)), (0, .14 + .10 * math.sin(11 * t + i), 0)
+            o.location, o.rotation_euler = (.30 + .19 * i, -.25, 1.38 + .02 * math.sin(9 * t + i)), (0, .14 + .10 * math.sin(11 * t + i), 0)
         toz.ayarla(t)
         q = yumusat(t / sure)
         c.bak(np.array([.05, -3.05 + .26 * q, 1.02 + .04 * q]) + el_titremesi(t, .008), (0, .3, .98))

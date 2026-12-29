@@ -89,6 +89,15 @@ def ney(f, d, g=1.0):
     return g * .8 * (y + .30 * suz(gur(d + .18), f, f * 4)) * e
 
 
+def teremin(f, d, g=1.0, a=None):
+    """Uzay filmi teremini: notaya kayarak girer ve titrer. a: kaymanın başladığı Hz."""
+    t = zaman(d + .18)
+    fr = f * ((a or f * .90) / f) ** np.exp(-t / .055) * (1 + .013 * np.sin(TAU * 6 * t) * np.clip((t - .08) / .15, 0, 1))
+    faz = TAU * np.cumsum(fr) / SR
+    e = np.minimum(1, t / .05) * np.where(t > d, np.clip(1 - (t - d) / .18, 0, 1), 1)
+    return g * (np.sin(faz) + .22 * np.sin(2 * faz + .4) + .08 * np.sin(3 * faz)) * e
+
+
 def klarnet(f, d, g=1.0):
     t = zaman(d + .08)
     e = np.minimum(1, t / .03) * np.where(t > d, np.clip(1 - (t - d) / .08, 0, 1), 1)
@@ -334,6 +343,23 @@ def tokmak():
     """Kürsü tokmağı."""
     t = zaman(.35)
     return (np.sin(TAU * np.cumsum(190 + 120 * np.exp(-t / .01)) / SR) * np.exp(-t / .055) + .7 * np.sin(TAU * 760 * t) * np.exp(-t / .022) + .6 * suz(gur(.35), 700, 4800) * np.exp(-t / .009)) * np.minimum(1, t / .0007)
+
+
+def roket(d=1.4, gec=.5):
+    """Yanımızdan geçen roket. gec: önümüzden geçtiği anın oranı."""
+    t = zaman(d)
+    u = t / d
+    k = np.exp(-((u - gec) / np.where(u < gec, .30, .24)) ** 2)
+    x, p = gur(d), 1 / (1 + np.exp((u - gec) * 20))
+    return _son((1.7 * suz(x, 110, 620) + suz(x, 600, 3000) * (.25 + .75 * p)) * k * (.78 + .22 * np.sin(TAU * 29 * t)))
+
+
+def plak(d=.42):
+    """Plak cızırtısı: hızla geri sarma, ileri, geri."""
+    t = zaman(d)
+    v = np.sin(np.pi * np.clip(t / (.42 * d), 0, 1)) - 1.2 * np.sin(np.pi * np.clip((t - .42 * d) / (.24 * d), 0, 1)) + 1.4 * np.sin(np.pi * np.clip((t - .66 * d) / (.34 * d), 0, 1))
+    faz = TAU * np.cumsum(260 + 1500 * np.abs(v)) / SR
+    return _son((.55 * np.sign(np.sin(faz)) * .5 + .7 * np.sin(faz * .5) + .8 * suz(gur(d), 900, 5200)) * np.abs(v) ** .8 * .8)
 
 
 def kuslar(d, n=7):
