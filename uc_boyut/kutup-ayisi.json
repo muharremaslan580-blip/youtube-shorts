@@ -1,0 +1,133 @@
+{
+  "id": "3d-kutup-ayisi",
+  "yerine": "027-kutup-ayisi",
+  "sahneler": "kutup_ayisi.py",
+  "hazirlik": "kutup_cizim.py",
+  "ses": "kutup_ayisi_ses",
+  "ornek": 3,
+  "theme": "ocean",
+  "kicker": "❄️ DOĞA",
+  "title": "Kutup Ayısı Aslında Beyaz Değil! 🐻‍❄️ #shorts",
+  "description": "Kutup ayısının tüyleri aslında renksiz ve içi boştur; ışığı saçtıkları için beyaz görünür. Derisi siyahtır. Kalın yağ tabakası ve kürkü ısıyı o kadar iyi tutar ki termal kameralarda neredeyse görünmez.",
+  "tags": [
+    "kutup ayısı",
+    "hayvanlar",
+    "kuzey kutbu",
+    "doğa",
+    "bilim",
+    "ilginç bilgiler",
+    "bunu biliyor muydun",
+    "shorts"
+  ],
+  "hashtags": [
+    "#shorts",
+    "#kutupayısı",
+    "#hayvanlar",
+    "#ilginçbilgiler",
+    "#bunubiliyormuydun"
+  ],
+  "sources": [
+    "Polar Bears International: Polar Bear Facts",
+    "Encyclopaedia Britannica: Polar bear"
+  ],
+  "scenes": [
+    {
+      "text": "Kutup ayıları beyaz değil!"
+    },
+    {
+      "text": "Tüyleri renksiz ve içleri boş; ışığı saçtıkları için bize beyaz görünüyorlar."
+    },
+    {
+      "text": "Kürkünün altındaki derisi ise simsiyah."
+    },
+    {
+      "text": "Siyah deri, güneşin ısısını emmeye yardımcı oluyor."
+    },
+    {
+      "text": "Isıyı o kadar iyi tutuyorlar ki, termal kameralarda neredeyse görünmüyorlar!"
+    }
+  ],
+  "cekimler": [
+    {
+      "ad": "kanca",
+      "sahne": 0,
+      "baslik": "KUTUP AYISI\nBEYAZ DEĞİL!",
+      "boy": 165
+    },
+    {
+      "ad": "tuy",
+      "sahne": 1,
+      "baslik": "TÜYÜ RENKSİZ",
+      "boy": 180
+    },
+    {
+      "ad": "bos",
+      "sahne": 1,
+      "kelime": 3,
+      "baslik": "İÇİ BOMBOŞ",
+      "alt": "pipet gibi",
+      "boy": 190
+    },
+    {
+      "ad": "isik",
+      "sahne": 1,
+      "kelime": 5,
+      "baslik": "IŞIĞI SAÇIYOR",
+      "boy": 175
+    },
+    {
+      "ad": "bize",
+      "sahne": 1,
+      "kelime": 8,
+      "baslik": "BEYAZ SANIYORUZ!",
+      "boy": 170
+    },
+    {
+      "ad": "fermuar",
+      "sahne": 2,
+      "baslik": "KÜRKÜN ALTINDA\nNE VAR?",
+      "boy": 165
+    },
+    {
+      "ad": "siyah",
+      "sahne": 2,
+      "kelime": 4,
+      "baslik": "SİMSİYAH DERİ!",
+      "boy": 175
+    },
+    {
+      "ad": "gunes",
+      "sahne": 3,
+      "baslik": "GÜNEŞLENİYOR",
+      "boy": 175
+    },
+    {
+      "ad": "emme",
+      "sahne": 3,
+      "kelime": 4,
+      "baslik": "ISIYI EMİYOR",
+      "boy": 180
+    },
+    {
+      "ad": "soguk",
+      "sahne": 4,
+      "baslik": "DIŞARISI -40°",
+      "alt": "ayının umurunda değil",
+      "boy": 190
+    },
+    {
+      "ad": "termal",
+      "sahne": 4,
+      "kelime": 6,
+      "baslik": "TERMAL KAMERA",
+      "boy": 175
+    },
+    {
+      "ad": "son",
+      "sahne": 4,
+      "kelime": 8,
+      "baslik": "AYI NEREDE?",
+      "boy": 190
+    }
+  ]
+}

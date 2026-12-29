@@ -1,17 +1,15 @@
 """'Futbol topu neden siyah beyaz' videosunun düz resimleri: 70'ler duvar kâğıdı ve halısı, dantel, karlı ekran, telefon sohbeti; televizyondaki maç (Blender'da çizilip siyah beyaz yayına çevrilir)."""
 import math
 import os
-import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
+from atlas import atlas
 from cizim import KLASOR, gurultu, rgb, tip
 
-BURASI = os.path.dirname(os.path.abspath(__file__))
-BPY = os.path.join(os.path.dirname(BURASI), "cache", "bpy-venv", "bin", "python")
 r0 = np.random.default_rng
 
 
@@ -97,25 +95,17 @@ def karli(C=3, R=2, w=480, h=360):
     kaydet(im, "karli")
 
 
-def mac(ad, C=6, R=4, w=480, h=360):
-    """Blender'da 24 karelik maç: siyah beyaz, düşük kontrast, tarama çizgileri."""
-    yol = os.path.join(KLASOR, f"mac_{ad}.png")
-    if os.path.exists(yol) and "--zorla" not in sys.argv:
-        return
-    k = os.path.join(KLASOR, "mac_" + ad)
-    os.makedirs(k, exist_ok=True)
-    with open(os.path.join(k, "log.txt"), "w") as f:
-        subprocess.run([BPY, "futbol_topu.py", f"mac_{ad}", k, "--sure", "1", "--gen", str(w), "--ornek", "4", "--is", "1", "--kare", ",".join(map(str, range(C * R)))], cwd=BURASI, check=True, stdout=f, stderr=f)
-    im, r = Image.new("RGB", (C * w, R * h)), r0(8)
+def mac(ad, w=480, h=360):
+    """Televizyondaki 24 karelik maç: siyah beyaz, düşük kontrast, tarama çizgileri."""
+    r = r0(8)
     y, x = np.mgrid[0:h, 0:w].astype(np.float32)
     vin = 1 - .42 * (((x - w / 2) / (w / 2)) ** 2 + ((y - h / 2) / (h / 2)) ** 2) / 2
-    for i in range(C * R):
-        q = Image.open(os.path.join(k, f"mac_{ad}_{i:04d}.png")).convert("L").resize((w, h), Image.LANCZOS).filter(ImageFilter.GaussianBlur(.8))
-        z = np.asarray(q, np.float32) / 255
-        z = .10 + .86 * z
+
+    def isle(q, i):
+        z = .10 + .86 * np.asarray(q.convert("L").filter(ImageFilter.GaussianBlur(.8)), np.float32) / 255
         z = z * vin * (.90 + .10 * np.sin(y * math.tau / 4)) + r.normal(0, .022, (h, w))
-        im.paste(Image.fromarray((np.clip(np.stack([z * .95, z * .985, z * 1.05], -1), 0, 1) * 255).astype(np.uint8)), (i % C * w, i // C * h))
-    kaydet(im, f"mac_{ad}")
+        return Image.fromarray((np.clip(np.stack([z * .95, z * .985, z * 1.05], -1), 0, 1) * 255).astype(np.uint8))
+    atlas("mac_" + ad, "futbol_topu.py", "mac_" + ad, 6, 4, w, h, isle, zorla="--zorla" in sys.argv)
 
 
 def _emoji(d, tur, cx, cy, r):

@@ -21,7 +21,7 @@ class Govde:
     """Kaynaşan parçalar. k: komşularıyla ne kadar yumuşak birleştiği."""
 
     def __init__(self, adim=.010):
-        self.adim, self.p, self.b = adim, [], []
+        self.adim, self.p, self.b, self.mat = adim, [], [], None
 
     def kapsul(self, a, b, ra, rb, renk, k=.030):
         self.p.append(("k", np.asarray(a, float), np.asarray(b, float), ra, rb, renk, k))
@@ -165,7 +165,7 @@ class Govde:
         me.loops.foreach_set("vertex_index", F.astype(np.int32).ravel())
         me.polygons.add(len(F))
         me.polygons.foreach_set("loop_start", (np.arange(len(F)) * 4).astype(np.int32))
-        me.materials.append(mat or m_deri_renkli())
+        me.materials.append(mat or self.mat or m_deri_renkli())
         me.attributes.new("renk", "FLOAT_COLOR", "POINT").data.foreach_set("color", np.concatenate([C, np.ones((len(C), 1))], 1).astype(np.float32).ravel())
         me.update(calc_edges=True)
         me.shade_smooth()
