@@ -484,6 +484,46 @@ def yagmur(d, g=1.0, tohum=3):
     return g * _son(y * np.minimum(1, t / .10), .12)
 
 
+def _girtlak(f0, bicim, d, egim=1.0, nefes=.05, tavan=5200):
+    """Gırtlak sesi: f0(t) doğuşkanları, bicim(u) = [(orta Hz, genişlik, güç), ...] ağız biçimiyle süzülür."""
+    t = zaman(d)
+    u, faz, y = t / d, TAU * np.cumsum(f0) / SR, np.zeros(len(t))
+    B = bicim(u)
+    for k in range(1, int(tavan / f0.min()) + 1):
+        a = sum(g / (1 + ((k * f0 - F) / w) ** 2) for F, w, g in B) * k ** -egim
+        y += a * np.where(k * f0 < tavan * 1.3, 1, 0) * np.sin(k * faz + .7 * k)
+    return y / (np.abs(y).max() + 1e-9) + nefes * suz(gur(d), 900, 5000)
+
+
+def miyav(d=.46, f=560):
+    """Kedi: mi-aa-uv."""
+    t = zaman(d)
+    u = t / d
+    ara = lambda *p: np.interp(u, (0, .16, .42, .72, 1), p)
+    f0 = f * ara(.86, 1.12, 1.26, 1.05, .74) * (1 + .012 * np.sin(TAU * 7 * t))
+    y = _girtlak(f0, lambda _: [(ara(320, 480, 950, 760, 380), 170, 1.0), (ara(2300, 2300, 1600, 1150, 850), 240, 1.1), (ara(3000, 3100, 2900, 2600, 2400), 380, .6)], d, .55)
+    return _son(y * ara(.25, .75, 1, .8, .25) * np.minimum(1, t / .03) * np.minimum(1, (d - t) / .06))
+
+
+def mele(d=.62, f=330, g=1.0):
+    """Keçi: me-e-e-e."""
+    t = zaman(d)
+    u = t / d
+    tr = .5 + .5 * np.sin(TAU * 10.5 * t - 1.2)
+    f0 = f * (1.06 - .10 * u + .035 * tr + .10 * np.exp(-t / .05))
+    ac = np.clip((t - .05) / .05, 0, 1)
+    y = _girtlak(f0, lambda _: [(320 + 330 * ac, 150, 1.0), (1300 + 600 * ac, 260, 1.3), (2700, 420, .9)], d, .45, .07)
+    return _son(g * y * (1 - .62 * np.clip((t - .10) / .08, 0, 1) * tr) * np.minimum(1, t / .03) * np.minimum(1, (d - t) / .08))
+
+
+def cik(f=1.0, d=.13):
+    """Tavşanın incecik sesi."""
+    t = zaman(d)
+    f0 = f * (900 + 700 * np.sin(np.pi * np.clip(t / d, 0, 1) ** .7))
+    faz = TAU * np.cumsum(f0) / SR
+    return (np.sin(faz) + .35 * np.sin(2 * faz) + .12 * np.sin(3 * faz)) * np.sin(np.pi * t / d) ** .6
+
+
 def saplak():
     """Televizyonun tepesine inen tokat."""
     t = zaman(.35)

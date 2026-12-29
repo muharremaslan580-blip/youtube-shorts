@@ -1,0 +1,129 @@
+{
+  "id": "3d-ankara",
+  "yerine": "010-angora-ankara",
+  "sahneler": "ankara.py",
+  "hazirlik": "ankara_cizim.py",
+  "ses": "ankara_ses",
+  "ornek": 3,
+  "theme": "nature",
+  "kicker": "🧿 TÜRKİYE",
+  "title": "Angora Aslında Ankara Demek! 🐐 #shorts",
+  "description": "Ankara'nın Avrupa dillerindeki eski adı Angora'ydı. Tiftik veren Ankara keçisi (Angora goat), Ankara kedisi (Turkish Angora) ve yünü 'angora' diye satılan Angora tavşanı adlarını bu şehirden alır.",
+  "tags": [
+    "ankara",
+    "angora",
+    "ankara kedisi",
+    "tiftik",
+    "kelime kökeni",
+    "türkiye",
+    "ilginç bilgiler",
+    "bunu biliyor muydun",
+    "shorts"
+  ],
+  "hashtags": [
+    "#shorts",
+    "#ankara",
+    "#türkiye",
+    "#ilginçbilgiler",
+    "#bunubiliyormuydun"
+  ],
+  "sources": [
+    "Encyclopaedia Britannica: Angora goat",
+    "Encyclopaedia Britannica: Ankara"
+  ],
+  "scenes": [
+    {
+      "text": "Angora aslında Ankara demek!"
+    },
+    {
+      "text": "Yüzyıllarca Avrupalılar Ankara'ya Angora dedi."
+    },
+    {
+      "text": "Tiftiği veren Ankara keçisi bu yüzden dünyada Angora keçisi diye biliniyor."
+    },
+    {
+      "text": "Ankara kedisinin uluslararası adı da Angora kedisi."
+    },
+    {
+      "text": "Bir de Angora tavşanı var. Onun yumuşacık yününe de angora deniyor."
+    },
+    {
+      "text": "Yani dolabındaki angora kazak, adını Türkiye'nin başkentinden alıyor!"
+    }
+  ],
+  "cekimler": [
+    {
+      "ad": "kanca",
+      "sahne": 0,
+      "baslik": "ANGORA =\nANKARA!",
+      "boy": 185
+    },
+    {
+      "ad": "kale",
+      "sahne": 1,
+      "baslik": "YÜZYILLARCA…",
+      "boy": 155
+    },
+    {
+      "ad": "harita",
+      "sahne": 1,
+      "kelime": 2,
+      "baslik": "ADI: ANGORA",
+      "boy": 160
+    },
+    {
+      "ad": "berber",
+      "sahne": 2,
+      "baslik": "ANKARA KEÇİSİ",
+      "boy": 155
+    },
+    {
+      "ad": "dunya",
+      "sahne": 2,
+      "kelime": 6,
+      "baslik": "ANGORA KEÇİSİ",
+      "alt": "dünyadaki adı",
+      "boy": 155
+    },
+    {
+      "ad": "kedi",
+      "sahne": 3,
+      "baslik": "ANKARA KEDİSİ",
+      "boy": 155
+    },
+    {
+      "ad": "pasaport",
+      "sahne": 3,
+      "kelime": 2,
+      "baslik": "ANGORA KEDİSİ",
+      "alt": "uluslararası adı",
+      "boy": 155
+    },
+    {
+      "ad": "tavsan",
+      "sahne": 4,
+      "baslik": "ANGORA TAVŞANI",
+      "boy": 150
+    },
+    {
+      "ad": "yun",
+      "sahne": 4,
+      "kelime": 5,
+      "baslik": "YÜNÜ DE ANGORA!",
+      "boy": 145
+    },
+    {
+      "ad": "dolap",
+      "sahne": 5,
+      "baslik": "DOLABINA BAK!",
+      "boy": 155
+    },
+    {
+      "ad": "son",
+      "sahne": 5,
+      "kelime": 4,
+      "baslik": "ADI ANKARA'DAN!",
+      "boy": 150
+    }
+  ]
+}

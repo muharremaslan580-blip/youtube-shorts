@@ -47,12 +47,13 @@ class _Yenilenen:
 
 
 class Yuz(_Yenilenen):
-    """-Y'ye bakan yüz. yer: iki gözün ortası; r: göz yarıçapı; kapak: göz kapağının rengi; egim: yukarı yatıklık (rad)."""
+    """-Y'ye bakan yüz. yer: iki gözün ortası; r: göz yarıçapı; kapak: göz kapağının rengi; egim: yukarı yatıklık (rad); iris: tek renk ya da (sağ göz, sol göz); agiz_x: ağzın öne çıkması (r katı)."""
 
-    def __init__(self, ebeveyn, yer=(0, 0, 0), r=.08, kapak="#FFD21E", egim=0.0, aralik=1.18, iris="#6B4423", kas="#3A2412", yanak=None, dudak="#3A1512", derin=.35, agiz_y=-1.75):
+    def __init__(self, ebeveyn, yer=(0, 0, 0), r=.08, kapak="#FFD21E", egim=0.0, aralik=1.18, iris="#6B4423", kas="#3A2412", yanak=None, dudak="#3A1512", derin=.35, agiz_y=-1.75, agiz_x=0.0, agiz_b=1.0):
         super().__init__("yuz", ebeveyn)
         self.o.location, self.o.rotation_euler = yer, (0, -egim, -math.pi / 2)
-        self.r, self.a, self.iris, self.yanak, self.derin, self.az = r, aralik, iris, yanak, derin, agiz_y
+        self.r, self.a, self.iris, self.yanak, self.derin, self.az = r, aralik, iris if isinstance(iris, tuple) else (iris, iris), yanak, derin, agiz_y
+        self.AM = tas(agiz_x * r, 0, agiz_y * r) @ np.diag([agiz_b, agiz_b, agiz_b, 1.0]) @ tas(0, 0, -agiz_y * r)
         self.kp, self.km, self.dm = malzeme("kapak" + kapak, srgb(kapak), .5), malzeme("yuz_kas" + kas, srgb(kas), .6), malzeme("dudak" + dudak, srgb(dudak), .4, kat=.4)
         self.ayarla()
 
@@ -61,7 +62,11 @@ class Yuz(_Yenilenen):
         r, y, B, A = self.r, Yapi(), np.eye(4), self.a
         ac = acik if isinstance(acik, tuple) else (acik, acik)
         for s, q in ((1, ac[1]), (-1, ac[0])):
-            goz(y, B, (-self.derin * r, A * r * s, 0), r, q, bak, self.iris, self.kp, .35 * max(0, gul), 0, bebek=.48)
+            goz(y, B, (-self.derin * r, A * r * s, 0), r, q, bak, self.iris[(s + 1) // 2], self.kp, .35 * max(0, gul), 0, bebek=.48)
+            if q < .16 and not gozluk:                           # kapalı göz çizgisi: gülerken yukarı, değilken aşağı kavisli
+                b = np.linspace(-1.02, 1.02, 13)
+                v = (.22 - .52 * (b / 1.02) ** 2) if gul > .3 else (-.38 + .30 * (b / 1.02) ** 2)
+                y.boru(np.stack([-self.derin * r + 1.115 * r * np.cos(b) * np.cos(v), A * r * s + 1.115 * r * np.sin(b), 1.115 * r * np.cos(b) * np.sin(v)], -1), _dag([.050 * r, .085 * r, .050 * r], 13), self.km, n=8)
             i, o = 1.34 + .24 * kas - .46 * kizgin, 1.26 + .24 * kas + .34 * kizgin
             y.boru(_ara([(.66 * r, (A - .74) * r * s, i * r), (.70 * r, A * r * s, ((i + o) / 2 + .16) * r), (.52 * r, (A + .76) * r * s, o * r)], 5), _dag([.13 * r, .17 * r, .07 * r], 11), self.km, n=9)
             if self.yanak:
@@ -81,14 +86,15 @@ class Yuz(_Yenilenen):
             kx, kz = np.cos(t), np.sin(t)
             kz = np.where(kz > 0, kz * (1 - .72 * max(0, gul)), kz * (1 - .45 * max(0, -gul)))
             H = lambda q, d: np.stack([d * r + 0 * t, w * q * kx, z + h * q * kz], -1)
-            y.izgara(np.stack([H(1.13, -.12), H(1.13, .03), H(1.0, .07), H(.97, .045)]), self.dm, kv=True)
-            y.izgara(np.stack([H(1.0, .045), H(.5, .035), H(.001, .03)]), malzeme("agiz_ici", srgb("#4A0F14"), .6), kv=True)
+            M = self.AM
+            y.izgara(np.stack([H(1.13, -.12), H(1.13, .03), H(1.0, .07), H(.97, .045)]), self.dm, kv=True, M=M)
+            y.izgara(np.stack([H(1.0, .045), H(.5, .035), H(.001, .03)]), malzeme("agiz_ici", srgb("#4A0F14"), .6), kv=True, M=M)
             if dil:
-                y.kure((.05 * r, .52 * w, .42 * h), malzeme("yuz_dil", srgb("#FF6F7D"), .45), c=(.045 * r, 0, z - .58 * h * (1 - .45 * max(0, -gul))), nu=8, nv=18)
+                y.kure((.05 * r, .52 * w, .42 * h), malzeme("yuz_dil", srgb("#FF6F7D"), .45), c=(.045 * r, 0, z - .58 * h * (1 - .45 * max(0, -gul))), nu=8, nv=18, M=M)
             if dis:
-                y.kutu((.05 * r, -.62 * w, z + h * (.02 - .10 * (gul <= 0))), (.09 * r, .62 * w, z + h * (.30 - .10 * (gul <= 0))), malzeme("dis", srgb("#FFFFFF"), .25), .03 * r)
+                y.kutu((.05 * r, -.62 * w, z + h * (.02 - .10 * (gul <= 0))), (.09 * r, .62 * w, z + h * (.30 - .10 * (gul <= 0))), malzeme("dis", srgb("#FFFFFF"), .25), .03 * r, M=M)
         else:
-            y.boru(np.stack([.03 * r + 0 * a, .86 * r * a, z + .52 * gul * (a ** 2 - .45) * r], -1), _dag([.055 * r, .10 * r, .10 * r, .055 * r], 19), self.dm, n=9)
+            y.boru(np.stack([.03 * r + 0 * a, .86 * r * a, z + .52 * gul * (a ** 2 - .45) * r], -1), _dag([.055 * r, .10 * r, .10 * r, .055 * r], 19), self.dm, n=9, M=self.AM)
         self.koy(y)
 
 
