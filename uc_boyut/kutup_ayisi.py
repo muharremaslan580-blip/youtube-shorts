@@ -485,9 +485,9 @@ def c_soguk(sure):
 
     def tit(t):
         q = .012 * math.sin(75 * t)
-        return dict(eller=((.20 + q, -.16, 1.24 + q), (.20 - q, .16, 1.20 - q)), goz=.9 + .3 * math.sin(31 * t) ** 2, agiz=.22 + .16 * abs(math.sin(40 * t)), gul=-.9, kas=.9, bas=(.10 + 2 * q, .10 + q), bak=(.8, 0), egim=.10 + q)
+        return dict(eller=((.20 + q, -.16, 1.24 + q), (.20 - q, .16, 1.20 - q)), goz=.9 + .3 * math.sin(31 * t) ** 2, agiz=.22 + .16 * abs(math.sin(40 * t)), gul=-.9, kas=.9, bas=(.10 + 2 * q, .10 + q), bak=(.8, 0), egim=.01 + q)
     K = Kisi((-.44, -.10, 0), ON + .12, .72, tit, giysi=kumas("#E8452C", .6), sac=None, ek=dagci_takimi("#E8452C", False), etek=False)
-    pantolon("#24304A").parent = K.o
+    pantolon("#24304A", bel=.165).parent = K.o
     y, bz = Yapi(), malzeme("sarkit", srgb("#CFF1FF"), .1, kat=1.0, isima=.25)       # burnundan, kaşından sarkan buz
     for (x, yy, z, L) in ((.135, 0, 1.655, .075), (.118, .034, 1.735, .045), (.118, -.040, 1.735, .055), (.150, .070, 1.55, .06), (.150, -.075, 1.55, .07)):
         y.boru(np.array([[x, yy, z], [x, yy, z - L * .5], [x, yy, z - L]]), [.011, .007, .001], bz, n=8)
@@ -495,9 +495,6 @@ def c_soguk(sure):
     r = np.random.default_rng(3)
     ts = [(nesne("kar", kar_tanesi(.013)), *r.uniform(0, 1, 3), r.uniform(.6, 1.5), r.uniform(1.6, 3.2)) for _ in range(150)]
     for o, *_ in ts:
-        _yalniz_kamera(o)
-    bl = [nesne("bulut", toz_mesh(.42, "#FFFFFF", .22)) for _ in range(9)]
-    for o in bl:
         _yalniz_kamera(o)
     alan_isigi((-1.6, -2.8, 2.4), (0, 0, .8), 120, 1.4, "#FFFFFF")
     alan_isigi((1.9, -1.0, 1.6), (0, 0, .8), 46, .9, "#BFD8FF")
@@ -517,9 +514,6 @@ def c_soguk(sure):
             o.location = (-1.9 + 3.8 * p, -1.7 + 3.0 * yy, 2.25 * ((z - .30 * h * t) % 1) + .04 * math.sin(9 * t + i))
             o.scale = (3.2 * b, b, b)
             o.rotation_euler = (0, .20, 0)
-        for i, o in enumerate(bl):
-            p = (i / 9 + 1.3 * t) % 1
-            o.location, o.scale = (-2.3 + 4.6 * p, -.6 + .5 * (i % 3), .25 + .65 * ((i * .37) % 1) * 2), (2.2, 1, .7)
         w = yumusat(t / sure)
         c.bak(np.array([.02, -3.05 + .25 * w, 1.02]) + el_titremesi(t, .016), (.02, 0, .84))
     return kare

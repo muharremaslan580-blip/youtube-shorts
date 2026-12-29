@@ -6,10 +6,10 @@ import numpy as np
 
 from canli import Govde, goz
 from kutuphane import kumas
-from okyanus import kok
+from okyanus import _ozel, kok
 from ortak import m_plastik, sekil3, yazi3, yuvarlak
 from varlik import _ara, _dag, halka
-from yapi import TAU, Yapi, ekle, malzeme, rot, srgb, tas
+from yapi import TAU, Yapi, _dugum, ekle, malzeme, rot, srgb, tas
 
 
 def m_kirec(renk="#D9C096", kabart=.55):
@@ -298,13 +298,27 @@ class TasKol:
         bpy.data.meshes.remove(e)
 
 
+def m_alev(ic="#FFE668", orta="#FFA51E", dis="#FF5410", guc=1.05):
+    """Yalnız ışıma: ortası sarı, kenarı kızıl; yanındaki lambadan etkilenip beyazlamaz."""
+    def kur(nt, out):
+        f, r, em = _dugum(nt, "ShaderNodeLayerWeight"), _dugum(nt, "ShaderNodeValToRGB"), _dugum(nt, "ShaderNodeEmission")
+        f.inputs[0].default_value = .5
+        e = r.color_ramp.elements
+        e[0].position, e[0].color, e[1].position, e[1].color = .02, srgb(ic), .75, srgb(dis)
+        q = e.new(.34)
+        q.color = srgb(orta)
+        em.inputs["Strength"].default_value = guc
+        nt.links.new(f.outputs["Facing"], r.inputs[0])
+        nt.links.new(r.outputs[0], em.inputs["Color"])
+        nt.links.new(em.outputs[0], out.inputs["Surface"])
+    return _ozel(f"alev{ic}{dis}{guc}", kur)
+
+
 def alev_mesh(h=.10, r=None):
-    """Mum ya da ateş alevi: dıştan içe iki renk; dibi orijinde."""
-    from kutuphane import m_isik
+    """Mum ya da ateş alevi; dibi orijinde."""
     y, r = Yapi(), r or h * .30
     p = lambda k: [(h * k * z, max(1e-4, r * k * q), max(1e-4, r * k * q)) for z, q in ((0, .30), (.12, .80), (.30, 1.0), (.52, .74), (.76, .32), (1, 0))]
-    y.donel(p(1), m_isik("alev_dis", "#FF8A1E", 5.0), n=14)
-    y.donel([(z + .03 * h, a, b) for z, a, b in p(.62)], m_isik("alev_ic", "#FFE07A", 9.0), n=12)
+    y.donel(p(1), m_alev(), n=18)
     return y.mesh("alev", 60)
 
 

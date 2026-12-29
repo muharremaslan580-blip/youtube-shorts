@@ -21,7 +21,7 @@ def render_ayar(gen=720, yuk=1280, ornek=5, gurultu=0.08, is_parcacigi=0):
             setattr(c, k, v)
         except (TypeError, AttributeError):
             pass
-    c.max_bounces, c.diffuse_bounces, c.glossy_bounces, c.transmission_bounces, c.transparent_max_bounces = 2, 1, 1, 1, 6
+    c.max_bounces, c.diffuse_bounces, c.glossy_bounces, c.transmission_bounces, c.transparent_max_bounces = 2, 1, 1, 1, 24
     c.caustics_reflective = c.caustics_refractive = False
     c.sample_clamp_indirect = 4.0
     s.render.use_persistent_data = True

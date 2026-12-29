@@ -207,10 +207,10 @@ def bekci_takimi(y, G, B):
         y.kure((.007, .0105, .0105), al, c=(.160 + .010 * math.sin(i * .4), 0, 1.42 - i * .08), nu=7, nv=10, M=G)
 
 
-def pantolon(renk="#1D2436", ayakkabi="#14151A"):
+def pantolon(renk="#1D2436", ayakkabi="#14151A", bel=.130):
     """Kisi(etek=False) için bacaklar: aynı eksende, +X'e bakar, tabanı z=0."""
     y, k, d = Yapi(), kumas(renk, .8), malzeme("ayakkabi" + ayakkabi, srgb(ayakkabi), .3, kat=.6)
-    y.donel([(.80, .130, .175), (.88, .158, .200), (.97, .164, .204)], k, n=34)
+    y.donel([(.80, bel, bel + .045), (.88, bel + .028, bel + .070), (.97, bel + .034, bel + .074)], k, n=34)
     for s in (1, -1):
         y.boru(np.array([[0, .098 * s, .92], [.004, .102 * s, .72], [.014, .106 * s, .46], [0, .106 * s, .07]]), [.112, .110, .092, .086], k, n=20)
         y.kure((.140, .078, .062), d, c=(.045, .108 * s, .045), nu=10, nv=18)
