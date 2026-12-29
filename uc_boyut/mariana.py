@@ -222,7 +222,7 @@ def c_dip(sure):
         kr.ayarla(t)
         s = gecis(t, AN, AN + .14)
         g = 1 - (1 - min(1, max(0, t + .15) / .8)) ** 2
-        fb.kok.location = (.46 - .06 * g + .20 * s * math.exp(-3.5 * max(0, t - AN)), -.18, -.06 + .025 * math.sin(3 * t) + .10 * s * math.exp(-4 * max(0, t - AN)))
+        fb.kok.location = (.38 - .06 * g + .20 * s * math.exp(-3.5 * max(0, t - AN)), -.18, -.06 + .025 * math.sin(3 * t) + .10 * s * math.exp(-4 * max(0, t - AN)))
         fb.kok.rotation_euler = (0, -.10 * s, math.pi + .62 + .05 * math.sin(4 * t))
         fb.ayarla(.12 + .88 * s * (.75 + .25 * math.sin(10 * t)))
         q = yumusat(t / sure)
@@ -418,7 +418,7 @@ def c_kesit(sure):
     for i in range(12):
         y.kutu((-.02 + .034 * i, -.003, -.003), (.0 + .034 * i, .003, .003), kr, .0005)
     cz = y.nesne("hiza", 0)
-    ya = yazi3("2 KM", .165, m_plastik("iki_yazi", "#FFFFFF", .3, isima=.45), .030, .004, kenar=m_plastik("iki_ok", "#FF3B30", .3, isima=.55))
+    ya = yazi3("2 KM", .170, kr, .034, .004, kenar=m_plastik("iki_yazi", "#FFFFFF", .3, isima=.6))
     su = Suru([balik_mesh("#FF8A2A", b=.022), balik_mesh("#FFD23C", "#2A6CFF", b=.020)], 12, (.75, .30, -.10), (.35, .10, .035), .45, -1, (.8, 1.2), 6)
     kb = Ucusan([kabarcik_mesh(.008), kabarcik_mesh(.012)], 26, (0, .3, -1.05), (.42, .2, .95), (.6, 1.3), .4, 5, .3)
     c = Kamera(35)
@@ -667,7 +667,7 @@ def c_ilk(sure):
         n.ayarla(t)
         q = gecis(t, GOR - .45, GOR)
         w = gecis(t, GOR, GOR + .14)
-        fb.kok.location = (.98 - .40 * q + .05 * w * math.exp(-4 * max(0, t - GOR)), -.72, -.36 + .02 * math.sin(4 * t))
+        fb.kok.location = (.98 - .50 * q + .05 * w * math.exp(-4 * max(0, t - GOR)), -.72, -.36 + .02 * math.sin(4 * t))
         fb.kok.rotation_euler = (0, -.08 * w, math.pi - .55)
         fb.ayarla(.08 + .92 * w * (.8 + .2 * math.sin(12 * t)))
         s = yumusat(t / sure)

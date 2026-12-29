@@ -354,6 +354,60 @@ def roket(d=1.4, gec=.5):
     return _son((1.7 * suz(x, 110, 620) + suz(x, 600, 3000) * (.25 + .75 * p)) * k * (.78 + .22 * np.sin(TAU * 29 * t)))
 
 
+def baloncuk(n=6, d=.7, tohum=1, f=1.0):
+    """Yükselen baloncuklar: blub blub."""
+    r = np.random.default_rng(tohum)
+    x = np.zeros(int(SR * (d + .12)))
+    for i in range(n):
+        q = r.uniform(.045, .095)
+        t = zaman(q)
+        f0 = f * r.uniform(330, 820)
+        p = np.sin(TAU * np.cumsum(f0 * (1 + 1.5 * (t / q) ** 1.6)) / SR) * np.sin(np.pi * t / q) ** .8 * r.uniform(.5, 1)
+        k = int(SR * d * (i + r.uniform(0, .8)) / n)
+        x[k:k + len(p)] += p[:len(x) - k]
+    return _son(x)
+
+
+def sicrama(d=1.0, g=1.0):
+    """Suya düşen koca bir şey: gümbürtü, şapırtı, damlalar."""
+    t, n = zaman(d), gur(d)
+    y = 1.1 * suz(n, 180, 1100) * np.exp(-t / .15) + .55 * suz(n, 1300, 6500) * np.exp(-t / .24) * (1 - np.exp(-t / .025))
+    y += .9 * np.sin(TAU * np.cumsum(48 + 70 * np.exp(-t / .05)) / SR) * np.exp(-t / .13)
+    b = baloncuk(9, d * .75, 4, 1.5)
+    k = int(SR * .16)
+    m = min(len(b), len(y) - k)
+    y[k:k + m] += .22 * b[:m]
+    return _son(y * g)
+
+
+def sonar(f=1040, d=1.2):
+    """Denizaltı sonarı: ping ve yankısı."""
+    t = zaman(d)
+    p = lambda q: np.where(t >= q, np.sin(TAU * f * (t - q)) * np.exp(-np.maximum(0, t - q) / .16) * np.minimum(1, np.maximum(0, t - q) / .006), 0)
+    return _son(p(0) + .30 * p(.34) + .12 * p(.68))
+
+
+def ezilme(f=1.0, d=.42, tohum=2):
+    """Basınçla göçen sac: çatırtı ve metal tınısı."""
+    r = np.random.default_rng(tohum)
+    t = zaman(d)
+    k = np.repeat(r.uniform(0, 1, int(d / .011) + 2), int(SR * .011))[:len(t)] ** 2
+    y = 1.3 * suz(gur(d) * k, 250 * f, 2600 * f) * np.exp(-t / .12)
+    for h, a in ((212, 1.0), (347, .8), (563, .6), (911, .42), (1430, .25)):
+        y += .30 * a * np.sin(TAU * h * f * t * (1 - .05 * t / d) + r.uniform(0, 6)) * np.exp(-t / (.13 + .05 * a))
+    y += .8 * np.sin(TAU * np.cumsum(55 + 60 * np.exp(-t / .03)) / SR) * np.exp(-t / .09)
+    return _son(y)
+
+
+def balina_sesi(d=1.2):
+    """Balina ezgisi: uzayan, bükülen inilti."""
+    t = zaman(d)
+    u = t / d
+    f = 185 + 190 * np.sin(np.pi * u) ** 1.4 - 40 * u + 5 * np.sin(TAU * 6.5 * t)
+    faz = TAU * np.cumsum(f) / SR
+    return _son(sum(np.sin(k * faz) / k ** 1.5 for k in (1, 2, 3, 4, 5)) * np.sin(np.pi * np.clip(u, 0, 1)) ** .7)
+
+
 def hav(f=1.0, d=.19):
     """Köpek havlaması. f: ses inceliği."""
     t = zaman(d + .07)
