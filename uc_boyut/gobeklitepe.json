@@ -1,0 +1,112 @@
+{
+  "id": "3d-gobeklitepe",
+  "yerine": "016-gobeklitepe",
+  "sahneler": "gobeklitepe.py",
+  "hazirlik": "gobekli_cizim.py",
+  "ses": "gobekli_ses",
+  "ornek": 3,
+  "theme": "history",
+  "kicker": "🏛️ TARİH",
+  "title": "Göbeklitepe Piramitlerden Bile Eski! 🗿 #shorts",
+  "description": "Şanlıurfa'daki Göbeklitepe yaklaşık 11.500 yıllık; Stonehenge'den ve Mısır piramitlerinden binlerce yıl daha eski. Dev T biçimli taş sütunlarını avcı toplayıcılar dikti.",
+  "tags": [
+    "göbeklitepe",
+    "şanlıurfa",
+    "tarih",
+    "arkeoloji",
+    "unesco",
+    "türkiye",
+    "ilginç bilgiler",
+    "bunu biliyor muydun",
+    "shorts"
+  ],
+  "hashtags": [
+    "#shorts",
+    "#göbeklitepe",
+    "#tarih",
+    "#ilginçbilgiler",
+    "#bunubiliyormuydun"
+  ],
+  "sources": [
+    "UNESCO Dünya Mirası Listesi: Göbekli Tepe",
+    "T.C. Kültür ve Turizm Bakanlığı: Göbeklitepe Ören Yeri"
+  ],
+  "scenes": [
+    {
+      "text": "Göbeklitepe piramitlerden 7 bin yıl eski!"
+    },
+    {
+      "text": "Şanlıurfa'daki bu yapı, yaklaşık 11.500 yıl önce inşa edildi."
+    },
+    {
+      "text": "Bazı sütunlar beş metreyi aşıyor, üzerlerinde tilki ve yılan kabartmaları var."
+    },
+    {
+      "text": "Ve bunları, henüz tarımı bilmeyen avcı toplayıcılar dikti!"
+    }
+  ],
+  "cekimler": [
+    {
+      "ad": "kanca",
+      "sahne": 0,
+      "baslik": "PİRAMİTLERDEN\nBİLE ESKİ!",
+      "boy": 165
+    },
+    {
+      "ad": "pasta",
+      "sahne": 0,
+      "kelime": 2,
+      "baslik": "7.000 YIL BÜYÜK!",
+      "boy": 150
+    },
+    {
+      "ad": "urfa",
+      "sahne": 1,
+      "baslik": "GÖBEKLİTEPE",
+      "alt": "Şanlıurfa",
+      "boy": 160
+    },
+    {
+      "ad": "yil",
+      "sahne": 1,
+      "kelime": 4,
+      "baslik": "11.500 YIL ÖNCE",
+      "boy": 150
+    },
+    {
+      "ad": "boy",
+      "sahne": 2,
+      "baslik": "5 METREDEN UZUN!",
+      "alt": "zürafa kadar",
+      "boy": 140
+    },
+    {
+      "ad": "tilki",
+      "sahne": 2,
+      "kelime": 5,
+      "baslik": "TAŞTAN TİLKİ",
+      "boy": 160
+    },
+    {
+      "ad": "yilan",
+      "sahne": 2,
+      "kelime": 8,
+      "baslik": "VE YILANLAR!",
+      "boy": 160
+    },
+    {
+      "ad": "bugday",
+      "sahne": 3,
+      "baslik": "TARIM YOKTU!",
+      "alt": "henüz bilinmiyordu",
+      "boy": 160
+    },
+    {
+      "ad": "avci",
+      "sahne": 3,
+      "kelime": 5,
+      "baslik": "AVCILAR DİKTİ!",
+      "boy": 160
+    }
+  ]
+}

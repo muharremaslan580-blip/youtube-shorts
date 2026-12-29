@@ -21,10 +21,20 @@ def _gecis(h, renkler):
     return np.stack([np.interp(y, [a for a, _ in renkler], K[:, i]) for i in range(3)], -1)[:, None]
 
 
+def bulutlu(z, renk=(255, 255, 255), guc=.8, tohum=4, y0=.15, y1=.62, esik=.45):
+    """z (h, w, 3) göğüne yumuşak, enine uzun bulutlar ekler."""
+    h, w = z.shape[:2]
+    a = gurultu(w, 2 * h, 4, 1.75, tohum)[::2]
+    b = np.clip((a - esik) / 1.5, 0, 1)
+    b = b * b * (3 - 2 * b)
+    v = np.linspace(0, 1, h)[:, None]
+    b = (b * np.clip((v - y0) / .12, 0, 1) * np.clip((y1 - v) / .12, 0, 1) * guc)[..., None]
+    return z * (1 - b) + np.array(renk, np.float32) * b
+
+
 def kutup_gunduz(w=1100, h=1400):
     z = _gecis(h, ((0, "#1260C2"), (.38, "#2A86E2"), (.60, "#6FC0F6"), (.72, "#C4E8FD"), (1, "#F2FAFF"))) * np.ones((1, w, 1))
-    b = np.clip(gurultu(w, h, 260, .55, 4) * 1.2 - .35, 0, 1)[..., None] * .5
-    kaydet(Image.fromarray(np.clip(z * (1 - b) + 255 * b, 0, 255).astype(np.uint8)), "kutup_gunduz")
+    kaydet(Image.fromarray(np.clip(bulutlu(z, (255, 255, 255), .72, 4, .02, .74), 0, 255).astype(np.uint8)), "kutup_gunduz")
 
 
 def kutup_gece(w=1100, h=1400):
