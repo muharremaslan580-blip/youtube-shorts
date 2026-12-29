@@ -593,7 +593,9 @@ def c_fetih(sure):
 CEKIM = {k[2:]: v for k, v in list(globals().items()) if k.startswith("c_")}
 
 
-def main():
+def main(cekim=None):
+    """cekim: çekim adı → kurucu; verilmezse bu dosyadakiler."""
+    cekim = cekim or CEKIM
     ap = argparse.ArgumentParser()
     ap.add_argument("cekim")
     ap.add_argument("cikis")
@@ -608,7 +610,7 @@ def main():
     t0 = time.time()
     temizle()
     render_ayar(a.gen, a.gen * 16 // 9, a.ornek, is_parcacigi=a.isp)
-    kare = CEKIM[a.cekim](a.sure)
+    kare = cekim[a.cekim](a.sure)
     n = max(1, round(a.sure * a.fps))
     ilk, son = (int(x) for x in a.aralik.split(":")) if a.aralik else (0, n)
     liste = [int(x) for x in a.kare.split(",")] if a.kare else range(ilk, son)

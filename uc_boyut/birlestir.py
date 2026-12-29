@@ -9,7 +9,6 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 GEN, YUK = 1080, 1920
-BUYUK = {"kilic": 1.0, "fetih": 1.0, "yetmis": 0.6, "dondu": 0.9, "surdan": 0.5}    # kesmede vuruş gücü
 _v = None
 
 
@@ -23,10 +22,9 @@ def _kenar():
 
 
 def kare(a):
-    yol, yazi, ad, t, ilk = a
+    yol, yazi, g, t = a                # g: kesmedeki vuruş gücü
     im = Image.open(yol).convert("RGB")
     w, h = im.size
-    g = 0.0 if ilk else BUYUK.get(ad, 0.35)
     z = 1.012 + 0.085 * g * math.exp(-t / 0.085)
     s = 11 * g * math.exp(-t / 0.16) * w / GEN
     cx, cy = w / 2 + s * math.sin(t * 71), h / 2 + s * math.sin(t * 93 + 1)
@@ -53,19 +51,20 @@ def kare(a):
 
 
 def isler(plan, cikis, fps):
-    return [(os.path.join(cikis, "kare", f"{c['ad']}_{j:04d}.png"), os.path.join(cikis, "yazi", f"{c['ilk'] + j:04d}.png"), c["ad"], j / fps, i == 0)
+    return [(os.path.join(cikis, "kare", f"{c['ad']}_{j:04d}.png"), os.path.join(cikis, "yazi", f"{c['ilk'] + j:04d}.png"), c.get("vurus", 0.35) if i else 0.0, j / fps)
             for i, c in enumerate(plan) for j in range(c["son"] - c["ilk"])]
 
 
 def birlestir(plan, cikis, fps, ses, hedef, isci=4, baslik=""):
-    li = isler(plan, cikis, fps)
+    li, yarim = isler(plan, cikis, fps), hedef[:-4] + ".yarim.mp4"          # yarım kalan video bitmiş sanılmasın
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{GEN}x{YUK}", "-r", str(fps), "-i", "-", "-i", ses,
                            "-map", "0:v", "-map", "1:a", "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", "medium", "-crf", "20",
                            "-maxrate", "10M", "-bufsize", "20M", "-g", str(fps * 2), "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
-                           "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-metadata", f"title={baslik}", "-shortest", hedef], stdin=subprocess.PIPE)
+                           "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-metadata", f"title={baslik}", "-shortest", yarim], stdin=subprocess.PIPE)
     with Pool(isci) as h:
         for x in h.imap(kare, li, chunksize=4):
             ff.stdin.write(x)
     ff.stdin.close()
     if ff.wait():
         raise SystemExit("ffmpeg hata verdi")
+    os.replace(yarim, hedef)

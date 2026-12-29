@@ -1,0 +1,121 @@
+{
+  "id": "3d-voynich",
+  "yerine": "009-voynich",
+  "sahneler": "voynich.py",
+  "hazirlik": "el_yazmasi.py",
+  "ses": "voynich_ses",
+  "ornek": 3,
+  "theme": "space",
+  "kicker": "🔍 GİZEM",
+  "title": "600 Yıldır Kimsenin Okuyamadığı Kitap! 📜 #voynich #shorts",
+  "description": "Voynich El Yazması'nın parşömeni radyokarbon yöntemiyle 1404-1438 yıllarına tarihlendi. Adını, onu 1912'de satın alan sahaf Wilfrid Voynich'ten alıyor. Yaklaşık 240 sayfası bilinmeyen bir yazı ve tanımlanamayan bitki çizimleriyle dolu. William Friedman gibi ünlü şifre çözücüler bile uğraştı ama bugüne kadar kimse çözemedi. Kitap bugün Yale Üniversitesi Beinecke Kütüphanesi'nde saklanıyor. (Videodaki sahneler ve sayfalar temsilî 3D çizimlerdir.)",
+  "tags": [
+    "voynich",
+    "voynich el yazması",
+    "el yazması",
+    "şifre",
+    "şifre çözücü",
+    "gizem",
+    "çözülemeyen gizemler",
+    "gizemli kitap",
+    "tarih",
+    "3d animasyon",
+    "ilginç bilgiler",
+    "shorts"
+  ],
+  "hashtags": [
+    "#shorts",
+    "#voynich",
+    "#gizem",
+    "#gizemlikitap",
+    "#şifre",
+    "#tarih",
+    "#ilginçbilgiler"
+  ],
+  "sources": [
+    "Yale Beinecke Library: Voynich Manuscript (MS 408)",
+    "University of Arizona: Voynich manuscript radiocarbon dating (2011)",
+    "YaleNews: Mysterious Voynich manuscript reborn in facsimile edition (2016)"
+  ],
+  "scenes": [
+    {
+      "text": "Yaklaşık 600 yıldır okunamayan bir kitap!"
+    },
+    {
+      "text": "Adı Voynich El Yazması. Sayfaları on beşinci yüzyıldan kalma."
+    },
+    {
+      "text": "Yaklaşık 240 sayfası, bilinmeyen bir yazıyla dolu."
+    },
+    {
+      "text": "Çizilen bitkilerin çoğu, bilinen hiçbir bitkiye benzemiyor."
+    },
+    {
+      "text": "En ünlü şifre çözücüler bile denedi ama kimse çözemedi."
+    },
+    {
+      "text": "Belki de onu çözecek kişi sensin!"
+    }
+  ],
+  "cekimler": [
+    {
+      "ad": "kitap",
+      "sahne": 0,
+      "baslik": "600 YILDIR\nOKUNAMIYOR!",
+      "boy": 176
+    },
+    {
+      "ad": "bulus",
+      "sahne": 1,
+      "baslik": "VOYNICH",
+      "alt": "Kitabı 1912'de satın aldı",
+      "boy": 220
+    },
+    {
+      "ad": "katip",
+      "sahne": 1,
+      "kelime": 4,
+      "baslik": "15. YÜZYIL",
+      "alt": "1404-1438 arası"
+    },
+    {
+      "ad": "sayfa",
+      "sahne": 2,
+      "baslik": "240 SAYFA",
+      "boy": 220
+    },
+    {
+      "ad": "yazi",
+      "sahne": 2,
+      "kelime": 3,
+      "baslik": "BİLİNMEYEN\nYAZI",
+      "boy": 176
+    },
+    {
+      "ad": "bitki",
+      "sahne": 3,
+      "baslik": "BU NE BİTKİSİ?"
+    },
+    {
+      "ad": "cozucu",
+      "sahne": 4,
+      "baslik": "ŞİFRE ÇÖZÜCÜLER"
+    },
+    {
+      "ad": "pes",
+      "sahne": 4,
+      "kelime": 6,
+      "baslik": "KİMSE\nÇÖZEMEDİ!",
+      "boy": 164,
+      "vurus": 0.9,
+      "parla": 0.55
+    },
+    {
+      "ad": "sen",
+      "sahne": 5,
+      "baslik": "SEN ÇÖZER\nMİSİN?",
+      "boy": 164,
+      "vurus": 0.5
+    }
+  ]
+}

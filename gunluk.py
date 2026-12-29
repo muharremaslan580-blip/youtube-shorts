@@ -11,7 +11,8 @@
 Videolar her gün İstanbul saatiyle 08:00'de yayına girer: saat 08:00'den en az 5 dakika önceyse
 video gizli (private) yüklenir ve YouTube onu publish_at saatinde kendisi açar; 08:00 geçtiyse
 publish_at boş gelir ve video hemen herkese açık (public) yüklenir.
-Video daha önce üretilmişse onu kullanır; `--yeniden` ile baştan üretir.
+Video daha önce üretilmişse onu kullanır; `--yeniden` ile baştan üretir. Bilginin hazır 3D videosu varsa
+(uc_boyut/*.json içinde "yerine": id, out/ altında mp4) emojili sürüm yerine o yüklenir.
 Bilgi kalmadıysa 3 koduyla çıkar: o zaman facts/ klasörüne yeni bir bilgi yazılmalı.
 Bugün (İstanbul saatiyle) zaten video yüklendiyse 4 koduyla çıkar (`--zorla` ile yine de hazırlar).
 Windsor'un ücretsiz planı ABD Pasifik saatine göre günde 1 YouTube yüklemesine izin verir (sayaç
@@ -186,6 +187,26 @@ def push_video(path):
     raise SystemExit(f"video linkine ulaşılamadı: {url}")
 
 
+def uc_boyutlu(fid):
+    """Bilginin yerine çıkacak hazır 3D video (uc_boyut/*.json içinde "yerine": fid): (mp4, yükleme bilgisi). Yoksa None."""
+    for path in glob.glob(os.path.join(ROOT, "uc_boyut", "*.json")):
+        with open(path, encoding="utf-8") as f:
+            b = json.load(f)
+        video = os.path.join(ROOT, "out", b["id"], b["id"] + ".mp4")
+        if b.get("yerine") != fid:
+            continue
+        if not os.path.exists(video):
+            print(f"UYARI: {fid} için 3D video ({b['id']}) çizilmemiş; emojili sürüm hazırlanıyor", flush=True)
+            continue
+        ensure_deps()
+        import make_short as ms
+        sure = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video],
+                              capture_output=True, text=True, check=True).stdout
+        return video, {"title": b["title"], "description": ms.build_description(b).split("\n\nEmoji görselleri:")[0],  # 3D videoda emoji yok
+                       "tags": b.get("tags", []), "category_id": "27", "made_for_kids": False, "duration": round(float(sure), 2)}
+    return None
+
+
 def cmd_durum():
     pub = load_published()
     done = {x["fact_id"] for x in pub}
@@ -236,6 +257,21 @@ def cmd_hazirla(yeniden=False, zorla=False):
         print("BİLGİ BİTTİ: facts/ klasörüne yeni bir bilgi dosyası yazılmalı (README'deki kurallarla).")
         sys.exit(3)
     print(f"sıradaki bilgi: {fid}", flush=True)
+    hazir = uc_boyutlu(fid)
+    video, meta = hazir or emojili(fid, path, yeniden)
+    if hazir:
+        print(f"hazır 3D video kullanılıyor: {os.path.basename(video)}", flush=True)
+    url = push_video(video)
+    when = publish_time()
+    out = {"fact_id": fid, "video_url": url, "title": meta["title"], "description": meta["description"],
+           "tags": meta["tags"], "category_id": meta["category_id"], "made_for_kids": meta["made_for_kids"],
+           "privacy_status": "private" if when else "public",
+           "publish_at": when.isoformat() if when else None, "duration": meta["duration"]}
+    print(json.dumps(out, ensure_ascii=False))
+
+
+def emojili(fid, path, yeniden=False):
+    """Emojili videoyu üretir (daha önce üretilmişse onu kullanır): (mp4, yükleme bilgisi)."""
     meta_path = os.path.join(ROOT, "out", fid, "meta.json")
     video = os.path.join(ROOT, "out", fid, f"{fid}.mp4")
     # bilgi dosyası ya da video formatı (üretici, şablon) videodan yeniyse yeniden üret
@@ -253,14 +289,7 @@ def cmd_hazirla(yeniden=False, zorla=False):
             subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-U", "edge-tts"])
             subprocess.run(cmd, check=True)
     with open(meta_path, encoding="utf-8") as f:
-        meta = json.load(f)
-    url = push_video(video)
-    when = publish_time()
-    out = {"fact_id": fid, "video_url": url, "title": meta["title"], "description": meta["description"],
-           "tags": meta["tags"], "category_id": meta["category_id"], "made_for_kids": meta["made_for_kids"],
-           "privacy_status": "private" if when else "public",
-           "publish_at": when.isoformat() if when else None, "duration": meta["duration"]}
-    print(json.dumps(out, ensure_ascii=False))
+        return video, json.load(f)
 
 
 def cmd_bitir(fid, video_id):

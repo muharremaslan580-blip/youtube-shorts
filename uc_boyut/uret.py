@@ -2,12 +2,15 @@
 
     python3 uc_boyut/uret.py uc_boyut/fatih-gemiler.json [--adim kare,yazi,ses,birlestir] [--isci 4]
 
+JSON'da isteğe bağlı: sahneler (çekim dosyası), hazirlik (önce çalışacak resim betiği), ses (müzik/efekt modülü), ornek (ışın sayısı), yerine (sırada
+bu videonun yerini aldığı bilgi), çekimlerde vurus ve parla (kesmedeki sarsıntı ve flaş gücü).
 Çizilmiş kareler atlanır; yarıda kesilirse aynı komut kaldığı yerden sürer.
-Yayın: --adim yayin videoyu yükleme linkine koyup yükleme bilgisini yazar. Windsor'a yükledikten sonra
+Yayın: JSON'da "yerine" varsa gunluk.py hazirla bu videoyu kendisi bulur. Yoksa --adim yayin videoyu yükleme linkine koyup yükleme bilgisini yazar. Windsor'a yükledikten sonra
 python3 gunluk.py bitir <id> <video_id>; o günün otomatik görevi "zaten yüklendi" deyip durur, sıradaki videolar bir gün kayar.
 Blender (bpy) yoksa: python3 -m venv cache/bpy-venv && cache/bpy-venv/bin/pip install bpy
 """
 import argparse
+import importlib
 import json
 import os
 import subprocess
@@ -35,7 +38,7 @@ def kesimler(bilgi, tl):
     return [dict(c, ilk=a, son=b) for c, a, b in zip(bilgi["cekimler"], bas, bas[1:])]
 
 
-def kareleri_ciz(plan, klasor, isci, parca=36):
+def kareleri_ciz(plan, klasor, isci, betik="cekimler.py", ornek=5, parca=36):
     os.makedirs(klasor, exist_ok=True)
     isler = []
     for c in plan:
@@ -51,7 +54,7 @@ def kareleri_ciz(plan, klasor, isci, parca=36):
         ad, n, a, b = i
         kayit = os.path.join(klasor, f"{ad}_{a}.log")
         with open(kayit, "w") as f:
-            r = subprocess.run([BPY, "cekimler.py", ad, klasor, "--sure", str(n / FPS), "--fps", str(FPS), "--aralik", f"{a}:{b}", "--is", "1"], cwd=BURASI, stdout=f, stderr=f)
+            r = subprocess.run([BPY, betik, ad, klasor, "--sure", str(n / FPS), "--fps", str(FPS), "--aralik", f"{a}:{b}", "--ornek", str(ornek), "--is", "1"], cwd=BURASI, stdout=f, stderr=f)
         print(f"  {ad} {a}-{b} {'tamam' if r.returncode == 0 else 'HATA, bkz. ' + kayit} ({time.time() - t0:.0f} sn)", flush=True)
         return r.returncode
     with ThreadPoolExecutor(isci) as h:
@@ -81,7 +84,7 @@ def yazi_verisi(bilgi, tl, plan):
                           "k": [{"y": kel[i], "bas": tl["words"][i]["start"]} for i in g]})
     parca[0]["bas"] = 0
     baslik = [{"bas": c["ilk"] / FPS, "son": c["son"] / FPS, "yazi": c["baslik"], "alt": c.get("alt"), "boy": c.get("boy")} for c in plan if c.get("baslik")]
-    parla = [{"t": c["ilk"] / FPS, "g": 0.75 if c["ad"] in ("kilic", "fetih") else 0.30} for c in plan[1:]]
+    parla = [{"t": c["ilk"] / FPS, "g": c.get("parla", 0.30)} for c in plan[1:]]
     return {"fps": FPS, "kare": plan[-1]["son"], "baslik": baslik, "parca": parca, "parla": parla}
 
 
@@ -92,8 +95,8 @@ def yazilari_ciz(veri, cikis, kare=None):
     subprocess.run(["node", os.path.join(BURASI, "yazi", "yazi.cjs"), yol, os.path.join(cikis, "yazi"), "3"] + ([f"--kare={kare}"] if kare else []), check=True)
 
 
-def sesi_kur(tl, ses, plan, cikis):
-    import ses as sm
+def sesi_kur(tl, ses, plan, cikis, beste="ses"):
+    sm = importlib.import_module(beste)
     kes = {c["ad"]: c["ilk"] / FPS for c in plan}
     an = []
     if "kutuk" in kes:                       # kütüklerin yere değdiği anlar (cekimler.c_kutuk ile aynı hesap)
@@ -138,11 +141,13 @@ def main():
     print("çekimler:", ", ".join(f"{c['ad']} {c['ilk']}-{c['son']}" for c in plan), flush=True)
     adim = a.adim.split(",")
     if "kare" in adim:
-        kareleri_ciz(plan, os.path.join(cikis, "kare"), a.isci)
+        if "hazirlik" in bilgi:                      # sahnelerin kullandığı resimler
+            subprocess.run([sys.executable, bilgi["hazirlik"]], cwd=BURASI, check=True, stdout=subprocess.DEVNULL)
+        kareleri_ciz(plan, os.path.join(cikis, "kare"), a.isci, bilgi.get("sahneler", "cekimler.py"), bilgi.get("ornek", 5))
     if "yazi" in adim:
         yazilari_ciz(yazi_verisi(bilgi, tl, plan), cikis, a.yazi_kare)
     if "ses" in adim:
-        sesi_kur(tl, ses, plan, cikis)
+        sesi_kur(tl, ses, plan, cikis, bilgi.get("ses", "ses"))
     if "birlestir" in adim:
         from birlestir import birlestir
         birlestir(plan, cikis, FPS, os.path.join(cikis, "ses.wav"), hedef, a.isci, bilgi["title"])

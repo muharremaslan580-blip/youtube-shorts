@@ -295,18 +295,19 @@ def sahne_sesleri(sure, kes, kutuk_an):
     return y
 
 
-def karistir(sure, ses, kes, kutuk_an, cikis, muzik_g=0.29, efekt_g=0.9):
+def karistir(sure, ses, kes, an, cikis, muzik_g=0.29, efekt_g=0.9, beste=None, efekt=None):
+    """beste(sure, kes) ve efekt(sure, kes, an) verilmezse bu dosyadakiler (Fatih) kullanılır."""
     n = int(sure * SR)
     v = ms.ff_f32(ses[:n], SR, "highpass=f=75,equalizer=f=220:t=q:w=1.0:g=-1.5,equalizer=f=3500:t=q:w=1.3:g=2.5,"
                   "acompressor=threshold=-21dB:ratio=2.8:attack=6:release=90:makeup=2")[:n]
     v = np.pad(v, (0, n - len(v)))
     v = v / (np.abs(v).max() + 1e-9) * 0.9
-    m = muzik(sure, kes)
+    m = (beste or muzik)(sure, kes)
     # sesin anlaşıldığı 1-4 kHz bölgesinde müziği biraz geri çek
     for k in (0, 1):
         m[:, k] -= 0.45 * suz(m[:, k], 1100, 4200, 1)
     duck = ms.duck_curve(v)[:n]
-    mix = np.stack([v, v], 1) + m * (muzik_g * duck)[:, None] + sahne_sesleri(sure, kes, kutuk_an) * (efekt_g * (0.45 + 0.55 * duck))[:, None]
+    mix = np.stack([v, v], 1) + m * (muzik_g * duck)[:, None] + (efekt or sahne_sesleri)(sure, kes, an) * (efekt_g * (0.45 + 0.55 * duck))[:, None]
     f = int(0.05 * SR)
     mix[-f:] *= np.linspace(1, 0, f)[:, None]
     ham = cikis + ".f32"

@@ -102,7 +102,9 @@
       "ad": "kilic",
       "sahne": 3,
       "baslik": "KARADAN!",
-      "boy": 236
+      "boy": 236,
+      "vurus": 1.0,
+      "parla": 0.75
     },
     {
       "ad": "kutuk",
@@ -113,25 +115,30 @@
       "ad": "yetmis",
       "sahne": 5,
       "baslik": "70 GEMİ",
-      "boy": 236
+      "boy": 236,
+      "vurus": 0.6
     },
     {
       "ad": "surdan",
       "sahne": 6,
-      "baslik": "SÜRPRİZ!"
+      "baslik": "SÜRPRİZ!",
+      "vurus": 0.5
     },
     {
       "ad": "dondu",
       "sahne": 6,
       "kelime": 6,
       "baslik": "ŞOK!",
-      "boy": 250
+      "boy": 250,
+      "vurus": 0.9
     },
     {
       "ad": "fetih",
       "sahne": 7,
       "baslik": "29 MAYIS 1453",
-      "alt": "İstanbul'un fethi"
+      "alt": "İstanbul'un fethi",
+      "vurus": 1.0,
+      "parla": 0.75
     }
   ]
 }

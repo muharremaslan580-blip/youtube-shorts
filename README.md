@@ -134,7 +134,8 @@ Kullanıcı Türk tarihi ve Türk savaş tarihi istiyor; yeni bilgi yazarken ön
 
 ## 3D videolar (`uc_boyut/`)
 
-Emojili günlük formatın yanında, yüzsüz figürlü 3D tarih hikâyeleri için ayrı bir üretici. Günlük otomasyon buraya dokunmaz.
+Emojili günlük formatın yanında, yüzsüz figürlü 3D hikâyeler için ayrı bir üretici. Günlük otomasyon 3D video çizmez ama hazır
+olanı kullanır (aşağıda "Yayın").
 
 ```bash
 python3 -m venv cache/bpy-venv && cache/bpy-venv/bin/pip install bpy     # bir kez; Blender, ~1 GB
@@ -142,21 +143,28 @@ python3 uc_boyut/uret.py uc_boyut/fatih-gemiler.json                     # hepsi
 python3 uc_boyut/uret.py uc_boyut/fatih-gemiler.json --adim yazi,ses,birlestir   # kareler durur, gerisi yenilenir
 ```
 
-Çıktı `out/<id>/<id>.mp4` (1080x1920, 24 kare/sn). 24 saniyelik video 4 çekirdekte yaklaşık 45 dakikada çizilir; yarıda
+Çıktı `out/<id>/<id>.mp4` (1080x1920, 24 kare/sn). 22-24 saniyelik video 4 çekirdekte yaklaşık 45 dakikada çizilir; yarıda
 kalırsa aynı komut çizilmiş kareleri atlayıp sürdürür.
 
 - `yapi.py` ağ ve malzemeler, `varlik.py` hazır parçalar (yeniçeri, Bizanslı, Fatih, kadırga, zincir, sur, Ayasofya, Galata,
   çadır, tuğ, sancak, ağaç), `sahne.py` gök, ışık ve kamera, `cekimler.py` çekimler, `ses.py` müzik ve sahne sesleri,
   `yazi/` başlık ve alt yazılar, `birlestir.py` renk, ışık ve son video.
-- Yeni konu: bir JSON (metin + `cekimler` listesi) ve `cekimler.py` içine çekim başına bir `c_<ad>(sure)` işlevi. Kesmeler
-  seslendirmenin kelime zamanlarından hesaplanır (`"sahne"`, istenirse `"kelime"`).
-- Yayın: `python3 uc_boyut/uret.py <json> --adim yayin` videoyu yükleme linkine koyar ve Windsor'a verilecek bilgiyi yazar.
-  Yükledikten sonra `python3 gunluk.py bitir <id> <video_id>`: o günün otomatik görevi "zaten yüklendi" deyip durur,
-  sıradaki videolar bir gün kayar.
+- İç mekân ve gizem sahneleri: `kutuphane.py` (açık/kapalı kitap, dönen yaprak, mum, kütüphane, pencere, kukuletalı kâtip, takım
+  elbiseli adam, uydurma bitkiler, uçan harfler, şifre makinesi, ışık huzmesi), `el_yazmasi.py` (sayfa ve kara tahta resimleri;
+  hepsi çizimdir, gerçek el yazmasından görüntü yok), `voynich.py` çekimler, `voynich_ses.py` müzik ve sesler.
+- Yeni konu: bir JSON (metin + `cekimler` listesi) ve çekim başına bir `c_<ad>(sure)` işlevi olan bir dosya (`voynich.py` gibi).
+  Kesmeler seslendirmenin kelime zamanlarından hesaplanır (`"sahne"`, istenirse `"kelime"`). JSON'daki öteki ayarlar `uret.py`
+  başında yazar.
+- Yayın, sıradaki bir bilginin 3D hâliyse: JSON'a `"yerine": "<bilgi id>"` yaz ve videoyu önceden çiz. O bilginin günü gelince
+  `gunluk.py hazirla` emojili sürüm yerine `out/` altındaki 3D videoyu verir, gerisi her günkü gibi.
+- Yayın, sırada olmayan bir konuysa: `python3 uc_boyut/uret.py <json> --adim yayin` videoyu yükleme linkine koyar ve Windsor'a
+  verilecek bilgiyi yazar. Yükledikten sonra `python3 gunluk.py bitir <id> <video_id>`: o günün otomatik görevi "zaten yüklendi"
+  deyip durur, sıradaki videolar bir gün kayar.
 - Önce küçük önizleme: `cd uc_boyut && ../cache/bpy-venv/bin/python cekimler.py tepe /tmp/on --sure 3 --kare 0,36,71 --gen 288`.
   Her çekimin ilk ve son karesine bak: kamera duvara, askere girmesin.
 - Aynı düzlemde üst üste binen iki yüzey simsiyah çıkar; birini 20 cm kaydır.
 - Malzemelerde `emission_sampling = "NONE"` kalsın; kalkarsa sis katmanı ışık sayılır ve çizim iki kat yavaşlar.
+- Kapalı mekânda `"ornek": 3` yeter: 5 ile arasında gözle görülür fark yok, çizim 1,7 kat hızlanır.
 
 ## Lisanslar
 
