@@ -1,0 +1,134 @@
+{
+  "id": "3d-yildirim",
+  "yerine": "025-yildirim",
+  "sahneler": "yildirim.py",
+  "hazirlik": "yildirim_cizim.py",
+  "ses": "yildirim_ses",
+  "ornek": 3,
+  "theme": "science",
+  "kicker": "🔬 BİLİM",
+  "title": "Yıldırım Güneş'ten 5 Kat Sıcak! ⚡ #shorts",
+  "description": "Yıldırım, geçtiği havayı yaklaşık 30.000 °C'ye ısıtır; bu, Güneş'in yüzeyinden (yaklaşık 5.500 °C) beş kat sıcaktır. Şimşek ile gök gürültüsü arasındaki saniyeyi üçe bölerek fırtınanın kaç km uzakta olduğunu tahmin edebilirsin.",
+  "tags": [
+    "yıldırım",
+    "şimşek",
+    "gök gürültüsü",
+    "fizik",
+    "hava durumu",
+    "bilim",
+    "ilginç bilgiler",
+    "bunu biliyor muydun",
+    "shorts"
+  ],
+  "hashtags": [
+    "#shorts",
+    "#bilim",
+    "#yıldırım",
+    "#ilginçbilgiler",
+    "#bunubiliyormuydun"
+  ],
+  "sources": [
+    "NOAA National Weather Service: Lightning Science",
+    "NASA: Sun Facts"
+  ],
+  "scenes": [
+    {
+      "text": "Yıldırım, Güneş'in yüzeyinden 5 kat sıcak!"
+    },
+    {
+      "text": "Geçtiği hava bir anda yaklaşık 30.000 dereceye kadar ısınıyor."
+    },
+    {
+      "text": "Güneş'in yüzeyi ise yaklaşık 5.500 derece."
+    },
+    {
+      "text": "Bu ani ısınma havayı patlarcasına genişletiyor ve gök gürültüsünü oluşturuyor."
+    },
+    {
+      "text": "Şimşekle gök gürültüsü arasındaki saniyeleri üçe böl: fırtına yaklaşık o kadar kilometre uzakta!"
+    }
+  ],
+  "cekimler": [
+    {
+      "ad": "kanca",
+      "sahne": 0,
+      "baslik": "GÜNEŞ'TEN\n5 KAT SICAK!",
+      "boy": 175
+    },
+    {
+      "ad": "bes",
+      "sahne": 0,
+      "kelime": 3,
+      "baslik": "1 = 5 GÜNEŞ!",
+      "boy": 160
+    },
+    {
+      "ad": "hava",
+      "sahne": 1,
+      "baslik": "BİR ANDA…",
+      "boy": 160
+    },
+    {
+      "ad": "otuzbin",
+      "sahne": 1,
+      "kelime": 5,
+      "baslik": "30.000 DERECE!",
+      "boy": 155
+    },
+    {
+      "ad": "gunes",
+      "sahne": 2,
+      "baslik": "PEKİ GÜNEŞ?",
+      "boy": 160
+    },
+    {
+      "ad": "besbin",
+      "sahne": 2,
+      "kelime": 4,
+      "baslik": "5.500 DERECE",
+      "alt": "yalnızca",
+      "boy": 155
+    },
+    {
+      "ad": "genisle",
+      "sahne": 3,
+      "baslik": "HAVA PATLIYOR!",
+      "boy": 155
+    },
+    {
+      "ad": "gok",
+      "sahne": 3,
+      "kelime": 6,
+      "baslik": "GÖK GÜRÜLTÜSÜ!",
+      "boy": 150
+    },
+    {
+      "ad": "say",
+      "sahne": 4,
+      "baslik": "SANİYELERİ SAY",
+      "boy": 150
+    },
+    {
+      "ad": "bol",
+      "sahne": 4,
+      "kelime": 4,
+      "baslik": "3'E BÖL!",
+      "boy": 175
+    },
+    {
+      "ad": "uzak",
+      "sahne": 4,
+      "kelime": 7,
+      "baslik": "FIRTINA NEREDE?",
+      "boy": 150
+    },
+    {
+      "ad": "son",
+      "sahne": 4,
+      "kelime": 11,
+      "baslik": "3 KM UZAKTA!",
+      "alt": "9 saniye ÷ 3",
+      "boy": 160
+    }
+  ]
+}

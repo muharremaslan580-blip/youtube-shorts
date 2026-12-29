@@ -217,10 +217,15 @@ def zurafa(kafa=(0, 0, 0), agiz=0.0, goz_=1.0, bak=(0, 0), kas=0.3, gul=.8, cign
     return g, y, B
 
 
+def koyu(renk, k=.72):
+    """#RRGGBB rengin koyusu."""
+    return "#" + "".join(f"{int(int(renk[i:i + 2], 16) * k):02X}" for i in (1, 3, 5))
+
+
 def tabela(metin, alt=None, en=1.0, boy=.42, renk="#8A5A2E", yazi="#FFF3D0"):
     """Direkli ahşap tabela; direğin dibi orijinde, yazısı -Y'ye bakar."""
     from yetmisler import m_tahta
-    k, y, m = kok("tabela"), Yapi(), m_tahta("tabela_t", renk, "#4E2F16", puruz=.7)
+    k, y, m = kok("tabela"), Yapi(), m_tahta("tabela_t" + renk, renk, "#4E2F16" if renk == "#8A5A2E" else koyu(renk), puruz=.7)
     y.kutu((-.045, .02, 0), (.045, .09, 1.05), m, .012)
     y.kutu((-en / 2, -.03, .70), (en / 2, .03, .70 + boy), m, .03)
     y.nesne("tabela", 40).parent = k

@@ -438,6 +438,52 @@ def cizirti(d, g=1.0):
     return g * _son(suz(gur(d), 900, 7000) * (.75 + .25 * np.sin(TAU * 50 * t)) * np.minimum(1, t / .01), .03)
 
 
+def elektro(f, d=.4, g=1.0):
+    """Bozuk (distorsiyonlu) elektro gitar; kök ve beşli birlikte."""
+    t = zaman(d)
+    y = np.zeros(len(t))
+    for k, a in ((1, 1.0), (1.4983, .75), (2, .45)):
+        for c in (-.0022, .0022):
+            ff = f * k * (1 + c)
+            for h in range(1, int(min(12, 5200 / ff)) + 1):
+                y += a / h * np.sin(TAU * ff * h * t + R.random() * TAU)
+    y = np.tanh(1.9 * y * (.55 + .45 * np.exp(-t / .12)))
+    y = suz(y, 110, 3600, 1) + .22 * suz(gur(d), 900, 4000) * np.exp(-t / .006)
+    return g * _son(y * np.minimum(1, t / .002) * np.exp(-t / max(.12, d * .9)), .03)
+
+
+def carpma(d=.35, tohum=1, g=1.0):
+    """Elektrik çarpması: cızırtılı, kesik kesik."""
+    r, t = np.random.default_rng(tohum), zaman(d)
+    vz = np.sign(np.sin(TAU * 100 * t + 2.4 * np.sin(TAU * 37 * t))) * .5 + .5
+    k = np.repeat(r.uniform(.15, 1, int(d * 90) + 2) ** 1.6, int(SR / 90) + 1)[: len(t)]
+    y = suz(gur(d), 1400, 9000) * (.35 + .65 * vz) * k + .45 * suz(np.sign(np.sin(TAU * np.cumsum(180 + 900 * k) / SR)), 500, 5000) * k
+    return g * _son(y * np.exp(-t / (.55 * d)) * np.minimum(1, t / .001), .03)
+
+
+def gok_gurultusu(d=1.6, f=1.0, catirti=1.0, tohum=1):
+    """Önce çatırtı, sonra yuvarlanan gümbürtü (telefonda da duyulsun diye 200 Hz üstü de var)."""
+    r, t = np.random.default_rng(tohum), zaman(d)
+    y = catirti * (suz(gur(d), 700, 7500) * np.exp(-t / .045) + .7 * suz(gur(d), 300, 3000) * np.exp(-t / .11))
+    z = np.zeros(len(t))
+    for a in np.concatenate([[0], np.sort(r.uniform(.04, .62 * d, int(6 * d) + 2))]):
+        u = np.clip(t - a, 0, None)
+        z += r.uniform(.45, 1) * (t >= a) * np.minimum(1, u / .02) * np.exp(-u / r.uniform(.10, .28)) * math.exp(-1.1 * a / d)
+    y += z * (1.3 * suz(gur(d), 38 * f, 170 * f, 1.5) + .75 * suz(gur(d), 170 * f, 620 * f, 1.5))
+    return _son(y * np.minimum(1, t / .002) * .62, .25 * d)
+
+
+def yagmur(d, g=1.0, tohum=3):
+    """Yağmur: yumuşak hışırtı ve tek tek damlalar."""
+    r, t = np.random.default_rng(tohum), zaman(d)
+    y = .30 * suz(gur(d), 1300, 8500) * (.85 + .15 * np.sin(TAU * .9 * t))
+    v = zaman(.03)
+    for a in r.uniform(0, max(.01, d - .04), int(38 * d)):
+        f = r.uniform(1100, 3600)
+        _serp(y, np.sin(TAU * np.cumsum(f * (1 + .5 * v / .03)) / SR) * np.exp(-v / .006), a, r.uniform(.10, .38))
+    return g * _son(y * np.minimum(1, t / .10), .12)
+
+
 def saplak():
     """Televizyonun tepesine inen tokat."""
     t = zaman(.35)
