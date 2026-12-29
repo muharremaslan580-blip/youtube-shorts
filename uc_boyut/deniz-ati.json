@@ -1,0 +1,124 @@
+{
+  "id": "3d-deniz-ati",
+  "yerine": "020-deniz-ati",
+  "sahneler": "deniz_ati.py",
+  "hazirlik": "deniz_ati_cizim.py",
+  "ses": "deniz_ati_ses",
+  "ornek": 3,
+  "theme": "ocean",
+  "kicker": "🌊 DENİZ DÜNYASI",
+  "title": "Deniz Atlarında Erkekler Doğurur! 🐠 #shorts",
+  "description": "Deniz atlarında dişi yumurtalarını erkeğin karnındaki keseye bırakır; erkek yumurtaları döller, haftalarca taşır ve doğumu yapar. Bazı türlerde bir seferde binden fazla yavru doğar.",
+  "tags": [
+    "deniz atı",
+    "deniz canlıları",
+    "hayvanlar",
+    "doğa",
+    "babalar",
+    "ilginç bilgiler",
+    "bunu biliyor muydun",
+    "shorts"
+  ],
+  "hashtags": [
+    "#shorts",
+    "#denizatı",
+    "#hayvanlar",
+    "#ilginçbilgiler",
+    "#bunubiliyormuydun"
+  ],
+  "sources": [
+    "National Geographic: Seahorses",
+    "Smithsonian Ocean: Seahorse"
+  ],
+  "scenes": [
+    {
+      "text": "Deniz atlarında yavruları erkekler doğurur!"
+    },
+    {
+      "text": "Dişi deniz atı, yumurtalarını erkeğin karnındaki özel bir keseye bırakıyor."
+    },
+    {
+      "text": "Erkek onları bu kesede döllüyor ve haftalarca taşıyor."
+    },
+    {
+      "text": "Zamanı gelince kasılmalarla yavruları dışarı çıkarıyor."
+    },
+    {
+      "text": "Türüne göre bir seferde binden fazla yavru doğabiliyor!"
+    }
+  ],
+  "cekimler": [
+    {
+      "ad": "kanca",
+      "sahne": 0,
+      "baslik": "BABALAR\nDOĞURUYOR!",
+      "boy": 180
+    },
+    {
+      "ad": "dans",
+      "sahne": 1,
+      "baslik": "DİŞİ DENİZ ATI",
+      "boy": 155
+    },
+    {
+      "ad": "yumurta",
+      "sahne": 1,
+      "kelime": 3,
+      "baslik": "YUMURTALAR KESEYE!",
+      "boy": 140
+    },
+    {
+      "ad": "kese",
+      "sahne": 1,
+      "kelime": 6,
+      "baslik": "KARNINDA KESE VAR!",
+      "boy": 140
+    },
+    {
+      "ad": "icerisi",
+      "sahne": 2,
+      "baslik": "KESENİN İÇİ",
+      "boy": 155
+    },
+    {
+      "ad": "hafta",
+      "sahne": 2,
+      "kelime": 5,
+      "baslik": "HAFTALARCA TAŞIYOR",
+      "boy": 140
+    },
+    {
+      "ad": "zaman",
+      "sahne": 3,
+      "baslik": "ZAMANI GELDİ!",
+      "boy": 155
+    },
+    {
+      "ad": "dogum",
+      "sahne": 3,
+      "kelime": 3,
+      "baslik": "İŞTE YAVRULAR!",
+      "boy": 150
+    },
+    {
+      "ad": "tur",
+      "sahne": 4,
+      "baslik": "TÜRÜNE GÖRE…",
+      "boy": 155
+    },
+    {
+      "ad": "bin",
+      "sahne": 4,
+      "kelime": 4,
+      "baslik": "BİNDEN FAZLA!",
+      "boy": 155
+    },
+    {
+      "ad": "son",
+      "sahne": 4,
+      "kelime": 7,
+      "baslik": "BABANIN İŞİ ZOR!",
+      "boy": 145
+    }
+  ]
+}
