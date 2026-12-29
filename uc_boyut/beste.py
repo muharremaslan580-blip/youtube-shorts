@@ -354,6 +354,51 @@ def roket(d=1.4, gec=.5):
     return _son((1.7 * suz(x, 110, 620) + suz(x, 600, 3000) * (.25 + .75 * p)) * k * (.78 + .22 * np.sin(TAU * 29 * t)))
 
 
+def hav(f=1.0, d=.19):
+    """Köpek havlaması. f: ses inceliği."""
+    t = zaman(d + .07)
+    faz = TAU * np.cumsum(f * (250 + 300 * np.exp(-((t - .035) / .045) ** 2))) / SR
+    x = sum(np.sin(k * faz + k) / k ** .5 for k in range(1, 13)) + .8 * gur(d + .07)
+    y = .5 * suz(x, 160, 480) + suz(x, 520 * f, 1300 * f) + .55 * suz(x, 1600 * f, 2900 * f)
+    return _son(y * np.minimum(1, t / .010) * np.exp(-np.maximum(0, t - .075) / .034) * .55)
+
+
+def kokla(n=3, ara=.115):
+    """Hızlı koklama: fık fık fık."""
+    x = np.zeros(int(SR * (n * ara + .1)))
+    for i in range(n):
+        t = zaman(.085)
+        p = suz(gur(.085), 1300, 5200) * np.sin(np.pi * np.clip(t / .085, 0, 1)) ** 1.6 * (.8 + .2 * (i % 2))
+        a = int(SR * i * ara)
+        x[a:a + len(p)] += p
+    return _son(x)
+
+
+def korna(d=.15, f=1.0):
+    """Eski otobüs kornası: düt düt."""
+    t = zaman(d)
+    y = sum(np.sign(np.sin(TAU * a * f * t)) * .5 + np.sin(TAU * a * f * t) for a in (349, 440))
+    y = suz(y, 250, 2600) * np.minimum(1, t / .008) * np.minimum(1, (d - t) / .02)
+    return _son(np.r_[y, np.zeros(int(SR * .055)), y])
+
+
+def polis_dudugu(d=.45):
+    """Bilyeli düdük."""
+    t = zaman(d)
+    w = .5 + .5 * np.sin(TAU * 34 * t)
+    faz = TAU * np.cumsum(2350 + 130 * w) / SR
+    return _son((np.sin(faz) * (.45 + .55 * w) + .12 * suz(gur(d), 2000, 6000)) * np.minimum(1, t / .02) * np.minimum(1, (d - t) / .05) * .8)
+
+
+def gicirti(d=.6, f=1.0):
+    """Zorlanan tahtanın gıcırtısı."""
+    t = zaman(d)
+    h = f * (46 + 60 * np.abs(np.sin(5.2 * t)) + 30 * t / d)
+    faz = np.cumsum(h) / SR
+    v = np.r_[0, np.diff(np.floor(faz))] * (1 + .4 * np.sin(11 * t))
+    return _son((2.2 * suz(v * 14, 380, 1500) + .9 * suz(v * 14, 1800, 3400)) * np.sin(np.pi * np.clip(t / d, 0, 1)) ** .5)
+
+
 def plak(d=.42):
     """Plak cızırtısı: hızla geri sarma, ileri, geri."""
     t = zaman(d)

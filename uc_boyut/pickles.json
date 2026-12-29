@@ -1,0 +1,141 @@
+{
+  "id": "3d-pickles",
+  "yerine": "011-kupayi-bulan-kopek",
+  "sahneler": "pickles.py",
+  "hazirlik": "pickles_cizim.py",
+  "ses": "pickles_ses",
+  "ornek": 3,
+  "theme": "history",
+  "kicker": "⚽ FUTBOL",
+  "title": "Çalınan Dünya Kupası'nı Bir Köpek Buldu! 🐶 #shorts",
+  "description": "Jules Rimet Kupası, 1966 Dünya Kupası'ndan önce Londra'da sergilenirken 20 Mart'ta çalındı. Bir hafta sonra Pickles adlı köpek, kupayı gazeteye sarılı hâlde buldu. İngiltere o yaz şampiyon oldu. Kalıcı olarak Brezilya'ya verilen kupa ise 1983'te yeniden çalındı ve bir daha bulunamadı. (Videodaki sahneler temsilî 3D çizimlerdir.)",
+  "tags": [
+    "dünya kupası",
+    "pickles",
+    "jules rimet",
+    "1966",
+    "ingiltere",
+    "futbol tarihi",
+    "ilginç bilgiler",
+    "bunu biliyor muydun",
+    "3d animasyon",
+    "shorts"
+  ],
+  "hashtags": [
+    "#shorts",
+    "#futbol",
+    "#dünyakupası",
+    "#ilginçbilgiler",
+    "#bunubiliyormuydun"
+  ],
+  "sources": [
+    "Wikipedia: 1966 theft of the Jules Rimet Trophy",
+    "Sports Illustrated: The dog who saved the 1966 World Cup"
+  ],
+  "scenes": [
+    {
+      "text": "Dünya Kupası çalındı, bir köpek buldu!"
+    },
+    {
+      "text": "Olay 1966'da, Londra'daki bir sergide yaşandı."
+    },
+    {
+      "text": "Bir hafta boyunca polis aradı ama bulamadı."
+    },
+    {
+      "text": "Sonra bir köpek, çalılıkta gazeteye sarılı bir paket buldu."
+    },
+    {
+      "text": "İçinden Dünya Kupası çıktı!"
+    },
+    {
+      "text": "İngiltere o yaz kupayı kazandı, köpek de madalya aldı."
+    },
+    {
+      "text": "Ama aynı kupa 1983'te yeniden çalındı ve hiç bulunamadı."
+    }
+  ],
+  "cekimler": [
+    {
+      "ad": "hirsiz",
+      "sahne": 0,
+      "baslik": "DÜNYA KUPASI\nÇALINDI!",
+      "boy": 165
+    },
+    {
+      "ad": "kopek",
+      "sahne": 0,
+      "kelime": 3,
+      "baslik": "KÖPEK BULDU!",
+      "boy": 170
+    },
+    {
+      "ad": "londra",
+      "sahne": 1,
+      "baslik": "1966",
+      "alt": "Londra",
+      "boy": 220
+    },
+    {
+      "ad": "sergi",
+      "sahne": 1,
+      "kelime": 3,
+      "baslik": "KUPA YOK!",
+      "boy": 180
+    },
+    {
+      "ad": "polis",
+      "sahne": 2,
+      "baslik": "7 GÜN",
+      "alt": "polis her yerde aradı",
+      "boy": 190
+    },
+    {
+      "ad": "kokla",
+      "sahne": 3,
+      "baslik": "PICKLES",
+      "alt": "köpeğin adı buydu",
+      "boy": 180
+    },
+    {
+      "ad": "paket",
+      "sahne": 3,
+      "kelime": 4,
+      "baslik": "GAZETEYE SARILI\nBİR PAKET!",
+      "boy": 150
+    },
+    {
+      "ad": "kupa",
+      "sahne": 4,
+      "baslik": "DÜNYA KUPASI!",
+      "boy": 170
+    },
+    {
+      "ad": "sampiyon",
+      "sahne": 5,
+      "baslik": "İNGİLTERE\nŞAMPİYON!",
+      "boy": 160
+    },
+    {
+      "ad": "madalya",
+      "sahne": 5,
+      "kelime": 5,
+      "baslik": "KÖPEĞE MADALYA!",
+      "boy": 160
+    },
+    {
+      "ad": "yeniden",
+      "sahne": 6,
+      "baslik": "1983: YİNE ÇALINDI!",
+      "boy": 170,
+      "alt": "Rio de Janeiro"
+    },
+    {
+      "ad": "kayip",
+      "sahne": 6,
+      "kelime": 6,
+      "baslik": "HÂLÂ KAYIP!",
+      "boy": 170
+    }
+  ]
+}
