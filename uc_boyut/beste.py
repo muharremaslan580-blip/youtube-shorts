@@ -237,6 +237,115 @@ def hisirti(d=.42, g=1.0):
     return ms.sfx_whoosh(R, d) * g
 
 
+def _serp(y, x, t, g=1.0):
+    a = int(t * SR)
+    if 0 <= a < len(y):
+        x = x[: len(y) - a]
+        y[a:a + len(x)] += g * x
+
+
+def fisek(d=1.7, f=1.0):
+    """Havai fişek: güm, ardından çıtırtı."""
+    t = zaman(d)
+    y = np.sin(TAU * np.cumsum(f * (62 + 110 * np.exp(-t / .03))) / SR) * np.exp(-t / .15) + .9 * suz(gur(d), 150, 1700) * np.exp(-t / .10) + .5 * suz(gur(d), 1700, 7500) * np.exp(-t / .035)
+    v = zaman(.018)
+    cit = [suz(gur(.018), a, a * 2.4) * np.exp(-v / .004) for a in (1800, 2600, 3600)]
+    for a in np.sort(R.uniform(.16, d * .9, int(48 * d))):
+        _serp(y, cit[R.integers(3)], a, .55 * R.random() * math.exp(-1.6 * a / d))
+    return _son(y, .1)
+
+
+def islik(d=.5):
+    """Göğe çıkan fişek."""
+    t = zaman(d)
+    y = np.sin(TAU * np.cumsum(900 + 1700 * (t / d) ** 1.4 + 45 * np.sin(TAU * 27 * t)) / SR)
+    return (.55 * y + .5 * suz(gur(d), 1500, 6000)) * np.minimum(1, t / .05) * np.minimum(1, (d - t) / .07) * .6
+
+
+def cark(d, en_az=9, en_cok=44, son=.6):
+    """Hızlanıp yavaşlayan sayaç tıkırtısı."""
+    v = zaman(.03)
+    tik = [(np.sin(TAU * a * v) * np.exp(-v / .005) + .7 * suz(gur(.03), 1500, 7000) * np.exp(-v / .003)) for a in (1500, 1750, 2050)]
+    y, t, i = np.zeros(int((d + .05) * SR)), 0.0, 0
+    while t < d:
+        p = t / d
+        h = en_az + (en_cok - en_az) * math.sin(math.pi * p ** (1 / (2 * son))) ** 1.1
+        _serp(y, tik[i % 3], t, .55 + .45 * (1 - (h - en_az) / (en_cok - en_az)))
+        t, i = t + 1 / h, i + 1
+    return y
+
+
+def calar_zil(d=.8):
+    """İki çanlı çalar saat."""
+    t, v = zaman(d + .25), zaman(.25)
+    y = np.zeros(len(t))
+    c = [sum(a * np.sin(TAU * f * k * v + p) * np.exp(-v / u) for k, a, u, p in ((1, 1, .10, 0), (1.52, .6, .07, 1), (2.44, .5, .05, 2), (3.6, .3, .03, 3))) for f in (2150, 2480)]
+    for i in range(int(d * 23)):
+        _serp(y, c[i % 2], i / 23, R.uniform(.7, 1))
+    return y * .5
+
+
+def yirtma(d=.32):
+    """Kâğıt yırtılması."""
+    t = zaman(d)
+    e = np.abs(np.sin(TAU * np.cumsum(70 + 110 * t / d) / SR)) ** 3 * (.6 + .4 * np.interp(t, np.linspace(0, d, 24), R.random(24)))
+    return _son((suz(gur(d), 1300, 9500) * e + .35 * suz(gur(d), 500, 2500) * e) * np.minimum(1, t / .015) * (1.1 - .5 * t / d), .05)
+
+
+def horlama(d=.85):
+    """Horrr... püf."""
+    t = zaman(d)
+    a, b = np.clip(np.sin(np.pi * np.clip(t / (.55 * d), 0, 1)), 0, 1), np.clip(np.sin(np.pi * np.clip((t - .62 * d) / (.38 * d), 0, 1)), 0, 1)
+    h = np.abs(np.sin(np.pi * 27 * t + .6 * np.sin(TAU * 3 * t))) ** 4
+    return suz(gur(d), 180, 1100) * h * a * 1.5 + .5 * suz(gur(d), 900, 3200) * b
+
+
+def boing(f=1.0):
+    """Fırlayan yay."""
+    t = zaman(.7)
+    fr = f * (210 + 190 * np.exp(-t / .06) + 70 * np.sin(TAU * 13 * t) * np.exp(-t / .22))
+    y = np.sin(TAU * np.cumsum(fr) / SR)
+    return _son((y + .45 * np.sin(3 * np.arcsin(np.clip(y, -1, 1))) + .2 * np.sin(TAU * np.cumsum(fr * 2.7) / SR)) * np.exp(-t / .20) * np.minimum(1, t / .002))
+
+
+def kayan_duduk(d, a, b):
+    """Kaydırmalı düdük: a Hz'den b Hz'e."""
+    t = zaman(d)
+    f = a * (b / a) ** (t / d) * (1 + .012 * np.sin(TAU * 6.5 * t))
+    faz = TAU * np.cumsum(f) / SR
+    return (np.sin(faz) + .18 * np.sin(2 * faz) + .10 * np.sin(3 * faz) + .10 * suz(gur(d), 1200, 5000)) * np.minimum(1, t / .03) * np.minimum(1, (d - t) / .05) * .8
+
+
+def puf():
+    """Duman bulutu."""
+    t = zaman(.55)
+    return _son((suz(gur(.55), 200, 1500) * np.exp(-t / .11) + .6 * suz(gur(.55), 1500, 6500) * np.exp(-t / .05) + .5 * np.sin(TAU * np.cumsum(150 * np.exp(-t / .08) + 60) / SR) * np.exp(-t / .07)) * np.minimum(1, t / .006))
+
+
+def parti_dudugu(d=.45, f=392):
+    """Kâğıt dilli parti düdüğü."""
+    t = zaman(d)
+    faz = TAU * np.cumsum(f * (1 + .10 * np.clip(t / .08, 0, 1) - .10 * np.clip((t - d + .1) / .1, 0, 1)) * (1 + .012 * np.sin(TAU * 21 * t))) / SR
+    y = suz(sum(np.sin(h * faz) / h ** .7 for h in range(1, 14)), 500, 4200)
+    return y * (.75 + .25 * np.sin(TAU * 34 * t)) * np.minimum(1, t / .02) * np.minimum(1, (d - t) / .05) * .5
+
+
+def tokmak():
+    """Kürsü tokmağı."""
+    t = zaman(.35)
+    return (np.sin(TAU * np.cumsum(190 + 120 * np.exp(-t / .01)) / SR) * np.exp(-t / .055) + .7 * np.sin(TAU * 760 * t) * np.exp(-t / .022) + .6 * suz(gur(.35), 700, 4800) * np.exp(-t / .009)) * np.minimum(1, t / .0007)
+
+
+def kuslar(d, n=7):
+    """Sabah kuşları."""
+    y = np.zeros(int((d + .3) * SR))
+    for a in np.sort(R.uniform(0, d * .92, n)):
+        f0, v = R.uniform(2700, 4300), zaman(.075)
+        for k in range(R.integers(2, 5)):
+            _serp(y, np.sin(TAU * np.cumsum(f0 * (1 + R.uniform(.12, .35) * np.sin(np.pi * v / .075))) / SR) * np.sin(np.pi * v / .075) ** 2, a + k * .095, R.uniform(.35, .8))
+    return y
+
+
 # ---------------------------------------------------------------- nota yazma
 class Beste:
     """Kesmelere oturan beste: her çekim eşit vuruşlara bölünür. kes: çekim adı → başlangıç saniyesi."""

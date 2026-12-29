@@ -1,0 +1,125 @@
+{
+  "id": "3d-takvim",
+  "yerine": "031-takvim-585",
+  "sahneler": "takvim.py",
+  "hazirlik": "takvim_cizim.py",
+  "ses": "takvim_ses",
+  "ornek": 3,
+  "theme": "festive",
+  "kicker": "🎆 YILBAŞI ÖZEL",
+  "title": "Türkiye Bir Gecede 585 Yıl Atladı! 🎆 #yılbaşı #shorts",
+  "description": "Türkiye'de 31 Aralık 1341'in ertesi günü 1 Ocak 1926 oldu. 26 Aralık 1925'te kabul edilen 698 sayılı kanunla, yılları Hicret'ten sayan Rumi takvim yerine miladi takvime geçildi; yıl bir gecede 1341'den 1926'ya atladı. (Videodaki oda, takvim, çöl ve meclis salonu temsilî 3D çizimlerdir.)",
+  "tags": [
+    "yılbaşı",
+    "takvim",
+    "miladi takvim",
+    "rumi takvim",
+    "türk tarihi",
+    "1926",
+    "ilginç bilgiler",
+    "bunu biliyor muydun",
+    "3d animasyon",
+    "shorts"
+  ],
+  "hashtags": [
+    "#shorts",
+    "#yılbaşı",
+    "#yilbasi",
+    "#2027",
+    "#türktarihi",
+    "#turktarihi",
+    "#ilginçbilgiler",
+    "#bunubiliyormuydun"
+  ],
+  "sources": [
+    "TBMM: 698 sayılı Takvimde Tarih Mebdeinin Tebdili Hakkında Kanun (kabul 26 Aralık 1925, Resmî Gazete 2 Ocak 1926)",
+    "Wikipedia: Rumi calendar"
+  ],
+  "scenes": [
+    {
+      "text": "Bir gecede 585 yıl atladık!"
+    },
+    {
+      "text": "Türkiye'de takvimler 31 Aralık 1341'i gösteriyordu."
+    },
+    {
+      "text": "Ertesi sabah herkes 1 Ocak 1926'ya uyandı!"
+    },
+    {
+      "text": "Eski takvimde yıllar Hicret'ten sayılıyordu. Meclis bunu değiştirdi."
+    },
+    {
+      "text": "Üstelik karar sadece 6 gün önce alınmıştı!"
+    },
+    {
+      "text": "Neyse ki kimse 585 yaş almadı. Mutlu yıllar!"
+    }
+  ],
+  "cekimler": [
+    {
+      "ad": "sayac",
+      "sahne": 0,
+      "baslik": "BİR GECEDE\n585 YIL!",
+      "boy": 176
+    },
+    {
+      "ad": "gece",
+      "sahne": 1
+    },
+    {
+      "ad": "yaprak",
+      "sahne": 1,
+      "kelime": 2,
+      "baslik": "31 ARALIK GECESİ",
+      "boy": 130
+    },
+    {
+      "ad": "kopar",
+      "sahne": 2,
+      "baslik": "ERTESİ SABAH",
+      "boy": 140
+    },
+    {
+      "ad": "uyan",
+      "sahne": 2,
+      "kelime": 6,
+      "vurus": 0.7,
+      "parla": 0.35
+    },
+    {
+      "ad": "hicret",
+      "sahne": 3,
+      "baslik": "1. YIL: HİCRET",
+      "alt": "miladi 622",
+      "boy": 150
+    },
+    {
+      "ad": "meclis",
+      "sahne": 3,
+      "kelime": 5,
+      "baslik": "MECLİS\nDEĞİŞTİRDİ!",
+      "boy": 160
+    },
+    {
+      "ad": "domino",
+      "sahne": 4,
+      "baslik": "SADECE\n6 GÜN ÖNCE!",
+      "boy": 160
+    },
+    {
+      "ad": "pasta",
+      "sahne": 5,
+      "baslik": "585 YAŞ?!",
+      "boy": 190
+    },
+    {
+      "ad": "mutlu",
+      "sahne": 5,
+      "kelime": 6,
+      "baslik": "MUTLU YILLAR!",
+      "boy": 170,
+      "vurus": 0.6,
+      "parla": 0.45
+    }
+  ]
+}

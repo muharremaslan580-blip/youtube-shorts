@@ -9,8 +9,8 @@ import bpy
 import numpy as np
 
 from cizim import KLASOR, tip_yolu
-from kutuphane import _yalniz_kamera, yumusat
-from yapi import TAU, Yapi, ekle, malzeme, srgb, _dugum, _gurultu, _karisim, _mat
+from kutuphane import _yalniz_kamera, m_huzme, yumusat
+from yapi import TAU, Yapi, ekle, malzeme, rot, srgb, tas, _dugum, _gurultu, _karisim, _mat
 
 
 # ---------------------------------------------------------------- zamanlama
@@ -52,16 +52,19 @@ def _png(ad, veri=False):
     return im
 
 
-def m_resim(ad, puruz=.75, isima=0.0, kat=0.0):
-    """cache/cizim/<ad>.png basılı yüzey."""
+def m_resim(ad, puruz=.75, isima=0.0, kat=0.0, arka=None):
+    """cache/cizim/<ad>.png basılı yüzey. arka: öteki yüzünün düz rengi (kâğıt)."""
     def kur(nt, b, tc):
         t = _dugum(nt, "ShaderNodeTexImage", image=_png(ad))
         nt.links.new(tc.outputs["UV"], t.inputs[0])
-        nt.links.new(t.outputs[0], b.inputs["Base Color"])
+        renk = t.outputs[0]
+        if arka:
+            renk = _karisim(nt, _dugum(nt, "ShaderNodeNewGeometry").outputs["Backfacing"], renk, srgb(arka))
+        nt.links.new(renk, b.inputs["Base Color"])
         if isima:
-            nt.links.new(t.outputs[0], b.inputs["Emission Color"])
+            nt.links.new(renk, b.inputs["Emission Color"])
             b.inputs["Emission Strength"].default_value = isima
-    return malzeme(f"resim_{ad}_{isima}", puruz=puruz, kat=kat, kur=kur)
+    return malzeme(f"resim_{ad}_{isima}_{arka}", puruz=puruz, kat=kat, kur=kur)
 
 
 def m_tebesir(ad, zemin="#1D3B31", tebesir="#F3F1E6", renkli="#FFD75A", parla=0.0, puruz=.85, zemin_resim=None):
@@ -285,3 +288,161 @@ def resimli(ad, en, boy, mat, kalin=.0):
     if kalin:
         y.kutu((-en / 2, .0006, -boy / 2), (en / 2, kalin, boy / 2), malzeme("levha", srgb("#E9E2D0"), .8), .001)
     return y.nesne(ad, 0)
+
+
+# ---------------------------------------------------------------- ışık halesi, havai fişek, dişli, yıl sayacı
+def hale(r, renk="#FFD98A", guc=.8, us=1.8):
+    """-Y'ye bakan, ortasından dışa sönen ışık halesi."""
+    y = Yapi()
+    y.donel([(0, max(1e-4, r * q), max(1e-4, r * q)) for q in np.linspace(0, 1, 12)], m_huzme(f"hale_{renk}_{guc}_{us}", renk, guc, us), n=40)
+    me = y.mesh("hale", 0)
+    a = np.zeros(len(me.uv_layers[0].uv) * 2, np.float32)
+    me.uv_layers[0].uv.foreach_get("vector", a)
+    a[1::2] = .5
+    me.uv_layers[0].uv.foreach_set("vector", a)
+    o = _yalniz_kamera(ekle(bpy.data.objects.new("hale", me)))
+    o.rotation_euler = (math.pi / 2, 0, 0)
+    return o
+
+
+class Havai:
+    """Havai fişek: t0 anında merkezde patlar, izleri dört yana açılıp düşer (XZ düzleminde, -Y'den bakılır)."""
+
+    def __init__(self, merkez, t0, renk="#FFC93C", r=2.0, n=120, sure=1.7, tohum=0, guc=4.5, yuksel=3.0, kalin=.030):
+        g = np.random.default_rng(tohum)
+        d = g.normal(size=(n, 3))
+        d /= np.linalg.norm(d, axis=1, keepdims=True)
+        self.v = d * (r * 1.9 * g.uniform(.72, 1.05, n) * np.where(np.arange(n) % 4 == 0, .55, 1))[:, None]
+        self.c, self.t0, self.sure, self.r, self.yuk, self.kal, self.f = np.asarray(merkez, float), t0, sure, r, yuksel, kalin * r, g.random(n) * TAU
+        y = Yapi()
+        m1, m2 = malzeme(f"havai{renk}{guc}", srgb(renk), .5, isima=guc), malzeme("havai_ak", srgb("#FFF6E0"), .5, isima=guc)
+        for i in range(n):
+            y.izgara(np.zeros((5, 2, 3)) + self.c, m2 if i % 4 == 0 else m1)
+        self.iz = _yalniz_kamera(y.nesne("havai", 0))
+        self.h = hale(r * 1.25, renk, .75, 2.2)
+        self.h.location = self.c + [0, .15, 0]
+        y = Yapi()
+        y.izgara(np.array([[[-.5, 0, 0], [.5, 0, 0]], [[-.5, 0, 1], [.5, 0, 1]]], float), m2)
+        self.fis = _yalniz_kamera(y.nesne("fisek", 0))
+
+    def _yer(self, q):
+        k = 1.9
+        return self.c + self.v[:, None] * ((1 - np.exp(-k * q)) / k)[..., None] - np.array([0, 0, .16 * self.r]) * (q ** 2)[..., None]
+
+    def ayarla(self, t):
+        """Dönen: o anki parlaklık (0-1), sahne ışığını oynatmak için."""
+        q = t - self.t0
+        k = float(np.clip((q + .55) / .55, 0, 1))
+        self.fis.scale = (.018 * self.r, 1, .30 * self.r) if 0 < k < 1 else (1e-5,) * 3
+        self.fis.location = self.c - [0, 0, self.yuk * (1 - k) ** 1.6 + .3 * self.r]
+        acik = 0 < q < self.sure
+        self.iz.hide_render = self.h.hide_render = not acik
+        if not acik:
+            return 0.0
+        s = np.maximum(0, q - .20 * (1 + .5 * q) * np.linspace(1, 0, 5))[None] * np.ones((len(self.v), 1))
+        P = self._yer(s)
+        u = P[:, -1] - P[:, 0]
+        yan = np.stack([-u[:, 2], 0 * u[:, 0], u[:, 0]], -1)
+        yan /= np.linalg.norm(yan, axis=1, keepdims=True) + 1e-9
+        son = float(1 - yumusat((q / self.sure - .55) / .45))
+        w = self.kal * son * (np.linspace(.12, 1, 5)[None] * (np.where(np.sin(self.f * 9 + 23 * q) > -.2, 1, .25) if q > .55 * self.sure else np.ones(len(self.v)))[:, None])
+        V = np.stack([P - yan[:, None] * w[..., None] / 2, P + yan[:, None] * w[..., None] / 2], 2)
+        self.iz.data.vertices.foreach_set("co", V.astype(np.float32).ravel())
+        self.iz.data.update()
+        g = math.exp(-q / .28)
+        self.h.scale = (.35 + .65 * min(1, q / .25),) * 3 if g > .03 else (1e-5,) * 3
+        self.h.scale = tuple(k_ * g ** .35 for k_ in self.h.scale)
+        return g
+
+
+def disli(r, n, mat, kalin=.04, delik=.35):
+    """Dişli çark, -Y'ye bakar."""
+    P = []
+    for i in range(n):
+        for a, q in ((-.30, .86), (-.18, 1), (.18, 1), (.30, .86)):
+            t = TAU * (i + a) / n
+            P.append((r * q * math.cos(t), r * q * math.sin(t)))
+    h = [np.array(P), cember_nokta(r * delik * .6, 24)[::-1]]
+    for i in range(5):                                      # kollar arası boşluk
+        a = np.radians(np.linspace(72 * i + 12, 72 * i + 60, 10))
+        h.append(np.vstack([np.stack([r * .70 * np.cos(a), r * .70 * np.sin(a)], -1), np.stack([r * delik * np.cos(a[::-1]), r * delik * np.sin(a[::-1])], -1)])[::-1])
+    return sekil3(h, mat, kalin, .005)
+
+
+class Sayac:
+    """Dört tamburlu pirinç yıl sayacı; ortası orijinde, -Y'ye bakar, eni yaklaşık 1.3 m. Rakam şeridi takvim_cizim.serit'ten."""
+    R = 10 * .352 / TAU
+
+    def __init__(self, yer=(0, 0, 0), govde="#8E1B26", ayak=True):
+        self.kok = ekle(bpy.data.objects.new("sayac", None))
+        self.kok.location = yer
+        al, em = malzeme("sayac_altin", srgb("#D9A13A"), .22, metal=1.0, leke=.18, leke_olcek=9), malzeme("sayac_mine" + govde, srgb(govde), .22, kat=.8, leke=.10, leke_olcek=5)
+        self.t, self.h, R, w = [], [], self.R, .232
+        for i in range(4):
+            def kur(nt, b, tc):
+                a, c = (_dugum(nt, "ShaderNodeTexImage", image=_png(k)) for k in ("sayac_serit", "sayac_bulanik"))
+                for q in (a, c):
+                    nt.links.new(tc.outputs["UV"], q.inputs[0])
+                v = _dugum(nt, "ShaderNodeValue", name="HIZ")
+                v.outputs[0].default_value = 0
+                k = _karisim(nt, v.outputs[0], a.outputs[0], c.outputs[0])
+                nt.links.new(k, b.inputs["Base Color"])
+                nt.links.new(k, b.inputs["Emission Color"])
+                g = _dugum(nt, "ShaderNodeValue", name="PARLA")
+                g.outputs[0].default_value = .12
+                nt.links.new(g.outputs[0], b.inputs["Emission Strength"])
+            m = malzeme(f"tambur_{i}", puruz=.35, kat=.3, kur=kur)
+            f = np.linspace(0, TAU, 73)
+            P = np.stack([np.stack([np.full(73, x), -R * np.cos(f), R * np.sin(f)], -1) for x in (-w / 2 + .004, w / 2 - .004)])
+            y = Yapi()
+            y.izgara(P, m)
+            o = y.nesne("tambur", 0)
+            o.data.shade_smooth()
+            o.parent, o.location = self.kok, ((i - 1.5) * (w + .012), R + .045, 0)
+            self.t.append(o)
+            self.h.append((m.node_tree.nodes["HIZ"].outputs[0], m.node_tree.nodes["PARLA"].outputs[0]))
+        d = lambda a, b, r: yuvarlak([(-a, -b), (a, -b), (a, b), (-a, b)], r, 8)
+        ic = (2 * (w + .012) - .004, .205)
+        for hal, mat, kal, pah, y0 in (([d(.60, .335, .09), d(ic[0] + .02, ic[1] + .02, .03)[::-1]], em, .07, .012, 0), ([d(ic[0] + .035, ic[1] + .035, .035), d(*ic, .02)[::-1]], al, .09, .010, -.008),
+                                       ([d(.625, .36, .11), d(.585, .32, .08)[::-1]], al, .10, .014, 0)):
+            o = sekil3(hal, mat, kal, pah)
+            o.parent, o.location = self.kok, (0, y0, 0)
+        y = Yapi()
+        for x in (-(w + .012), 0, w + .012):
+            y.kutu((x - .009, -.035, -ic[1]), (x + .009, .03, ic[1]), al, .004)
+        for x in (-.54, .54):
+            for z in (-.275, .275):
+                y.kure((.020, .014, .020), al, c=(x, -.045, z), nu=8, nv=14)
+        a = np.linspace(math.asin(.25 / (R + .03)), TAU - math.asin(.25 / (R + .03)), 60)          # tamburların üstünü örten kapak
+        for x0, x1, r, m in ((-.555, .555, R + .028, em), (-.575, -.535, R + .040, al), (.535, .575, R + .040, al), (-.012, .012, R + .036, al)):
+            y.izgara(np.stack([np.stack([np.full(60, x), R + .045 - r * np.cos(a), r * np.sin(a)], -1) for x in (x0, x0 + .004, x1 - .004, x1)]) * [1, 1, 1], m)
+        for x in (-.555, .555):
+            y.donel([(0, .001, .001), (0, R + .026, R + .026)], em, n=60, M=tas(x, R + .045, 0) @ rot("Y", math.pi / 2))
+        if ayak:
+            for x in (-.42, .42):
+                y.donel([(-.52, .10, .10), (-.50, .11, .11), (-.47, .06, .06), (-.40, .045, .045), (-.34, .08, .08)], al, n=24, M=tas(x, .05, 0), kapak=True)
+        o = y.nesne("sayac_govde", 40)
+        o.parent = self.kok
+        self.d = []
+        for s in (-1, 1):
+            for r, x, z, n in ((.17, .70, .10, 12), (.115, .735, -.165, 9)):
+                g = disli(r, n, al if n == 12 else malzeme("sayac_celik", srgb("#B9C2CC"), .25, metal=1.0), .05)
+                g.parent, g.location = self.kok, (s * x, .02 + (.02 if n == 9 else 0), z)
+                self.d.append((g, s * (1 if n == 12 else -12 / 9)))
+
+    def ayarla(self, deger, hiz=0.0, parla=.12):
+        """deger: gösterilen yıl; hiz: karede değişen yıl (bulanıklık için)."""
+        bas = [deger / 1000, deger / 100, deger / 10, deger]
+        for i, (o, (hz, pr)) in enumerate(zip(self.t, self.h)):
+            b = 10 ** (3 - i)
+            x = math.floor(deger / b + 1e-6)
+            if i < 3:                                       # soldaki rakam, sağdaki 9'dan 0'a geçerken döner
+                alt = deger - x * b
+                x = x + max(0.0, alt - (b - 1)) if hiz * 1.0 / b < .3 else bas[i]
+            else:
+                x = deger
+            o.rotation_euler.x = TAU * (1 - ((x % 10) + .5) / 10)
+            hz.default_value = float(np.clip((hiz / b - .22) / .5, 0, 1))
+            pr.default_value = parla
+        for g, k in self.d:
+            g.rotation_euler.y = k * deger * .06
