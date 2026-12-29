@@ -51,6 +51,18 @@ def gitar(f, d=1.2, g=1.0):
     return cekme(f, d, .55, .95, .19, 0, g)
 
 
+def klavinet(f, d=.35, g=1.0):
+    """70'lerin elektrikli klavyesi: "vah" diye açılıp kapanan keskin tel."""
+    t = zaman(d)
+    fc, y = 520 + 2300 * np.exp(-t / .07), np.zeros(len(t))
+    for h in range(1, 24):
+        fr = f * h
+        if fr > 7000:
+            break
+        y += abs(math.sin(math.pi * h * .13)) / h ** .55 * np.sin(TAU * fr * t + h) / (1 + ((fr - fc) / 700) ** 2)
+    return g * .8 * _son(y * np.exp(-t / .16) * np.minimum(1, t / .002) + .12 * suz(gur(d), 800, 5000) * np.exp(-t / .004), .03)
+
+
 def marimba(f, d=.8, g=1.0):
     t = zaman(d)
     y = np.sin(TAU * f * t) * np.exp(-t / .24) + .30 * np.sin(TAU * f * 3.93 * t + 1) * np.exp(-t / .06) + .12 * np.sin(TAU * f * 9.4 * t) * np.exp(-t / .022)
@@ -406,6 +418,36 @@ def balina_sesi(d=1.2):
     f = 185 + 190 * np.sin(np.pi * u) ** 1.4 - 40 * u + 5 * np.sin(TAU * 6.5 * t)
     faz = TAU * np.cumsum(f) / SR
     return _son(sum(np.sin(k * faz) / k ** 1.5 for k in (1, 2, 3, 4, 5)) * np.sin(np.pi * np.clip(u, 0, 1)) ** .7)
+
+
+def cam_sesi(d=.8, g=1.0):
+    """Cam patlaması: çatırtı ve saçılan kırıklar."""
+    r, t = np.random.default_rng(12), zaman(d)
+    y = 1.0 * suz(gur(d), 1800, 9000) * np.exp(-t / .05) + .5 * suz(gur(d), 300, 1800) * np.exp(-t / .03)
+    for i in range(26):
+        a, f = r.uniform(0, .5) ** 1.5 * d * 1.2, r.uniform(2300, 7400)
+        k = int(a * SR)
+        q = t[: max(0, len(t) - k)]
+        y[k:] += .16 * r.uniform(.4, 1) * np.sin(TAU * f * q) * np.exp(-q / r.uniform(.02, .09))
+    return _son(y * g)
+
+
+def cizirti(d, g=1.0):
+    """Karlı televizyon ekranı."""
+    t = zaman(d)
+    return g * _son(suz(gur(d), 900, 7000) * (.75 + .25 * np.sin(TAU * 50 * t)) * np.minimum(1, t / .01), .03)
+
+
+def saplak():
+    """Televizyonun tepesine inen tokat."""
+    t = zaman(.35)
+    return _son(1.1 * suz(gur(.35), 500, 4200) * np.exp(-t / .018) + 1.0 * np.sin(TAU * np.cumsum(120 + 90 * np.exp(-t / .02)) / SR) * np.exp(-t / .07) + .25 * np.sin(TAU * 612 * t) * np.exp(-t / .06))
+
+
+def tv_mac(d, g=1.0):
+    """Küçük hoparlörden gelen maç uğultusu."""
+    t = zaman(d)
+    return g * _son(suz(kalabalik(d, 1.0), 500, 2600) * (.8 + .2 * np.sin(TAU * 2.1 * t)))
 
 
 def hav(f=1.0, d=.19):
