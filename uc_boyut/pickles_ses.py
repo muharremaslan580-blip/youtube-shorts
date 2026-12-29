@@ -63,8 +63,8 @@ def muzik(sure, kes):
     b.cal(gum(), t, .80)
     b.cal(zil(2.2, .5), t, .32, .4)
     b.akor("kupa", "D3 A3 F#4 *.42 | G2 D3 B3 G4 *1.5", ped, .16)
-    b.akor("kupa", "A3 D4 F#4 *.42 | B3 D4 G4 *1.5", koro, .17)
-    b.ezgi("kupa", "G4 G4 G4 B4 D5 - G5 -", pirinc, .17, bas_=o, oda=.8, gez=.1)
+    b.akor("kupa", "A3 D4 F#4 *.42 | B3 D4 G4 *1.5", koro, .12)
+    b.ezgi("kupa", "G4 G4 G4 B4 D5 - G5 -", pirinc, .13, bas_=o, oda=.8, gez=.1)
     b.ezgi("kupa", "G5 B5 D6 G6 B5 D6 G6 B6", celesta, .20, bas_=o)
     b.ritim("kupa", "K.hhA.hhKhAA", .85, o, 1)
     # şampiyon: marş
@@ -143,10 +143,10 @@ def efekt(sure, kes, an):
     e.an("paket", BULDU, sihir(.8), .18, .55)
     e.an("paket", BULDU + .06, hav(1.05), .46, .3)
     # kupa
-    e.an("kupa", .02, hisirti(.40), .60, .6)
-    e.an("kupa", KUPA, kagit_patlamasi(), .60, .6)
-    e.an("kupa", KUPA + .05, isilti(1.3, 20), .20, .6)
-    e.an("kupa", KUPA + .10, hav(1.1), .34, .25)
+    e.an("kupa", .02, hisirti(.40), .20, .6)
+    e.an("kupa", KUPA, kagit_patlamasi(), .26, .6)
+    e.an("kupa", KUPA + .05, isilti(1.3, 20), .11, .6)
+    e.an("kupa", 1.62, hav(1.1), .26, .25)
     # şampiyon
     e.an("sampiyon", .0, kalabalik(e.boy("sampiyon"), 1.15), .34)
     e.an("sampiyon", .40, parti_dudugu(.40, 440), .15, .25)
