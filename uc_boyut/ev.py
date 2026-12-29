@@ -62,8 +62,8 @@ def _kafa(egim, bas, kafa):
 
 
 def yuzlu(eller, egim=0.0, bas=(0, 0), giysi=None, sac="#3A2618", goz=1.0, bak=(0, 0), agiz=0.0, gul=.4, kas=0.0, biyik=None, takke=None, kulah=None,
-          yaka=None, kafa=1.30, etek=True, parmak=(False, False), yalniz_v=False):
-    """Çizgi film yüzlü adam. goz: 0 kapalı, 1 açık, 1.4 fal taşı; bak: göz bebeğinin yönü; agiz: açıklık 0-1; gul: gülümseme (-1..1); kas: kaş kalkması."""
+          yaka=None, kafa=1.30, etek=True, parmak=(False, False), ek=None, yalniz_v=False):
+    """Çizgi film yüzlü adam. goz: 0 kapalı, 1 açık, 1.4 fal taşı; bak: göz bebeğinin yönü; agiz: açıklık 0-1; gul: gülümseme (-1..1); kas: kaş kalkması; ek: eklenti çizen fonksiyon."""
     y, ten = Yapi(), m_ten()
     kum = giysi or kumas("#3C5A86")
     G, B = _kafa(egim, bas, kafa)
@@ -107,6 +107,8 @@ def yuzlu(eller, egim=0.0, bas=(0, 0), giysi=None, sac="#3A2618", goz=1.0, bak=(
         M = B @ tas(-.010, 0, 0) @ rot("Y", -.10)
         y.donel([(1.772, .074, .066), (1.86, .048, .043), (1.95, .022, .020), (1.995, .004, .004)], kulah, n=30, M=M)
         y.kure(.022, kumas("#FFD23C"), c=(0, 0, 2.005), nu=9, nv=14, M=M)
+    if ek:                                                    # ek(y, G, B): kask, çanta gibi eklentiler
+        ek(y, G, B)
     if yalniz_v:
         return np.concatenate(y.V).astype(np.float32), uc
     return y.mesh("yuzlu", 60), uc

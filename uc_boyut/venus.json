@@ -1,0 +1,92 @@
+{
+  "id": "3d-venus",
+  "yerine": "015-venus",
+  "sahneler": "venus.py",
+  "hazirlik": "venus_cizim.py",
+  "ses": "venus_ses",
+  "ornek": 3,
+  "theme": "space",
+  "kicker": "🚀 UZAY",
+  "title": "Venüs'te Bir Gün, Bir Yıldan Uzun! 🌍 #shorts",
+  "description": "Venüs kendi ekseni etrafında 243 Dünya gününde dönerken Güneş etrafındaki turunu 225 günde tamamlıyor. Ters yönde döndüğü için Venüs'te Güneş batıdan doğuyor. (Videodaki sahneler temsilî 3D çizimlerdir; gezegen boyları ve uzaklıkları ölçekli değildir.)",
+  "tags": [
+    "venüs",
+    "uzay",
+    "gezegen",
+    "astronomi",
+    "güneş sistemi",
+    "ilginç bilgiler",
+    "bunu biliyor muydun",
+    "bilim",
+    "3d animasyon",
+    "shorts"
+  ],
+  "hashtags": [
+    "#shorts",
+    "#uzay",
+    "#venüs",
+    "#ilginçbilgiler",
+    "#bunubiliyormuydun"
+  ],
+  "sources": [
+    "NASA Science: Venus Facts"
+  ],
+  "scenes": [
+    {
+      "text": "Bir gezegende gün, yıldan uzun!"
+    },
+    {
+      "text": "Bu gezegen Venüs. Kendi ekseninde bir tur, 243 Dünya günü sürüyor."
+    },
+    {
+      "text": "Güneş'in etrafındaki turu ise sadece 225 gün."
+    },
+    {
+      "text": "Ayrıca Venüs, çoğu gezegenin tersi yönde dönüyor."
+    },
+    {
+      "text": "Bu yüzden orada Güneş batıdan doğuyor!"
+    }
+  ],
+  "cekimler": [
+    {
+      "ad": "terazi",
+      "sahne": 0,
+      "baslik": "1 GÜN,\n1 YILDAN UZUN!",
+      "boy": 160
+    },
+    {
+      "ad": "venus",
+      "sahne": 1,
+      "baslik": "VENÜS",
+      "boy": 210
+    },
+    {
+      "ad": "tur",
+      "sahne": 1,
+      "kelime": 3,
+      "baslik": "243 GÜN",
+      "alt": "kendi etrafında 1 tur",
+      "boy": 180
+    },
+    {
+      "ad": "yorunge",
+      "sahne": 2,
+      "baslik": "225 GÜN",
+      "alt": "Güneş'in etrafında 1 tur",
+      "boy": 180
+    },
+    {
+      "ad": "ters",
+      "sahne": 3,
+      "baslik": "TERS DÖNÜYOR!",
+      "boy": 160
+    },
+    {
+      "ad": "batidan",
+      "sahne": 4,
+      "baslik": "GÜNEŞ BATIDAN\nDOĞUYOR!",
+      "boy": 160
+    }
+  ]
+}
