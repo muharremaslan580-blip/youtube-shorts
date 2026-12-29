@@ -53,8 +53,93 @@
   ],
   "cekimler": [
     {
-      "ad": "x",
-      "sahne": 0
+      "ad": "batis",
+      "sahne": 0,
+      "baslik": "EVEREST\nKAYBOLUR!",
+      "boy": 170
+    },
+    {
+      "ad": "kure",
+      "sahne": 1,
+      "baslik": "EN DERİN YER",
+      "boy": 170
+    },
+    {
+      "ad": "cukur",
+      "sahne": 1,
+      "kelime": 4,
+      "baslik": "MARIANA\nÇUKURU",
+      "boy": 165
+    },
+    {
+      "ad": "dip",
+      "sahne": 1,
+      "kelime": 6,
+      "baslik": "11 KM",
+      "alt": "derinlik",
+      "boy": 210
+    },
+    {
+      "ad": "dag",
+      "sahne": 2,
+      "baslik": "PEKİ EVEREST?",
+      "boy": 170
+    },
+    {
+      "ad": "zirve",
+      "sahne": 2,
+      "kelime": 3,
+      "baslik": "8.849 METRE",
+      "alt": "Everest'in yüksekliği",
+      "boy": 180
+    },
+    {
+      "ad": "indir",
+      "sahne": 3,
+      "baslik": "ORAYA KOYSAK?",
+      "boy": 170
+    },
+    {
+      "ad": "kesit",
+      "sahne": 3,
+      "kelime": 3,
+      "baslik": "ZİRVE BİLE\nSUYUN ALTINDA!",
+      "boy": 150
+    },
+    {
+      "ad": "dalgic",
+      "sahne": 3,
+      "kelime": 8,
+      "baslik": "BLUB BLUB!",
+      "boy": 180
+    },
+    {
+      "ad": "basinc",
+      "sahne": 4,
+      "baslik": "SU BASINCI",
+      "boy": 180
+    },
+    {
+      "ad": "bin",
+      "sahne": 4,
+      "kelime": 5,
+      "baslik": "1.000 KAT!",
+      "alt": "deniz seviyesine göre",
+      "boy": 190
+    },
+    {
+      "ad": "inis",
+      "sahne": 5,
+      "baslik": "İLK İNSANLAR",
+      "boy": 170
+    },
+    {
+      "ad": "ilk",
+      "sahne": 5,
+      "kelime": 4,
+      "baslik": "1960",
+      "alt": "dibe ilk iniş",
+      "boy": 220
     }
   ]
 }
