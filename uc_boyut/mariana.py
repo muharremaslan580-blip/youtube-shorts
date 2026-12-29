@@ -14,33 +14,13 @@ from kutuphane import _yalniz_kamera, duzlem, huzme, kumas, lamba, m_huzme, m_is
 from londra import pantolon  # noqa: E402
 from okyanus import (Deniz, FenerBaligi, Gosterge, Suru, Varil, balik_mesh, balina, bulutlar, dagci_takimi, dalgic_takimi, dalis_araci, damla_mesh, derinlik_cubugu, everest, flama, fon,  # noqa: E402
                      kabarcik_mesh, kabin, kok, ok_mesh, tekne, toz_mesh, yonelt, zemin_kesit)
-from ortak import Patlama, Ucusan, gecis, hale, konfeti_mesh, m_plastik, m_resim, yazi3, zipla  # noqa: E402
+from ortak import Patlama, Ucusan, gecis, gok_perde, gunes, hale, konfeti_mesh, m_plastik, m_resim, yazi3, zipla  # noqa: E402
 from sahne import Kamera, alan_isigi, el_titremesi  # noqa: E402
 from yapi import TAU, Yapi, ekle, m_altin, malzeme, srgb  # noqa: E402
 
 ON = -math.pi / 2
 S = .10                                                 # kesitlerde 1 km
 DERIN, DAG = 11.0 * S, 8.849 * S
-
-
-def gunes(yon, guc, renk="#FFF0D0", aci=.05):
-    from mathutils import Vector
-    l = bpy.data.lights.new("gunes", "SUN")
-    l.energy, l.angle, l.color = guc, aci, srgb(renk)[:3]
-    o = ekle(bpy.data.objects.new("gunes", l))
-    o.rotation_euler = Vector(yon).to_track_quat("-Z", "Y").to_euler()
-    return o
-
-
-def gok_perde(renk="#8FD0F7", guc=.9, y=30, z=14):
-    g = nesne("gok", _duz(80, 60, malzeme("gok" + renk, srgb(renk), 1, isima=guc)), (0, y, z))
-    return _yalniz_kamera(g)
-
-
-def _duz(en, boy, mat):
-    y = Yapi()
-    y.izgara(np.array([[[-en / 2, 0, -boy / 2], [-en / 2, 0, boy / 2]], [[en / 2, 0, -boy / 2], [en / 2, 0, boy / 2]]], float), mat)
-    return y.mesh("duz", 0)
 
 
 # ---------------------------------------------------------------- açılış: dağ denize batıyor

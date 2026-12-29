@@ -1,0 +1,142 @@
+{
+  "id": "3d-futbol-topu",
+  "yerine": "013-futbol-topu",
+  "sahneler": "futbol_topu.py",
+  "hazirlik": "futbol_topu_cizim.py",
+  "ses": "futbol_topu_ses",
+  "ornek": 3,
+  "theme": "science",
+  "kicker": "⚽ FUTBOL",
+  "title": "Futbol Topu Neden Siyah Beyaz? ⚽ #shorts",
+  "description": "Adidas'ın 1970 Dünya Kupası için ürettiği Telstar, 12 siyah beşgen ve 20 beyaz altıgenden oluşuyordu. Bu yüksek kontrastlı desen, topun siyah-beyaz televizyonlarda daha kolay görünmesi için seçildi; Adidas'a göre adı da 'televizyon yıldızı'ndan geliyor.",
+  "tags": [
+    "futbol topu",
+    "telstar",
+    "adidas",
+    "1970 dünya kupası",
+    "televizyon",
+    "futbol tarihi",
+    "ilginç bilgiler",
+    "bunu biliyor muydun",
+    "shorts"
+  ],
+  "hashtags": [
+    "#shorts",
+    "#futbol",
+    "#dünyakupası",
+    "#ilginçbilgiler",
+    "#bunubiliyormuydun"
+  ],
+  "sources": [
+    "FIFA: The Telstar story",
+    "Wikipedia: Adidas Telstar"
+  ],
+  "scenes": [
+    {
+      "text": "Futbol topu televizyon yüzünden siyah beyaz!"
+    },
+    {
+      "text": "1970 Dünya Kupası'nda çoğu evde televizyon hâlâ siyah beyazdı."
+    },
+    {
+      "text": "Eski kahverengi toplar ekranda zor seçiliyordu."
+    },
+    {
+      "text": "Adidas da 12 siyah, 20 beyaz parçalı bir top tasarladı."
+    },
+    {
+      "text": "Bu desen öyle sevildi ki, top emojisi bile hâlâ siyah beyaz!"
+    }
+  ],
+  "cekimler": [
+    {
+      "ad": "patlak",
+      "sahne": 0,
+      "baslik": "TOP NEDEN\nSİYAH BEYAZ?",
+      "boy": 165
+    },
+    {
+      "ad": "meksika",
+      "sahne": 1,
+      "baslik": "1970",
+      "alt": "Dünya Kupası, Meksika",
+      "boy": 220
+    },
+    {
+      "ad": "oda",
+      "sahne": 1,
+      "kelime": 3,
+      "baslik": "EVDE MAÇ KEYFİ",
+      "boy": 165
+    },
+    {
+      "ad": "ekran",
+      "sahne": 1,
+      "kelime": 6,
+      "baslik": "TV SİYAH BEYAZ!",
+      "boy": 165
+    },
+    {
+      "ad": "eski",
+      "sahne": 2,
+      "baslik": "ESKİ TOP",
+      "alt": "kahverengi deri",
+      "boy": 190
+    },
+    {
+      "ad": "kayip",
+      "sahne": 2,
+      "kelime": 2,
+      "baslik": "TOP NEREDE?",
+      "boy": 180
+    },
+    {
+      "ad": "aile",
+      "sahne": 2,
+      "kelime": 5,
+      "baslik": "GÖRÜNMÜYOR!",
+      "boy": 180
+    },
+    {
+      "ad": "siyah12",
+      "sahne": 3,
+      "baslik": "12 SİYAH",
+      "boy": 200
+    },
+    {
+      "ad": "beyaz20",
+      "sahne": 3,
+      "kelime": 4,
+      "baslik": "20 BEYAZ",
+      "boy": 200
+    },
+    {
+      "ad": "yeni",
+      "sahne": 3,
+      "kelime": 7,
+      "baslik": "TELSTAR",
+      "alt": "televizyon yıldızı",
+      "boy": 200
+    },
+    {
+      "ad": "sevgi",
+      "sahne": 4,
+      "baslik": "HERKES BAYILDI!",
+      "boy": 165
+    },
+    {
+      "ad": "emoji",
+      "sahne": 4,
+      "kelime": 5,
+      "baslik": "EMOJİSİ BİLE",
+      "boy": 180
+    },
+    {
+      "ad": "son",
+      "sahne": 4,
+      "kelime": 9,
+      "baslik": "HÂLÂ\nSİYAH BEYAZ!",
+      "boy": 165
+    }
+  ]
+}

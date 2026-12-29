@@ -446,3 +446,21 @@ class Sayac:
             pr.default_value = parla
         for g, k in self.d:
             g.rotation_euler.y = k * deger * .06
+
+
+# ---------------------------------------------------------------- güneş ve düz gökyüzü
+def gunes(yon, guc, renk="#FFF0D0", aci=.05):
+    """Güneş ışığı; yon: ışığın gittiği yön."""
+    from mathutils import Vector
+    l = bpy.data.lights.new("gunes", "SUN")
+    l.energy, l.angle, l.color = guc, aci, srgb(renk)[:3]
+    o = ekle(bpy.data.objects.new("gunes", l))
+    o.rotation_euler = Vector(yon).to_track_quat("-Z", "Y").to_euler()
+    return o
+
+
+def gok_perde(renk="#8FD0F7", guc=.9, y=30, z=14):
+    """Uzakta tek renk gökyüzü; gölge ve ışık vermez."""
+    g = resimli("gok", 80, 60, malzeme("gok" + renk, srgb(renk), 1, isima=guc))
+    g.location = (0, y, z)
+    return _yalniz_kamera(g)
