@@ -450,6 +450,43 @@ def tv_mac(d, g=1.0):
     return g * _son(suz(kalabalik(d, 1.0), 500, 2600) * (.8 + .2 * np.sin(TAU * 2.1 * t)))
 
 
+def fermuar_sesi(d=.8, g=1.0):
+    """Açılan fermuar: hızlanan diş tıkırtısı."""
+    t = zaman(d)
+    f = 46 + 70 * (t / d) ** .8
+    dis = np.maximum(0, np.sin(TAU * np.cumsum(f) / SR)) ** 6
+    y = suz(gur(d), 1300, 6800) * dis + .35 * suz(gur(d), 2400, 5200) * (.4 + .6 * t / d)
+    return g * _son(y * np.minimum(1, t / .015), .03)
+
+
+def flas(g=1.0):
+    """Fotoğraf makinesi: iki tıkırtı ve ince flaş çınlaması."""
+    t = zaman(.42)
+    y = 1.0 * suz(gur(.42), 1800, 7500) * np.exp(-t / .010)
+    k = int(.055 * SR)
+    y[k:] += .8 * suz(gur(.42), 900, 5200)[:len(y) - k] * np.exp(-t[:len(y) - k] / .014)
+    return g * _son(y + .10 * np.sin(TAU * np.cumsum(3100 + 2600 * t) / SR) * np.exp(-t / .12))
+
+
+def hupletme(d=.55, g=1.0):
+    """Pipetten içecek çekme: incelen, titreyen hüp."""
+    t = zaman(d)
+    q = np.clip(np.sin(TAU * np.cumsum(17 + 16 * t / d) / SR), 0, 1)
+    y = suz(gur(d), 500, 2600) * (.35 + .65 * q) + .5 * np.sin(TAU * np.cumsum(330 + 420 * (t / d) ** 1.6) / SR) * q
+    return g * _son(y * np.minimum(1, t / .03), .05)
+
+
+def titreme(d=.8, g=1.0):
+    """Birbirine vuran dişler."""
+    r, y, t0 = np.random.default_rng(5), np.zeros(int((d + .1) * SR)), 0.0
+    while t0 < d:
+        t = zaman(.03)
+        x = (np.sin(TAU * r.uniform(1500, 2100) * t) + .6 * np.sin(TAU * r.uniform(2700, 3300) * t)) * np.exp(-t / .006)
+        _serp(y, x, t0, r.uniform(.6, 1))
+        t0 += r.uniform(.045, .062) + (.09 if r.random() < .08 else 0)
+    return g * _son(y)
+
+
 def hav(f=1.0, d=.19):
     """Köpek havlaması. f: ses inceliği."""
     t = zaman(d + .07)

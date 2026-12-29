@@ -138,8 +138,8 @@ def efekt(sure, kes, an):
         e.an("kokla", .05 + .165 * i, tahta_tik(), .20, .40 + .03 * i)
     e.an("kokla", 1.08, soru(1.3), .10, .6)
     # paket
-    e.an("paket", .05, hisirti(.45), .16, .3)
-    e.an("paket", .62, kokla(4), .22, .4)
+    e.an("paket", .52, hisirti(.40), .12, .3)
+    e.an("paket", .66, kokla(4), .15, .4)
     e.an("paket", BULDU, sihir(.8), .18, .55)
     e.an("paket", BULDU + .06, hav(1.05), .46, .3)
     # kupa
