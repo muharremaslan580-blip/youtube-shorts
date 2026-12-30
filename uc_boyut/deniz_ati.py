@@ -92,7 +92,7 @@ def c_kanca(sure):
         s.location, s.scale = (-.46, -.10, 1.33 + .02 * math.sin(4 * t)), (max(1e-4, zipla(t - 1.30) if t > 1.30 else 0),) * 3
         s.rotation_euler = (0, 0, .5 * math.sin(3 * t))
         w = yumusat(t / sure)
-        c.bak(np.array([.08 - .14 * w, -2.75 + .16 * w - .10 * g, 1.10]) + el_titremesi(t, .007) + [.012 * g * math.sin(80 * t), 0, .012 * g * math.sin(97 * t)], (0, 0, 1.0))
+        c.bak(np.array([.08 - .14 * w, -2.75 + .16 * w - .10 * g, 1.10]) + el_titremesi(t, .007) + [.012 * g * math.sin(80 * t), 0, .012 * g * math.sin(97 * t)], (0, 0, 1.24))
     return kare
 
 

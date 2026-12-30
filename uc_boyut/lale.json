@@ -1,0 +1,188 @@
+{
+  "id": "3d-lale",
+  "yerine": "017-lale",
+  "sahneler": "lale.py",
+  "hazirlik": "lale_cizim.py",
+  "ses": "lale_ses",
+  "ornek": 3,
+  "theme": "nature",
+  "kicker": "🌷 TARİH",
+  "title": "Lale Aslında Hollanda'nın Değil! 🌷 #shorts",
+  "description": "Yabani laleler Orta Asya dağlarında yetişir. Osmanlı'da çok sevilen lale 16. yüzyılda İstanbul'dan Avrupa'ya ulaştı, Hollanda'da 1637'de lale çılgınlığına yol açtı. İngilizce 'tulip' kelimesi Türkçe 'tülbent'ten gelir.",
+  "tags": [
+    "lale",
+    "lale devri",
+    "osmanlı",
+    "hollanda",
+    "tarih",
+    "çiçek",
+    "ilginç bilgiler",
+    "bunu biliyor muydun",
+    "shorts"
+  ],
+  "hashtags": [
+    "#shorts",
+    "#lale",
+    "#osmanlı",
+    "#ilginçbilgiler",
+    "#bunubiliyormuydun"
+  ],
+  "sources": [
+    "Encyclopaedia Britannica: Tulip",
+    "Encyclopaedia Britannica: Tulip mania",
+    "Oxford English Dictionary: tulip (etimoloji)"
+  ],
+  "scenes": [
+    {
+      "text": "Lale aslında Hollanda'nın değil!"
+    },
+    {
+      "text": "Yabani laleler Orta Asya'nın dağlarında yetişiyor."
+    },
+    {
+      "text": "Osmanlı'nın çok sevdiği lale, İstanbul'dan Avrupa'ya ulaştı."
+    },
+    {
+      "text": "Hatta Osmanlı'da bir döneme adını verdi: Lale Devri."
+    },
+    {
+      "text": "Ama Hollanda'da bazı lale soğanları bir ev fiyatına satıldı!"
+    },
+    {
+      "text": "İngilizcedeki tulip de Türkçe tülbent kelimesinden geliyor, çünkü çiçek sarığa benzetilmiş."
+    }
+  ],
+  "cekimler": [
+    {
+      "ad": "kanca",
+      "sahne": 0,
+      "baslik": "LALE HOLLANDALI\nDEĞİL!",
+      "boy": 150
+    },
+    {
+      "ad": "degil",
+      "sahne": 0,
+      "kelime": 3,
+      "baslik": "DEKORMUŞ!",
+      "boy": 180,
+      "vurus": 0.8
+    },
+    {
+      "ad": "yabani",
+      "sahne": 1,
+      "baslik": "YABANİ LALE",
+      "boy": 165
+    },
+    {
+      "ad": "asya",
+      "sahne": 1,
+      "kelime": 2,
+      "baslik": "ORTA ASYA",
+      "boy": 175,
+      "vurus": 0.7,
+      "parla": 0.4
+    },
+    {
+      "ad": "dag",
+      "sahne": 1,
+      "kelime": 4,
+      "baslik": "DAĞLARDA YETİŞİYOR",
+      "boy": 135
+    },
+    {
+      "ad": "sultan",
+      "sahne": 2,
+      "baslik": "OSMANLI ÇOK SEVDİ",
+      "boy": 140
+    },
+    {
+      "ad": "istanbul",
+      "sahne": 2,
+      "kelime": 4,
+      "baslik": "İSTANBUL'DAN...",
+      "boy": 155
+    },
+    {
+      "ad": "yol",
+      "sahne": 2,
+      "kelime": 5,
+      "baslik": "...AVRUPA'YA!",
+      "boy": 145
+    },
+    {
+      "ad": "saray",
+      "sahne": 3,
+      "baslik": "HERKES LALE PEŞİNDE",
+      "boy": 130
+    },
+    {
+      "ad": "ferman",
+      "sahne": 3,
+      "kelime": 3,
+      "baslik": "DÖNEME ADINI VERDİ",
+      "boy": 135
+    },
+    {
+      "ad": "devir",
+      "sahne": 3,
+      "kelime": 6,
+      "baslik": "LALE DEVRİ",
+      "boy": 185,
+      "vurus": 0.8,
+      "parla": 0.45,
+      "alt": "1718 – 1730"
+    },
+    {
+      "ad": "muzayede",
+      "sahne": 4,
+      "baslik": "HOLLANDA, 1637",
+      "boy": 155
+    },
+    {
+      "ad": "sogan",
+      "sahne": 4,
+      "kelime": 3,
+      "baslik": "BİR LALE SOĞANI",
+      "boy": 150,
+      "vurus": 0.7,
+      "parla": 0.35
+    },
+    {
+      "ad": "ev",
+      "sahne": 4,
+      "kelime": 6,
+      "baslik": "BİR EV FİYATINA!",
+      "boy": 150,
+      "vurus": 0.8
+    },
+    {
+      "ad": "tulip",
+      "sahne": 5,
+      "baslik": "İNGİLİZCESİ: TULIP",
+      "boy": 140
+    },
+    {
+      "ad": "tulbent",
+      "sahne": 5,
+      "kelime": 4,
+      "baslik": "KÖKENİ: TÜLBENT",
+      "boy": 148,
+      "vurus": 0.7
+    },
+    {
+      "ad": "sarik",
+      "sahne": 5,
+      "kelime": 7,
+      "baslik": "SARIĞA BENZİYOR",
+      "boy": 148
+    },
+    {
+      "ad": "benzer",
+      "sahne": 5,
+      "kelime": 10,
+      "baslik": "İKİZ GİBİ!",
+      "boy": 185,
+      "vurus": 0.8
+    }
+  ]
+}
