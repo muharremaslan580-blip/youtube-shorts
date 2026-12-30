@@ -166,7 +166,8 @@ def video(konu, a):
     yol = os.path.join(cikis, b["id"] + ".mp4")
     print(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_name,width,height,r_frame_rate,nb_frames", "-show_entries",
                           "format=duration,size", "-of", "compact=p=0:nk=0", yol], capture_output=True, text=True, check=True).stdout.strip())
-    sec = [x for c in plan for x in (c["ilk"] + 1, (c["ilk"] + c["son"]) // 2, c["son"] - 1)]
+    # ses bir kare kısa kalınca video da bir kare erken biter: son çekimde sondan üçüncü kareye bakılır
+    sec = [x for c in plan for x in (c["ilk"] + 1, (c["ilk"] + c["son"]) // 2, c["son"] - (3 if c is plan[-1] else 1))]
     g, y = 216, 384
 
     def kareler():
