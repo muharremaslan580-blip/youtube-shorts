@@ -181,6 +181,8 @@ def alan(n=8, R=4.4, b1=3.0, b2=4.7, a0=.2):
 def c_urfa(sure):
     """Gün batımında tepeden Göbeklitepe."""
     hava("aksam")
+    g = next(o for o in bpy.data.objects if o.name.startswith("gok"))      # kamera sağa baktığı için gök de ona dönsün
+    g.location, g.rotation_euler.z = (12.5, 45.3, 12), -.27
     bozkir(140, -34, 60, 1.1, 4, "#C99A58", 8.5)
     alan()
     ks = Ucusan([kivilcim_mesh(.030, "#FFD9A0", 1.6)], 40, (0, -2, 2.6), (7, 6, 3.0), (.5, 1.3), .30, 4, 0, True)

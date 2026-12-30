@@ -516,6 +516,64 @@ def mele(d=.62, f=330, g=1.0):
     return _son(g * y * (1 - .62 * np.clip((t - .10) / .08, 0, 1) * tr) * np.minimum(1, t / .03) * np.minimum(1, (d - t) / .08))
 
 
+def mo(d=.80, f=150, g=1.0):
+    """İnek: mööö."""
+    t = zaman(d)
+    u = t / d
+    ara = lambda *p: np.interp(u, (0, .14, .45, .78, 1), p)
+    f0 = f * ara(.78, 1.0, 1.10, 1.02, .74) * (1 + .010 * np.sin(TAU * 5.5 * t))
+    y = _girtlak(f0, lambda _: [(ara(260, 330, 480, 430, 300), 110, 1.0), (ara(700, 800, 980, 900, 700), 170, .75), (2300, 420, .30)], d, .35, .05, 3800)
+    return _son(g * y * ara(.30, .80, 1, .85, .30) * np.minimum(1, t / .05) * np.minimum(1, (d - t) / .12))
+
+
+def anir(d=.80, f=300, g=1.0):
+    """Eşek: ii-aa, ii-aa."""
+    t = zaman(d)
+    p = (t / d * 2) % 1
+    ii = p < .42
+    f0 = f * np.where(ii, 1.75 + .10 * p, 1.0 - .22 * (p - .42)) * (1 + .03 * np.sin(TAU * 31 * t))
+    y = _girtlak(f0, lambda _: [(np.where(ii, 420, 820), 170, 1.0), (np.where(ii, 2300, 1350), 260, .9), (2900, 400, .6)], d, .30, .16)
+    z = np.where(ii, np.sin(np.pi * np.clip(p / .42, 0, 1)) ** .5 * .55, np.sin(np.pi * np.clip((p - .42) / .58, 0, 1)) ** .5)
+    return _son(g * y * z * np.minimum(1, t / .02) * np.minimum(1, (d - t) / .06))
+
+
+def raspberi(d=.55, f=62, g=1.0):
+    """Dil çıkarma: prrrrt."""
+    t = zaman(d)
+    u = t / d
+    f0 = f * (1.25 - .45 * u + .10 * np.sin(TAU * 7 * t))
+    faz = np.cumsum(f0) / SR % 1
+    vur = np.exp(-faz / .16) * np.minimum(1, faz / .02)
+    y = vur * (.9 * suz(gur(d), 250, 1700) + .55 * np.sin(TAU * 420 * faz / f0.mean() * f0.mean() / 70) + .5 * suz(gur(d), 1700, 5200))
+    return _son(g * y / (np.abs(y).max() + 1e-9) * np.minimum(1, t / .02) * np.minimum(1, (d - t) / .05))
+
+
+def yuvarlanma(d=1.0, g=1.0):
+    """Ağır taşın yuvarlanması: gittikçe hızlanan gümbürtü ve çakıl çıtırtısı."""
+    t = zaman(d)
+    u = t / d
+    faz = TAU * np.cumsum(5 + 7 * u) / SR
+    y = suz(gur(d), 60, 420) * (.65 + .35 * np.sin(faz)) + .35 * suz(gur(d), 420, 1500) * (.55 + .45 * np.sin(2 * faz + 1))
+    for a in R.uniform(0, max(.01, d - .05), int(26 * d)):
+        i = int(a * SR)
+        v = zaman(.03)
+        k = np.sin(TAU * R.uniform(900, 2400) * v) * np.exp(-v / .004) * R.uniform(.10, .30)
+        y[i:i + len(k)] += k[:len(y) - i]
+    return _son(g * y / (np.abs(y).max() + 1e-9) * (.45 + .55 * u) * np.minimum(1, t / .05), .04)
+
+
+def moloz(d=.9, n=16, g=1.0):
+    """Yıkılan duvardan dökülen taşlar."""
+    y = np.zeros(int(d * SR))
+    for a in np.sort(R.uniform(0, 1, n) ** 1.4 * (d - .16)):
+        v = zaman(.15)
+        f = R.uniform(150, 420)
+        k = (np.sin(TAU * np.cumsum(f * (1 + .8 * np.exp(-v / .01))) / SR) * np.exp(-v / .035) + .7 * suz(gur(.15), 500, 3800) * np.exp(-v / .014)) * R.uniform(.35, 1)
+        i = int(a * SR)
+        y[i:i + len(k)] += k[:len(y) - i]
+    return _son(g * y / (np.abs(y).max() + 1e-9), .05)
+
+
 def cik(f=1.0, d=.13):
     """Tavşanın incecik sesi."""
     t = zaman(d)

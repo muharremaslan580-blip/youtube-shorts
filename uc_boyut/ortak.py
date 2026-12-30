@@ -464,3 +464,23 @@ def gok_perde(renk="#8FD0F7", guc=.9, y=30, z=14):
     g = resimli("gok", 80, 60, malzeme("gok" + renk, srgb(renk), 1, isima=guc))
     g.location = (0, y, z)
     return _yalniz_kamera(g)
+
+
+# ---------------------------------------------------------------- çekimlerde sık kullanılanlar
+def kirp(t, f=0.0, ara=1.7):
+    """Göz kırpma: 1 açık, 0 kapalı."""
+    p = (t + f) % ara
+    return 1 - max(0, 1 - abs(p - ara / 2) / .07)
+
+
+def yer(o, p=(0, 0, 0)):
+    """Nesnenin yerel noktasının sahnedeki yeri."""
+    from mathutils import Vector
+    bpy.context.view_layer.update()
+    return np.array(o.matrix_world @ Vector(tuple(p)))
+
+
+def sarsinti(t, an, g=.03, f=26):
+    """an anındaki vuruştan sonra sönen titreme."""
+    q = t - an
+    return g * math.exp(-9 * q) * math.sin(f * TAU / 6 * q) if q > 0 else 0.0

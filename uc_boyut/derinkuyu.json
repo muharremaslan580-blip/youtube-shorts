@@ -1,0 +1,189 @@
+{
+  "id": "3d-derinkuyu",
+  "yerine": "024-derinkuyu",
+  "sahneler": "derinkuyu.py",
+  "hazirlik": "derinkuyu_cizim.py",
+  "ses": "derinkuyu_ses",
+  "ornek": 3,
+  "theme": "history",
+  "kicker": "🏛️ TARİH",
+  "title": "Yerin Altında Koca Bir Şehir! 🕳️ #shorts",
+  "description": "Nevşehir'deki Derinkuyu Yeraltı Şehri yaklaşık 85 metre derinliğe iniyor; ahırları, işlikleri, kuyuları ve dev taş kapılarıyla binlerce kişiyi barındırabiliyordu. 1963'te bir ev tadilatı sırasında bulundu.",
+  "tags": [
+    "derinkuyu",
+    "kapadokya",
+    "nevşehir",
+    "yeraltı şehri",
+    "tarih",
+    "türkiye",
+    "ilginç bilgiler",
+    "bunu biliyor muydun",
+    "shorts"
+  ],
+  "hashtags": [
+    "#shorts",
+    "#kapadokya",
+    "#tarih",
+    "#ilginçbilgiler",
+    "#bunubiliyormuydun"
+  ],
+  "sources": [
+    "T.C. Kültür ve Turizm Bakanlığı: Derinkuyu Yeraltı Şehri",
+    "UNESCO: Göreme Milli Parkı ve Kapadokya Kaya Alanları"
+  ],
+  "scenes": [
+    {
+      "text": "Kapadokya'nın altında koca bir şehir var!"
+    },
+    {
+      "text": "Derinkuyu yeraltı şehrinin 85 metreye kadar indiği düşünülüyor."
+    },
+    {
+      "text": "Binlerce kişiyi hayvanlarıyla birlikte barındırabildiği tahmin ediliyor."
+    },
+    {
+      "text": "İçinde ahırlar, kuyular ve havalandırma bacaları var."
+    },
+    {
+      "text": "Girişleri, içeriden kapanan dev yuvarlak taş kapılar koruyordu."
+    },
+    {
+      "text": "1963'te bir ev sahibi, evini tadilat ederken şehre açılan bir geçit buldu!"
+    }
+  ],
+  "cekimler": [
+    {
+      "ad": "kanca",
+      "sahne": 0,
+      "baslik": "YERİN ALTINDA\nKOCA ŞEHİR!",
+      "boy": 170,
+      "vurus": 1,
+      "parla": 0.5
+    },
+    {
+      "ad": "giris",
+      "sahne": 1,
+      "baslik": "DERİNKUYU",
+      "alt": "Nevşehir",
+      "boy": 175,
+      "vurus": 0.7
+    },
+    {
+      "ad": "derinlik",
+      "sahne": 1,
+      "kelime": 3,
+      "baslik": "85 METRE DERİN!",
+      "boy": 155,
+      "vurus": 0.8
+    },
+    {
+      "ad": "bina",
+      "sahne": 1,
+      "kelime": 6,
+      "baslik": "28 KATLI BİNA\nSIĞAR!",
+      "boy": 155,
+      "vurus": 0.8
+    },
+    {
+      "ad": "kisiler",
+      "sahne": 2,
+      "baslik": "BİNLERCE KİŞİ!",
+      "boy": 160,
+      "vurus": 0.8
+    },
+    {
+      "ad": "hayvanlar",
+      "sahne": 2,
+      "kelime": 2,
+      "baslik": "HAYVANLARI DA!",
+      "boy": 160,
+      "vurus": 0.7
+    },
+    {
+      "ad": "sigar",
+      "sahne": 2,
+      "kelime": 4,
+      "baslik": "HEPSİ YERİN ALTINDA!",
+      "boy": 150,
+      "vurus": 0.6
+    },
+    {
+      "ad": "ahir",
+      "sahne": 3,
+      "baslik": "AHIR",
+      "boy": 190,
+      "vurus": 0.7
+    },
+    {
+      "ad": "kuyu",
+      "sahne": 3,
+      "kelime": 2,
+      "baslik": "KUYU",
+      "boy": 190,
+      "vurus": 0.7
+    },
+    {
+      "ad": "baca",
+      "sahne": 3,
+      "kelime": 4,
+      "baslik": "HAVALANDIRMA\nBACASI",
+      "boy": 150,
+      "vurus": 0.6
+    },
+    {
+      "ad": "baskin",
+      "sahne": 4,
+      "baslik": "DÜŞMAN GELİRSE?",
+      "boy": 155,
+      "vurus": 0.8
+    },
+    {
+      "ad": "yuvarla",
+      "sahne": 4,
+      "kelime": 2,
+      "baslik": "DEV TAŞ KAPI!",
+      "boy": 165,
+      "vurus": 0.7
+    },
+    {
+      "ad": "kapandi",
+      "sahne": 4,
+      "kelime": 6,
+      "baslik": "GEÇİT YOK!",
+      "boy": 175,
+      "vurus": 0.8
+    },
+    {
+      "ad": "yil",
+      "sahne": 5,
+      "baslik": "YIL 1963",
+      "boy": 180,
+      "vurus": 0.7
+    },
+    {
+      "ad": "tadilat",
+      "sahne": 5,
+      "kelime": 1,
+      "baslik": "EVİNDE TADİLAT",
+      "boy": 155,
+      "vurus": 0.6
+    },
+    {
+      "ad": "delik",
+      "sahne": 5,
+      "kelime": 6,
+      "baslik": "O DA NE?!",
+      "boy": 180,
+      "vurus": 0.8
+    },
+    {
+      "ad": "gecit",
+      "sahne": 5,
+      "kelime": 9,
+      "baslik": "KOCA ŞEHRİ BULDU!",
+      "boy": 155,
+      "vurus": 0.9,
+      "parla": 0.45
+    }
+  ]
+}

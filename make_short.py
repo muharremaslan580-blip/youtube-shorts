@@ -211,6 +211,9 @@ def trim_bounds(x, thr_db=-45.0):
     idx = np.where(rms > rms.max() * 10 ** (thr_db / 20))[0]
     if len(idx) == 0:
         return 0, len(x)
+    bos = np.where(np.diff(idx) > 40)[0]                 # cümle bittikten çok sonra gelen minik tık, sesten sayılmasın
+    if len(bos) and idx[-1] - idx[bos[-1] + 1] < 8:
+        idx = idx[: bos[-1] + 1]
     return max(0, idx[0] * win - int(0.02 * SR)), min(len(x), (idx[-1] + 1) * win + int(0.05 * SR))
 
 
