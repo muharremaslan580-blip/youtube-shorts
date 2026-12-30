@@ -574,6 +574,29 @@ def moloz(d=.9, n=16, g=1.0):
     return _son(g * y / (np.abs(y).max() + 1e-9), .05)
 
 
+def vak(f=900, d=.20, g=1.0):
+    """Lastik ördek: vik-vak."""
+    t = zaman(d)
+    u = t / d
+    f0 = f * np.where(u < .55, .72 + .55 * np.sin(np.pi * np.clip(u / .55, 0, 1)) ** .7, .80 - .35 * (u - .55))
+    faz = TAU * np.cumsum(f0) / SR
+    y = np.sin(faz) + .55 * np.sin(2 * faz + .4) + .35 * np.sin(3 * faz) + .18 * np.sin(5 * faz) + .10 * gur(d)
+    z = np.where(u < .5, np.sin(np.pi * np.clip(u / .5, 0, 1)) ** .5, np.where(u > .58, .6 * np.sin(np.pi * np.clip((u - .58) / .42, 0, 1)) ** .6, 0))
+    return _son(g * suz(y, 450, 6500) * z / 1.6)
+
+
+def bilye(d=1.0, n=40, g=1.0, f=(1500, 3600)):
+    """Kavanoza dökülen cam bilyeler."""
+    y = np.zeros(int(d * SR))
+    for a in np.sort(R.uniform(0, max(.01, d - .07), n)):
+        v = zaman(.06)
+        h = R.uniform(*f)
+        k = (np.sin(TAU * h * v) * np.exp(-v / .012) + .45 * np.sin(TAU * 1.52 * h * v) * np.exp(-v / .006) + .30 * np.sin(TAU * .42 * h * v) * np.exp(-v / .009)) * R.uniform(.3, 1)
+        i = int(a * SR)
+        y[i:i + len(k)] += k[:len(y) - i]
+    return _son(g * y / (np.abs(y).max() + 1e-9), .03)
+
+
 def cik(f=1.0, d=.13):
     """Tavşanın incecik sesi."""
     t = zaman(d)

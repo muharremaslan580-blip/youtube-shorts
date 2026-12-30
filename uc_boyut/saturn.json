@@ -1,0 +1,148 @@
+{
+  "id": "3d-saturn",
+  "yerine": "023-saturn",
+  "sahneler": "saturn.py",
+  "hazirlik": "saturn_cizim.py",
+  "ses": "saturn_ses",
+  "ornek": 3,
+  "theme": "space",
+  "kicker": "🚀 UZAY",
+  "title": "Satürn Suda Yüzebilirdi! 🪐 #shorts",
+  "description": "Satürn'ün ortalama yoğunluğu (0,69 g/cm³) suyunkinden düşük. Hidrojen ve helyumdan oluşan bu dev gezegene yaklaşık 760 Dünya sığar; halkaları ise çoğunlukla buz ve kayadır.",
+  "tags": [
+    "satürn",
+    "uzay",
+    "gezegen",
+    "astronomi",
+    "güneş sistemi",
+    "ilginç bilgiler",
+    "bunu biliyor muydun",
+    "bilim",
+    "shorts"
+  ],
+  "hashtags": [
+    "#shorts",
+    "#uzay",
+    "#satürn",
+    "#ilginçbilgiler",
+    "#bunubiliyormuydun"
+  ],
+  "sources": [
+    "NASA Science: Saturn Facts"
+  ],
+  "scenes": [
+    {
+      "text": "Satürn suda yüzebilirdi!"
+    },
+    {
+      "text": "Yeter ki onu sığdıracak bir küvet olsun."
+    },
+    {
+      "text": "Çünkü Satürn'ün ortalama yoğunluğu sudan daha düşük."
+    },
+    {
+      "text": "Neredeyse tamamen hidrojen ve helyumdan oluşan dev bir gaz gezegeni."
+    },
+    {
+      "text": "Yine de içine yaklaşık 760 Dünya girebilir!"
+    }
+  ],
+  "cekimler": [
+    {
+      "ad": "kanca",
+      "sahne": 0,
+      "baslik": "SATÜRN SUDA\nYÜZEBİLİRDİ!",
+      "boy": 182,
+      "vurus": 1,
+      "parla": 0.5
+    },
+    {
+      "ad": "sigmaz",
+      "sahne": 1,
+      "baslik": "KÜVETE SIĞMIYOR!",
+      "boy": 160,
+      "vurus": 0.9,
+      "parla": 0.5
+    },
+    {
+      "ad": "kuvet",
+      "sahne": 1,
+      "kelime": 4,
+      "baslik": "DEV KÜVET LAZIM!",
+      "boy": 160,
+      "vurus": 0.8,
+      "parla": 0.6
+    },
+    {
+      "ad": "kup",
+      "sahne": 2,
+      "baslik": "YOĞUNLUĞU 0,69",
+      "alt": "suyunki 1",
+      "boy": 165,
+      "vurus": 0.7,
+      "parla": 0.4
+    },
+    {
+      "ad": "batar",
+      "sahne": 2,
+      "kelime": 4,
+      "baslik": "DÜNYA BATAR,\nSATÜRN YÜZER!",
+      "boy": 160,
+      "vurus": 0.9,
+      "parla": 0.5
+    },
+    {
+      "ad": "fermuar",
+      "sahne": 3,
+      "baslik": "İÇİNDE NE VAR?",
+      "boy": 170,
+      "vurus": 0.6,
+      "parla": 0.4
+    },
+    {
+      "ad": "atom",
+      "sahne": 3,
+      "kelime": 2,
+      "baslik": "HİDROJEN + HELYUM",
+      "boy": 155,
+      "vurus": 0.9,
+      "parla": 0.6
+    },
+    {
+      "ad": "gaz",
+      "sahne": 3,
+      "kelime": 5,
+      "baslik": "BASACAK YER YOK!",
+      "alt": "dev gaz gezegeni",
+      "boy": 160,
+      "vurus": 0.7,
+      "parla": 0.45
+    },
+    {
+      "ad": "doldur",
+      "sahne": 4,
+      "baslik": "KAÇ DÜNYA SIĞAR?",
+      "boy": 160,
+      "vurus": 0.6,
+      "parla": 0.4
+    },
+    {
+      "ad": "say",
+      "sahne": 4,
+      "kelime": 4,
+      "baslik": "DOLDUKÇA DOLUYOR!",
+      "boy": 155,
+      "vurus": 0.9,
+      "parla": 0.5
+    },
+    {
+      "ad": "tok",
+      "sahne": 4,
+      "kelime": 6,
+      "baslik": "760 DÜNYA SIĞAR!",
+      "boy": 160,
+      "vurus": 1,
+      "parla": 0.6
+    }
+  ]
+}
