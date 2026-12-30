@@ -1,0 +1,165 @@
+{
+  "id": "3d-kelebek",
+  "yerine": "022-kelebek",
+  "sahneler": "kelebek.py",
+  "ses": "kelebek_ses",
+  "ornek": 3,
+  "theme": "nature",
+  "kicker": "🌿 DOĞA",
+  "title": "Kelebekler Ayaklarıyla Tat Alır! 🦋 #shorts",
+  "description": "Kelebeklerin ayaklarında tat alıcılar vardır. Dişiler yaprakların tadına ayaklarıyla bakarak tırtılları için doğru bitkiyi seçer.",
+  "tags": [
+    "kelebek",
+    "böcekler",
+    "doğa",
+    "hayvanlar",
+    "bilim",
+    "ilginç bilgiler",
+    "bunu biliyor muydun",
+    "shorts"
+  ],
+  "hashtags": [
+    "#shorts",
+    "#kelebek",
+    "#doğa",
+    "#ilginçbilgiler",
+    "#bunubiliyormuydun"
+  ],
+  "sources": [
+    "Smithsonian Institution: Butterflies",
+    "Encyclopaedia Britannica: Lepidopteran (duyular)"
+  ],
+  "scenes": [
+    {
+      "text": "Kelebekler tadı ayaklarıyla alıyor!"
+    },
+    {
+      "text": "Ayaklarında, tıpkı dilimizdeki gibi tat alıcılar bulunuyor."
+    },
+    {
+      "text": "Bir çiçeğe ya da yaprağa konduklarında, önce ayaklarıyla tadına bakıyorlar."
+    },
+    {
+      "text": "Dişi kelebekler bu sayede yumurtalarını bırakacakları doğru bitkiyi seçiyor."
+    },
+    {
+      "text": "Çünkü yumurtadan çıkacak tırtıllar, çoğu zaman sadece belirli bitkileri yiyebiliyor."
+    }
+  ],
+  "cekimler": [
+    {
+      "ad": "kanca",
+      "sahne": 0,
+      "baslik": "AYAKLARIYLA\nTAT ALIYOR!",
+      "boy": 165
+    },
+    {
+      "ad": "aci",
+      "sahne": 0,
+      "kelime": 3,
+      "baslik": "MMM… ACI!",
+      "boy": 175,
+      "vurus": 0.7
+    },
+    {
+      "ad": "ayak",
+      "sahne": 1,
+      "baslik": "AYAĞINA BAK!",
+      "boy": 160,
+      "vurus": 0.6
+    },
+    {
+      "ad": "dil",
+      "sahne": 1,
+      "kelime": 1,
+      "baslik": "DİLİMİZ GİBİ!",
+      "boy": 160
+    },
+    {
+      "ad": "alici",
+      "sahne": 1,
+      "kelime": 4,
+      "baslik": "TAT ALICILARI!",
+      "boy": 155,
+      "vurus": 0.6
+    },
+    {
+      "ad": "secim",
+      "sahne": 2,
+      "baslik": "ÇİÇEK Mİ? YAPRAK MI?",
+      "boy": 118
+    },
+    {
+      "ad": "inis",
+      "sahne": 2,
+      "kelime": 5,
+      "baslik": "İNİŞ YAPTI!",
+      "boy": 165,
+      "vurus": 0.5
+    },
+    {
+      "ad": "once",
+      "sahne": 2,
+      "kelime": 6,
+      "baslik": "ÖNCE AYAKLAR!",
+      "boy": 155
+    },
+    {
+      "ad": "tadina",
+      "sahne": 2,
+      "kelime": 8,
+      "baslik": "TADINA BAKIYOR!",
+      "boy": 138
+    },
+    {
+      "ad": "disi",
+      "sahne": 3,
+      "baslik": "DİŞİ KELEBEKLER",
+      "boy": 140
+    },
+    {
+      "ad": "yumurta",
+      "sahne": 3,
+      "kelime": 2,
+      "baslik": "YUMURTALARI VAR!",
+      "boy": 130,
+      "vurus": 0.5
+    },
+    {
+      "ad": "bitki",
+      "sahne": 3,
+      "kelime": 5,
+      "baslik": "DOĞRU BİTKİ HANGİSİ?",
+      "boy": 116
+    },
+    {
+      "ad": "cikis",
+      "sahne": 4,
+      "baslik": "YUMURTADAN ÇIKTI!",
+      "boy": 126
+    },
+    {
+      "ad": "ac",
+      "sahne": 4,
+      "kelime": 3,
+      "baslik": "AÇ TIRTIL!",
+      "boy": 175,
+      "vurus": 0.7
+    },
+    {
+      "ad": "secer",
+      "sahne": 4,
+      "kelime": 6,
+      "baslik": "HER ŞEYİ YEMEZ!",
+      "boy": 140
+    },
+    {
+      "ad": "kirt",
+      "sahne": 4,
+      "kelime": 9,
+      "baslik": "KIRT KIRT KIRT!",
+      "boy": 145,
+      "vurus": 0.6
+    }
+  ]
+}

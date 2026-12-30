@@ -1,0 +1,180 @@
+{
+  "id": "3d-cilek",
+  "yerine": "019-cilek",
+  "sahneler": "cilek.py",
+  "ses": "cilek_ses",
+  "ornek": 3,
+  "theme": "warm",
+  "kicker": "🍓 DOĞA",
+  "title": "Çileğin Üstündekiler Tohum Değil! 🍓 #shorts",
+  "description": "Çileğin üzerindeki noktalar tohum değil, her biri içinde tek tohum taşıyan küçük meyvelerdir. Yediğimiz kısım çiçeğin şişkinleşmiş tabanıdır; bu yüzden çilek bir yalancı meyvedir. Muz ise botanik olarak üzümsü bir meyvedir.",
+  "tags": [
+    "çilek",
+    "muz",
+    "meyve",
+    "botanik",
+    "doğa",
+    "bilim",
+    "ilginç bilgiler",
+    "bunu biliyor muydun",
+    "shorts"
+  ],
+  "hashtags": [
+    "#shorts",
+    "#çilek",
+    "#doğa",
+    "#ilginçbilgiler",
+    "#bunubiliyormuydun"
+  ],
+  "sources": [
+    "Encyclopaedia Britannica: Strawberry",
+    "Encyclopaedia Britannica: Berry (botanik)"
+  ],
+  "scenes": [
+    {
+      "text": "Çilekteki minik noktalar tohum değil!"
+    },
+    {
+      "text": "Her biri, içinde tek bir tohum taşıyan ayrı bir meyve."
+    },
+    {
+      "text": "Bir çilekte bunlardan yaklaşık 200 tane var."
+    },
+    {
+      "text": "Bizim yediğimiz kırmızı kısım ise çiçeğin şişkin tabanı."
+    },
+    {
+      "text": "Bu yüzden çilek, bilimsel olarak yalancı meyve sayılıyor."
+    },
+    {
+      "text": "İşin ilginci, muz ise botanik açıdan bir üzümsü meyve!"
+    }
+  ],
+  "cekimler": [
+    {
+      "ad": "kanca",
+      "sahne": 0,
+      "baslik": "BUNLAR TOHUM\nDEĞİL!",
+      "boy": 170
+    },
+    {
+      "ad": "protesto",
+      "sahne": 0,
+      "kelime": 3,
+      "baslik": "TOHUM DEĞİLİZ!",
+      "boy": 155,
+      "vurus": 0.6
+    },
+    {
+      "ad": "biri",
+      "sahne": 1,
+      "baslik": "HER BİRİ…",
+      "boy": 170
+    },
+    {
+      "ad": "icinde",
+      "sahne": 1,
+      "kelime": 2,
+      "baslik": "İÇİNDE TEK TOHUM!",
+      "boy": 138,
+      "vurus": 0.6
+    },
+    {
+      "ad": "ayri",
+      "sahne": 1,
+      "kelime": 6,
+      "baslik": "AYRI BİR MEYVE!",
+      "boy": 145,
+      "vurus": 0.6
+    },
+    {
+      "ad": "kac",
+      "sahne": 2,
+      "baslik": "KAÇ TANE VAR?",
+      "boy": 155
+    },
+    {
+      "ad": "say",
+      "sahne": 2,
+      "kelime": 3,
+      "baslik": "YAKLAŞIK",
+      "boy": 165,
+      "vurus": 0.7
+    },
+    {
+      "ad": "ordu",
+      "sahne": 2,
+      "kelime": 5,
+      "baslik": "200 MİNİK MEYVE!",
+      "boy": 142,
+      "vurus": 0.7,
+      "parla": 0.4
+    },
+    {
+      "ad": "yeriz",
+      "sahne": 3,
+      "baslik": "YEDİĞİMİZ KISIM",
+      "boy": 145
+    },
+    {
+      "ad": "kirmizi",
+      "sahne": 3,
+      "kelime": 2,
+      "baslik": "KIRMIZI KISIM",
+      "boy": 155,
+      "vurus": 0.6
+    },
+    {
+      "ad": "cicek",
+      "sahne": 3,
+      "kelime": 5,
+      "baslik": "ÇİÇEĞİN TABANI!",
+      "boy": 145
+    },
+    {
+      "ad": "supheli",
+      "sahne": 4,
+      "baslik": "ŞÜPHELİ ÇİLEK!",
+      "boy": 155,
+      "vurus": 0.5
+    },
+    {
+      "ad": "bilim",
+      "sahne": 4,
+      "kelime": 3,
+      "baslik": "BİLİM DİYOR Kİ…",
+      "boy": 145
+    },
+    {
+      "ad": "burun",
+      "sahne": 4,
+      "kelime": 5,
+      "baslik": "YALANCI MEYVE!",
+      "boy": 155,
+      "vurus": 0.7
+    },
+    {
+      "ad": "ilginc",
+      "sahne": 5,
+      "baslik": "DAHA İLGİNCİ…",
+      "boy": 155
+    },
+    {
+      "ad": "muz",
+      "sahne": 5,
+      "kelime": 2,
+      "baslik": "MUZ İSE…",
+      "boy": 175,
+      "vurus": 0.8,
+      "parla": 0.45
+    },
+    {
+      "ad": "uzumsu",
+      "sahne": 5,
+      "kelime": 6,
+      "baslik": "ÜZÜMSÜ MEYVE!",
+      "boy": 155,
+      "vurus": 0.8
+    }
+  ]
+}
