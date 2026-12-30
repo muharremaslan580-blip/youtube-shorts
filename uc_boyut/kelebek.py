@@ -201,10 +201,8 @@ def c_alici(sure):
     y = Yapi()
     y.kure((3.0, 1.6, .42), malzeme("ten_zemin", srgb("#FFB489"), .6, isima=.08, leke=.10, leke_olcek=3), c=(0, .35, .12), nu=24, nv=60)
     q = np.random.default_rng(5)
-    for i in range(46):
-        x, yy = q.uniform(-1.3, 1.3), q.uniform(-.5, 1.4)
-        if abs(yy + .10) < .35:
-            continue
+    for i in range(34):                     # kıllar yalnız arkada: öne düşen yüzleri böler
+        x, yy = q.uniform(-1.3, 1.3), q.uniform(.35, 1.4)
         z = .12 + .42 * math.sqrt(max(0, 1 - (x / 3) ** 2 - ((yy - .35) / 1.6) ** 2))
         y.boru(_ara(np.array([[x, yy, z - .03], [x + .02, yy, z + .12], [x + .06, yy, z + .24]]), 4), _dag([.020, .014, .004], 9), m_plastik("ten_kil", "#7A3E6E", .6, isima=.06), n=7)
     y.nesne("zemin", 60)

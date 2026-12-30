@@ -86,10 +86,10 @@ def c_kanca(sure):
         w.ayarla(t)
         S.ayarla(t)
         h = math.sin(TAU * 5 * t) * (.35 + .65 * gecis(t, .4, .9))
-        a.ayarla(t, kafa=(.42 + .02 * math.sin(5 * t), 0, 1.20), bas=(-.30, .34 + .06 * math.sin(6 * t), .10 * math.sin(3 * t)), tek=0, agiz=.10 + .25 * gecis(t, .5, .8), acik=1.15 * kirp(t, .5), gul=.9, kas=.4 + .5 * gecis(t, .5, .8))
+        a.ayarla(t, kafa=(.42 + .02 * math.sin(5 * t), 0, 1.16), bas=(-.30, .34 + .06 * math.sin(6 * t), .10 * math.sin(3 * t)), tek=0, agiz=.10 + .25 * gecis(t, .5, .8), acik=1.15 * kirp(t, .5), gul=.9, kas=.4 + .5 * gecis(t, .5, .8))
         e.location, e.rotation_euler = (.27 + .012 * h, .02, .33 + .012 * abs(h)), (.05 * h, .13 * h, 0)
         p = yumusat(t / sure)
-        c.bak(np.array([.08 - .08 * p, -3.0 + .20 * p, 1.12]) + el_titremesi(t, .006), (.0, 0, .72))
+        c.bak(np.array([.08 - .08 * p, -3.0 + .20 * p, 1.14]) + el_titremesi(t, .006), (.0, 0, .77))
     return kare
 
 

@@ -231,10 +231,10 @@ def c_kac(sure):
 def c_say(sure):
     """Sayaç 200'e koşuyor; çilekten minik meyveler fışkırıyor."""
     stud("#E8385A", "#F24C6C", 1.0)
-    sy = Sayi3(.50, "#FFD21E", "#6E0E2A", .30)
+    sy = Sayi3(.50, "#FFFFFF", "#6E0E2A", .30)
     c1 = Cilek(.36)
     m = [nokta_mesh(.060, r) for r in ("#F7C33C", "#FFD98A")]
-    F = [Patlama(m, 26, (0, .40, .70), (2.0, 3.6), (0, .05, 1), 1.3, 4.6, .8, tohum=3 + i, sure=1.1, golgesiz=False) for i in range(3)]
+    F = [Patlama(m, 26, (0, .62, .70), (2.0, 3.6), (0, .42, 1), 1.15, 4.6, .8, tohum=3 + i, sure=1.1, golgesiz=False) for i in range(3)]
     c = Kamera(35)
 
     def kare(t):
@@ -242,7 +242,7 @@ def c_say(sure):
         sy.ayarla(200 * g ** 1.3)
         u = max(0, t - .56)
         k = 1 + .30 * math.exp(-9 * u) * (t > .56) + .05 * math.sin(40 * t) * (t < .56)
-        sy.kok.location, sy.kok.scale, sy.kok.rotation_euler = (0, -.25, 1.25), (k,) * 3, (0, .05 * math.sin(12 * t), 0)
+        sy.kok.location, sy.kok.scale, sy.kok.rotation_euler = (0, -.45, 1.20), (.92 * k,) * 3, (0, .05 * math.sin(12 * t), 0)
         s = math.sin(TAU * 3 * t)
         c1.kok.location = (0, .05, -.05)
         c1.ayarla(t, sag=(1.35, -.4, .85 + .2 * s), sol=(-1.35, -.4, .85 - .2 * s), ez=.16 * abs(s), acik=1.35, bak=(0, .9), gul=.8, agiz=.75, kas=1.0)
@@ -289,8 +289,8 @@ def c_ordu(sure):
 def c_yeriz(sure):
     """Kocaman bir ağız, çatalın ucundaki çileğe yaklaşıyor; çilek panikte."""
     stud("#F7C21E", "#FFD03A", 1.4)
-    k = Kisi((-.31, .25, .0), ON + .50, 1.05, lambda t: dict(eller=((.34, .30, 1.32), (.30, -.34, 1.02)), goz=1.15, gul=.9, agiz=.55 + .35 * abs(math.sin(7 * t)), kas=.7, bas=(.05, .02), egim=.10 + .10 * gecis(t, .05, .5)), giysi=kumas("#2FA88E"), sac="#5A3420", etek=False)
-    pantolon("#3E5C96").parent = k.o
+    k = Kisi((-.31, .25, .0), ON + .50, 1.05, lambda t: dict(eller=((.34, .30, 1.32), (.30, -.34, 1.02)), goz=1.15, gul=.9, agiz=.55 + .35 * abs(math.sin(7 * t)), kas=.7, bas=(.05, .02), egim=.05 + .07 * gecis(t, .05, .5)), giysi=kumas("#2FA88E"), sac="#5A3420", etek=False)
+    pantolon("#3E5C96", bel=.104).parent = k.o
     c1 = Cilek(.165)
     y, m = Yapi(), m_plastik("catal", "#D5DAE4", .22, isima=.10)
     y.boru(np.array([[0, 0, -.62], [0, 0, -.10]]), [.016, .011], m, n=12)
@@ -339,7 +339,7 @@ def c_kirmizi(sure):
         h.location, h.scale = (0, .8, 1.02), (max(1e-4, min(1.1, g) * (1 + .03 * math.sin(10 * t))),) * 3
         I.ayarla(t - .10)
         y = Yapi()
-        z = 1.95 - 3.0 * np.clip((t + .10) / .30, 0, 1)
+        z = 1.95 - 3.9 * np.clip((t + .10) / .28, 0, 1)
         y.kutu((-.004, -.75, z), (.004, .15, z + .26), malzeme("bicak", srgb("#DDE3EC"), .15, metal=.6, isima=.12), .002)
         b.koy(y, 30)
         p = yumusat(t / sure)
