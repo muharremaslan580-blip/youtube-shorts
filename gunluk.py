@@ -5,6 +5,7 @@
     python3 gunluk.py plan                  # hangi gün hangi video çıkacak (sira.json + bilgideki "gun")
     python3 gunluk.py hazirla [--yeniden] [--zorla]   # sıradaki bilgiyi seç, videoyu üret, linke koy
     python3 gunluk.py bitir <id> <youtube_video_id>   # kaydı yaz, GitHub'a gönder
+    python3 gunluk.py depola                # biten 3D videoların yedeğini GitHub'a koy
 
 `hazirla` son satırda YouTube'a yükleme için gereken her şeyi JSON olarak yazar
 (video_url, title, description, tags, category_id, made_for_kids, privacy_status, publish_at).
@@ -23,7 +24,8 @@ Microsoft sesi alınamazsa edge-tts güncellenip bir kez daha denenir; yine olma
 (yedek ses kullanılmaz), ertesi gün yeniden denenir.
 
 Video, GitHub'daki tek bir `video-temp` dalına her gün üzerine yazılarak konur; eski videolar
-dalda birikmez (bu ortamda dal silme izni yok, üzerine yazma var).
+dalda birikmez (bu ortamda dal silme izni yok, üzerine yazma var). Yayınlanmamış hazır 3D videolar da
+aynı dalın hazir/ klasöründe durur: bilgisayar sıfırlanıp out/ kaybolursa `hazirla` videoyu oradan alır.
 """
 import datetime
 import glob
@@ -164,18 +166,80 @@ def ensure_deps():
         subprocess.run(["bash", os.path.join(ROOT, "bootstrap.sh")], check=True)
 
 
-def push_video(path):
-    """Videoyu tek dosyalık geçici dala koyar (üzerine yazarak); değişmez raw linkini döndürür."""
-    name = os.path.basename(path)
-    blob = git("hash-object", "-w", path)
-    tree = subprocess.run(["git", "-C", ROOT, "mktree"], input=f"100644 blob {blob}\t{name}\n",
+def mktree(satirlar):
+    return subprocess.run(["git", "-C", ROOT, "mktree"], input="".join(s + "\n" for s in satirlar),
                           capture_output=True, text=True, check=True).stdout.strip()
-    # Tarih dosyadan alınır: aynı video tekrar gönderilirse aynı commit çıkar, push boşa gider.
-    stamp = f"{int(os.path.getmtime(path))} +0000"
+
+
+def uc_boyut_konulari():
+    """Yayınlanmamış 3D konular: {video id: yerini aldığı bilgi}."""
+    done = {p["fact_id"] for p in load_published()}
+    out = {}
+    for path in glob.glob(os.path.join(ROOT, "uc_boyut", "*.json")):
+        with open(path, encoding="utf-8") as f:
+            b = json.load(f)
+        if b.get("yerine") and b["yerine"] not in done:
+            out[b["id"]] = b["yerine"]
+    return out
+
+
+def uc_boyut_yolu(vid):
+    return os.path.join(ROOT, "out", vid, vid + ".mp4")
+
+
+def depo_guncelle():
+    """video-temp dalının GitHub'daki halini öğrenir; ağ yoksa bildiğiyle devam eder."""
+    git("fetch", "-q", "origin", f"+refs/heads/{TEMP_BRANCH}:refs/remotes/origin/{TEMP_BRANCH}", check=False)
+
+
+def hazir_agaci(haric=None, yeni=()):
+    """hazir/ klasörünün satırları: dalda zaten duranlar + `yeni` listesindeki videolar; yayınlananlar çıkar."""
+    depo_guncelle()
+    konular, satir = uc_boyut_konulari(), {}
+    for s in git("ls-tree", f"refs/remotes/origin/{TEMP_BRANCH}:hazir", check=False).splitlines():
+        satir[s.split("\t", 1)[1][:-4]] = s
+    for vid in yeni:
+        satir[vid] = f"100644 blob {git('hash-object', '-w', uc_boyut_yolu(vid))}\t{vid}.mp4"
+    return [satir[v] for v in sorted(satir) if v in konular and v != haric]
+
+
+def depodan_al(vid):
+    """out/ içinde olmayan hazır videoyu video-temp dalından geri getirir."""
+    depo_guncelle()
+    for yol in (f"hazir/{vid}.mp4", f"{vid}.mp4"):
+        ref = f"refs/remotes/origin/{TEMP_BRANCH}:{yol}"
+        if subprocess.run(["git", "-C", ROOT, "cat-file", "-e", ref], capture_output=True).returncode == 0:
+            hedef = uc_boyut_yolu(vid)
+            os.makedirs(os.path.dirname(hedef), exist_ok=True)
+            with open(hedef + ".yarim", "wb") as f:
+                subprocess.run(["git", "-C", ROOT, "cat-file", "blob", ref], stdout=f, check=True)
+            os.replace(hedef + ".yarim", hedef)
+            print(f"3D video depodan alındı: {vid}", flush=True)
+            return True
+    return False
+
+
+def dala_koy(satirlar, mesaj, stamp):
+    """Verilen dosyaları video-temp dalına tek commit olarak yazar (üzerine); commit adını döndürür."""
     env = dict(os.environ, GIT_AUTHOR_DATE=stamp, GIT_COMMITTER_DATE=stamp)
-    commit = subprocess.run(["git", "-C", ROOT, "commit-tree", tree, "-m", f"video: {name}"],
+    commit = subprocess.run(["git", "-C", ROOT, "commit-tree", mktree(satirlar), "-m", mesaj],
                             capture_output=True, text=True, check=True, env=env).stdout.strip()
     git_push("-f", "origin", f"{commit}:refs/heads/{TEMP_BRANCH}")
+    return commit
+
+
+def push_video(path):
+    """Videoyu geçici dala koyar (üzerine yazarak); değişmez raw linkini döndürür."""
+    name = os.path.basename(path)
+    satirlar = [f"100644 blob {git('hash-object', '-w', path)}\t{name}"]
+    try:  # dalda duran yedekler yerinde kalsın; burada yeni yedek gönderilmez ki günün videosu beklemesin
+        hazir = hazir_agaci(haric=name[:-4])
+        if hazir:
+            satirlar.append(f"040000 tree {mktree(hazir)}\thazir")
+    except (Exception, SystemExit) as e:
+        print(f"UYARI: yedek klasörü korunamadı: {str(e)[-300:]}", flush=True)
+    # Tarih dosyadan alınır: aynı video tekrar gönderilirse aynı commit çıkar, push boşa gider.
+    commit = dala_koy(satirlar, f"video: {name}", f"{int(os.path.getmtime(path))} +0000")
     owner, repo = owner_repo()
     url = f"https://raw.githubusercontent.com/{owner}/{repo}/{commit}/{name}"
     for _ in range(10):  # raw sunucusunun dosyayı görmesini bekle
@@ -192,10 +256,10 @@ def uc_boyutlu(fid):
     for path in glob.glob(os.path.join(ROOT, "uc_boyut", "*.json")):
         with open(path, encoding="utf-8") as f:
             b = json.load(f)
-        video = os.path.join(ROOT, "out", b["id"], b["id"] + ".mp4")
+        video = uc_boyut_yolu(b["id"])
         if b.get("yerine") != fid:
             continue
-        if not os.path.exists(video):
+        if not os.path.exists(video) and not depodan_al(b["id"]):
             print(f"UYARI: {fid} için 3D video ({b['id']}) çizilmemiş; emojili sürüm hazırlanıyor", flush=True)
             continue
         ensure_deps()
@@ -216,6 +280,28 @@ def cmd_durum():
         print(f"  {p['date']}  {p['fact_id']}  {p.get('url', '')}")
     if left:
         print("sıradaki:", next_fact(next_publish_day())[0])
+
+
+def cmd_depola():
+    """Biten 3D videoları video-temp dalının hazir/ klasörüne koyar; daldaki günün videosu yerinde kalır."""
+    eski = set(hazir_agaci())
+    yeni = [v for v in sorted(uc_boyut_konulari()) if os.path.exists(uc_boyut_yolu(v))]
+    yeni = [v for v in yeni if not any(s.endswith(f" {git('hash-object', uc_boyut_yolu(v))}\t{v}.mp4") for s in eski)]
+    hazir = sorted(eski)
+    for i in range(0, max(1, len(yeni)), 2):  # ikişer ikişer: tek seferde yüzlerce MB gönderilmesin
+        hazir = hazir_agaci(yeni=yeni[i:i + 2])
+        satirlar = [s for s in git("ls-tree", f"refs/remotes/origin/{TEMP_BRANCH}", check=False).splitlines() if not s.startswith("040000")]
+        if hazir:
+            satirlar.append(f"040000 tree {mktree(hazir)}\thazir")
+        if not satirlar or mktree(satirlar) == git("rev-parse", "-q", "--verify", f"refs/remotes/origin/{TEMP_BRANCH}^{{tree}}", check=False):
+            continue
+        dala_koy(satirlar, "hazır videolar", f"{int(time.time())} +0000")
+        print("  depoya kondu:", ", ".join(yeni[i:i + 2]) or "yayınlananlar çıkarıldı", flush=True)
+    var = {s.split("\t", 1)[1][:-4] for s in hazir}
+    print(f"depoda {len(var)} hazır 3D video:", ", ".join(sorted(var)))
+    for vid, fid in sorted(uc_boyut_konulari().items(), key=lambda x: x[1]):
+        if vid not in var:
+            print(f"  çizilmemiş: {vid} ({fid})")
 
 
 def cmd_plan():
@@ -318,6 +404,8 @@ if __name__ == "__main__":
         cmd_durum()
     elif cmd == "plan":
         cmd_plan()
+    elif cmd == "depola":
+        cmd_depola()
     elif cmd == "hazirla":
         cmd_hazirla(yeniden="--yeniden" in sys.argv[2:], zorla="--zorla" in sys.argv[2:])
     elif cmd == "bitir" and len(sys.argv) == 4:
