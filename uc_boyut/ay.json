@@ -1,0 +1,177 @@
+{
+  "id": "3d-ay",
+  "yerine": "021-ay",
+  "sahneler": "ay.py",
+  "hazirlik": "ay_cizim.py",
+  "ses": "ay_ses",
+  "ornek": 3,
+  "theme": "space",
+  "kicker": "🚀 UZAY",
+  "title": "Ay Her Yıl Bizden Uzaklaşıyor! 🌙 #shorts",
+  "description": "Apollo görevlerinde Ay'a bırakılan aynalara gönderilen lazerler, Ay'ın her yıl yaklaşık 3,8 cm uzaklaştığını gösteriyor. Bu, tırnaklarımızın uzama hızına yakın.",
+  "tags": [
+    "ay",
+    "uzay",
+    "apollo",
+    "astronomi",
+    "nasa",
+    "ilginç bilgiler",
+    "bunu biliyor muydun",
+    "bilim",
+    "shorts"
+  ],
+  "hashtags": [
+    "#shorts",
+    "#uzay",
+    "#ay",
+    "#ilginçbilgiler",
+    "#bunubiliyormuydun"
+  ],
+  "sources": [
+    "NASA: Lunar Laser Ranging",
+    "NASA Science: Moon Facts"
+  ],
+  "scenes": [
+    {
+      "text": "Ay her yıl bizden uzaklaşıyor!"
+    },
+    {
+      "text": "Bilim insanları bunu, Apollo astronotlarının Ay'a bıraktığı aynalarla ölçüyor."
+    },
+    {
+      "text": "Lazer ışığının gidiş dönüş süresi, mesafeyi milimetre hassasiyetinde veriyor."
+    },
+    {
+      "text": "Sonuç: Ay yılda yaklaşık 3,8 santimetre uzaklaşıyor."
+    },
+    {
+      "text": "Bu, aşağı yukarı bir tırnağın uzama hızı kadar!"
+    }
+  ],
+  "cekimler": [
+    {
+      "ad": "kanca",
+      "sahne": 0,
+      "baslik": "AY BİZDEN\nUZAKLAŞIYOR!",
+      "boy": 165
+    },
+    {
+      "ad": "ip",
+      "sahne": 0,
+      "kelime": 4,
+      "baslik": "HER YIL BİRAZ DAHA!",
+      "boy": 130,
+      "vurus": 0.6
+    },
+    {
+      "ad": "bilim",
+      "sahne": 1,
+      "baslik": "NEREDEN BİLİYORUZ?",
+      "boy": 130
+    },
+    {
+      "ad": "apollo",
+      "sahne": 1,
+      "kelime": 3,
+      "baslik": "APOLLO ASTRONOTLARI",
+      "boy": 124
+    },
+    {
+      "ad": "ayna",
+      "sahne": 1,
+      "kelime": 5,
+      "baslik": "AY'A AYNA BIRAKTI!",
+      "boy": 138,
+      "vurus": 0.6
+    },
+    {
+      "ad": "olcum",
+      "sahne": 1,
+      "kelime": 8,
+      "baslik": "AYNAYLA ÖLÇÜYORLAR!",
+      "boy": 124
+    },
+    {
+      "ad": "lazer",
+      "sahne": 2,
+      "baslik": "LAZER!",
+      "boy": 190,
+      "vurus": 0.9,
+      "parla": 0.45
+    },
+    {
+      "ad": "gidis",
+      "sahne": 2,
+      "kelime": 2,
+      "baslik": "GİDİŞ DÖNÜŞ",
+      "alt": "yaklaşık 2,5 saniye",
+      "boy": 165
+    },
+    {
+      "ad": "mesafe",
+      "sahne": 2,
+      "kelime": 5,
+      "baslik": "384.400 KM",
+      "alt": "ortalama uzaklık",
+      "boy": 175
+    },
+    {
+      "ad": "milim",
+      "sahne": 2,
+      "kelime": 7,
+      "baslik": "MİLİMETRE HASSAS!",
+      "boy": 138
+    },
+    {
+      "ad": "sonuc",
+      "sahne": 3,
+      "baslik": "SONUÇ?",
+      "boy": 185
+    },
+    {
+      "ad": "yilda",
+      "sahne": 3,
+      "kelime": 1,
+      "baslik": "BİR YILDA…",
+      "boy": 165
+    },
+    {
+      "ad": "cm",
+      "sahne": 3,
+      "kelime": 4,
+      "baslik": "HER YIL YAKLAŞIK",
+      "boy": 135,
+      "vurus": 0.9,
+      "parla": 0.5
+    },
+    {
+      "ad": "uzak",
+      "sahne": 3,
+      "kelime": 6,
+      "baslik": "YAVAŞ YAVAŞ GİDİYOR",
+      "boy": 126
+    },
+    {
+      "ad": "tirnak",
+      "sahne": 4,
+      "baslik": "NE KADAR HIZLI?",
+      "boy": 145
+    },
+    {
+      "ad": "yaris",
+      "sahne": 4,
+      "kelime": 4,
+      "baslik": "TIRNAK HIZINDA!",
+      "boy": 145,
+      "vurus": 0.5
+    },
+    {
+      "ad": "son",
+      "sahne": 4,
+      "kelime": 7,
+      "baslik": "AY KAÇIYOR!",
+      "boy": 165,
+      "vurus": 0.6
+    }
+  ]
+}
