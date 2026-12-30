@@ -618,6 +618,60 @@ def gicirti(d=.6, f=1.0):
     return _son((2.2 * suz(v * 14, 380, 1500) + .9 * suz(v * 14, 1800, 3400)) * np.sin(np.pi * np.clip(t / d, 0, 1)) ** .5)
 
 
+def org(f, d, g=1.0):
+    """Kilise orgu: düğün marşı için."""
+    t = zaman(d)
+    y = sum(a * np.sin(TAU * f * k * (1 + .0007 * q) * t + 1.7 * q + k) for k, a in ((1, 1.0), (2, .62), (3, .28), (4, .32), (6, .12), (8, .09)) for q in (-1, 1))
+    return g * _son(y * .24 * np.minimum(1, t / .016) * np.minimum(1, (d - t) / .05))
+
+
+def metal(f=1.0, d=.5, g=1.0):
+    """Demire demir vuruşu: çınlayan örs sesi."""
+    t = zaman(d)
+    y = sum(a * np.sin(TAU * fr * f * t + i) * np.exp(-t / u) for i, (fr, a, u) in enumerate(((412, .5, .13), (1080, 1.0, .17), (1730, .8, .12), (2510, .7, .09), (3620, .5, .06), (5230, .35, .04))))
+    return g * _son((.40 * y + .8 * suz(gur(d), 900, 7000) * np.exp(-t / .006)) * np.minimum(1, t / .0006))
+
+
+def pres_vurus(g=1.0):
+    """Tonlarca ağırlıkta pres: güm ve demir uğultusu."""
+    t = zaman(.75)
+    y = np.sin(TAU * np.cumsum(58 + 90 * np.exp(-t / .028)) / SR) * np.exp(-t / .17) + .75 * suz(gur(.75), 170, 1500) * np.exp(-t / .055)
+    return g * _son(y + .45 * metal(.42, .75) + .20 * metal(.9, .75))
+
+
+def buhar(d=.5, g=1.0):
+    """Pistondan kaçan buhar."""
+    t = zaman(d)
+    return g * _son(suz(gur(d), 1700, 9500) * np.minimum(1, t / .012) * np.exp(-t / (.38 * d)), .04)
+
+
+def servo(d=.5, a=300, b=560, g=1.0):
+    """Robot eklemi: vıııt."""
+    t = zaman(d)
+    f = a + (b - a) * np.sin(np.pi / 2 * np.minimum(1, t / (.8 * d))) + 6 * np.sin(TAU * 31 * t)
+    p = np.cumsum(f) / SR
+    y = sum(np.sin(TAU * k * p) / k ** 1.1 for k in (1, 2, 3, 5, 7)) + .10 * suz(gur(d), 2000, 6000)
+    return g * _son(suz(y, 260, 3800) * .5 * np.minimum(1, t / .02) * np.minimum(1, (d - t) / .05))
+
+
+def kaynak_sesi(d=.20, tohum=1, g=1.0):
+    """Nokta kaynağı: çat ve kısa cızırtı."""
+    r, t = np.random.default_rng(tohum), zaman(d)
+    k = np.repeat(r.uniform(0, 1, int(d * 260) + 2) ** 2.2, int(SR / 260) + 1)[: len(t)]
+    return g * _son(suz(gur(d), 1500, 9500) * (.25 + 1.2 * k) * np.exp(-t / (.42 * d)) + .7 * suz(gur(d), 500, 3000) * np.exp(-t / .005), .02)
+
+
+def ahuga(d=.62, g=1.0):
+    """1910'ların arabası: a-huuu-ga."""
+    t = zaman(d)
+    q = t / d
+    f = np.interp(q, [0, .12, .30, .62, .72, 1], [210, 330, 470, 500, 330, 210])
+    p = np.cumsum(f) / SR
+    y = np.sign(np.sin(TAU * p)) * .5 + np.sin(TAU * p) + .35 * np.sin(TAU * 2.01 * p)
+    y = suz(y * (.72 + .28 * np.sign(np.sin(TAU * 46 * t))), 280, 2800)
+    return g * _son(y * np.interp(q, [0, .05, .60, .68, .74, .95, 1], [0, 1, 1, .35, 1, .7, 0]), .02)
+
+
 def plak(d=.42):
     """Plak cızırtısı: hızla geri sarma, ileri, geri."""
     t = zaman(d)

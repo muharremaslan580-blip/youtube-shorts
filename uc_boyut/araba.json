@@ -1,0 +1,141 @@
+{
+  "id": "3d-araba",
+  "yerine": "028-araba-nasil-yapilir",
+  "sahneler": "araba.py",
+  "hazirlik": "araba_cizim.py",
+  "ses": "araba_ses",
+  "ornek": 3,
+  "theme": "science",
+  "kicker": "🏭 NASIL YAPILIR",
+  "title": "Bir Araba Nasıl Yapılır? 🚗 #araba #nasılyapılır #shorts",
+  "description": "Bir otomobil yaklaşık 30 bin parçadan oluşuyor. Fabrikada önce presler çelik levhaları şekillendiriyor, robotlar gövdeyi binlerce noktadan kaynaklıyor, gövde boya havuzuna daldırılıp kat kat boyanıyor. Montaj hattında motor gövdeye takılıyor; üreticiler bu ana 'evlilik' (marriage) diyor. Hareketli montaj hattı 1913'te Ford'da başladı ve bir arabanın yapımını 12,5 saatten 93 dakikaya indirdi.",
+  "tags": [
+    "araba",
+    "otomobil",
+    "araba nasıl yapılır",
+    "fabrika",
+    "montaj hattı",
+    "henry ford",
+    "robot",
+    "ilginç bilgiler",
+    "bunu biliyor muydun",
+    "shorts"
+  ],
+  "hashtags": [
+    "#araba",
+    "#otomobil",
+    "#nasılyapılır",
+    "#fabrika",
+    "#shorts",
+    "#ilginçbilgiler"
+  ],
+  "sources": [
+    "Toyota: Sanal fabrika turu (pres, kaynak, boya, montaj)",
+    "Toyota Times: Bir araba yaklaşık 30.000 parçadan oluşur",
+    "The Henry Ford: Ford Methods and the Ford Shops",
+    "Porsche Newsroom: Marriages at Porsche"
+  ],
+  "scenes": [
+    {
+      "text": "Bir arabada 30 bin parça var!"
+    },
+    {
+      "text": "İlk adımda dev makineler, düz çelik sacı kapıya ve tavana dönüştürüyor."
+    },
+    {
+      "text": "Sonra robotlar parçaları binlerce noktadan kaynaklayıp gövdeyi oluşturuyor."
+    },
+    {
+      "text": "Gövde, boya dolu bir havuza daldırılıyor."
+    },
+    {
+      "text": "Motor gövdeye takılıyor. Üreticiler bu ana evlilik diyor!"
+    },
+    {
+      "text": "Ford'un hareketli bandıyla bir arabanın yapımı 12 buçuk saatten 93 dakikaya düştü."
+    }
+  ],
+  "cekimler": [
+    {
+      "ad": "kanca",
+      "sahne": 0,
+      "baslik": "BİR ARABADA\n30 BİN PARÇA!",
+      "boy": 172
+    },
+    {
+      "ad": "pres",
+      "sahne": 1,
+      "baslik": "1. DEV PRES",
+      "boy": 165
+    },
+    {
+      "ad": "kapi",
+      "sahne": 1,
+      "kelime": 4,
+      "baslik": "KAPI VE TAVAN",
+      "boy": 160
+    },
+    {
+      "ad": "robot",
+      "sahne": 2,
+      "baslik": "2. ROBOTLAR",
+      "boy": 165
+    },
+    {
+      "ad": "kaynak",
+      "sahne": 2,
+      "kelime": 3,
+      "baslik": "BİNLERCE KAYNAK",
+      "boy": 145
+    },
+    {
+      "ad": "govde",
+      "sahne": 2,
+      "kelime": 6,
+      "baslik": "GÖVDE HAZIR!",
+      "boy": 158
+    },
+    {
+      "ad": "boya",
+      "sahne": 3,
+      "baslik": "3. BOYA HAVUZU",
+      "alt": "önce astar, sonra renk",
+      "boy": 155
+    },
+    {
+      "ad": "motor",
+      "sahne": 4,
+      "baslik": "4. MOTOR GELİYOR",
+      "boy": 145
+    },
+    {
+      "ad": "evlilik",
+      "sahne": 4,
+      "kelime": 3,
+      "baslik": "BU BİR EVLİLİK!",
+      "boy": 155,
+      "parla": 0.45
+    },
+    {
+      "ad": "bant",
+      "sahne": 5,
+      "baslik": "YÜRÜYEN BANT",
+      "boy": 165
+    },
+    {
+      "ad": "saat",
+      "sahne": 5,
+      "kelime": 6,
+      "baslik": "ESKİDEN 12,5 SAAT",
+      "boy": 145
+    },
+    {
+      "ad": "hizli",
+      "sahne": 5,
+      "kelime": 9,
+      "baslik": "93 DAKİKA!",
+      "boy": 175,
+      "parla": 0.45
+    }
+  ]
+}
