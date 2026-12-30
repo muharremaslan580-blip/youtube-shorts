@@ -2,7 +2,7 @@
 """Günlük yayın yardımcısı.
 
     python3 gunluk.py durum                 # kaç bilgi kaldı, son yüklenenler
-    python3 gunluk.py plan                  # hangi gün hangi video çıkacak (sira.json + bilgideki "gun")
+    python3 gunluk.py plan                  # hangi gün hangi video çıkacak (sira.json + bilgideki "gun"), 3D videosu hazır mı
     python3 gunluk.py hazirla [--yeniden] [--zorla]   # sıradaki bilgiyi seç, videoyu üret, linke koy
     python3 gunluk.py bitir <id> <youtube_video_id>   # kaydı yaz, GitHub'a gönder
     python3 gunluk.py depola                # biten 3D videoların yedeğini GitHub'a koy
@@ -307,11 +307,20 @@ def cmd_depola():
 def cmd_plan():
     done = {x["fact_id"] for x in load_published()}
     names = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"]
+    depo_guncelle()
+    konu = {fid: vid for vid, fid in uc_boyut_konulari().items()}
+    depoda = {s.split("\t", 1)[1][:-4] for s in git("ls-tree", f"refs/remotes/origin/{TEMP_BRANCH}:hazir", check=False).splitlines()}
+
+    def ucd(fid):
+        vid = konu.get(fid)
+        if not vid:
+            return "3D yok"
+        return "3D hazır" if vid in depoda or os.path.exists(uc_boyut_yolu(vid)) else "3D çizilmemiş"
 
     def show(day, path, note=""):
         with open(path, encoding="utf-8") as f:
             title = json.load(f)["title"]
-        print(f"{day:%d.%m.%Y} {names[day.weekday()]}  {fact_id(path):26s} {title}{note}")
+        print(f"{day:%d.%m.%Y} {names[day.weekday()]}  {fact_id(path):26s} {ucd(fact_id(path)):13s}  {title}{note}")
 
     day = next_publish_day()
     while True:

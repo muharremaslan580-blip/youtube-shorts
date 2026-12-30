@@ -139,7 +139,7 @@ Günlük videoların 3D hâlleri: yüzlü nesneler, hayvanlar ve küçük insanl
 koddan çizilir, hazır model, görüntü ya da ses kaydı yok. Günlük otomasyon 3D video çizmez ama hazır olanı kullanır (aşağıda "Yayın").
 
 ```bash
-python3 -m venv cache/bpy-venv && cache/bpy-venv/bin/pip install bpy pillow     # bir kez; Blender, ~1 GB
+python3 -m venv cache/bpy-venv && cache/bpy-venv/bin/pip install bpy pillow     # bir kez; Blender, ~1 GB (bpy 5.3.1, Python 3.13 ile yazıldı)
 python3 uc_boyut/uret.py uc_boyut/kelebek.json                           # hepsi: kare, yazı, ses, birleştirme
 python3 uc_boyut/uret.py uc_boyut/kelebek.json --adim yazi,ses,birlestir # kareler durur, gerisi yenilenir
 python3 uc_boyut/denetle.py zaman uc_boyut/kelebek.json                  # kelime ve çekim zamanları
