@@ -1,0 +1,167 @@
+{
+  "id": "3d-flamingo",
+  "yerine": "026-flamingo",
+  "sahneler": "flamingo.py",
+  "ses": "flamingo_ses",
+  "ornek": 3,
+  "theme": "warm",
+  "kicker": "🌿 DOĞA",
+  "title": "Flamingolar Pembe Doğmaz! 🦩 #shorts",
+  "description": "Flamingolar gri-beyaz tüylerle doğar; pembe renk, yedikleri alg ve kabuklulardaki karotenoit pigmentlerinden gelir. İzmir'deki Gediz Deltası flamingoların önemli üreme alanlarından biridir.",
+  "tags": [
+    "flamingo",
+    "kuşlar",
+    "hayvanlar",
+    "doğa",
+    "izmir",
+    "gediz deltası",
+    "ilginç bilgiler",
+    "bunu biliyor muydun",
+    "shorts"
+  ],
+  "hashtags": [
+    "#shorts",
+    "#flamingo",
+    "#doğa",
+    "#ilginçbilgiler",
+    "#bunubiliyormuydun"
+  ],
+  "sources": [
+    "Encyclopaedia Britannica: Flamingo",
+    "Doğa Derneği / Ramsar: Gediz Deltası"
+  ],
+  "scenes": [
+    {
+      "text": "Flamingolar pembe doğmaz!"
+    },
+    {
+      "text": "Yavru flamingoların tüyleri gri ve beyaz."
+    },
+    {
+      "text": "Bu pembe renk, yedikleri alg ve minik kabuklulardaki boyalardan geliyor."
+    },
+    {
+      "text": "Yani flamingonun rengi, tam anlamıyla yediği yemekten."
+    },
+    {
+      "text": "Hayvanat bahçelerinde renkleri solmasın diye yemlerine takviye ekleniyor."
+    },
+    {
+      "text": "Onları İzmir'deki Gediz Deltası'nda da görebilirsin!"
+    }
+  ],
+  "cekimler": [
+    {
+      "ad": "kanca",
+      "sahne": 0,
+      "baslik": "PEMBE\nDOĞMAZLAR!",
+      "boy": 165
+    },
+    {
+      "ad": "yumurta",
+      "sahne": 0,
+      "kelime": 2,
+      "baslik": "GRİ ÇIKTI!",
+      "boy": 180,
+      "vurus": 0.8,
+      "parla": 0.35
+    },
+    {
+      "ad": "yavru",
+      "sahne": 1,
+      "baslik": "YAVRU FLAMİNGOLAR",
+      "boy": 138
+    },
+    {
+      "ad": "gri",
+      "sahne": 1,
+      "kelime": 3,
+      "baslik": "GRİ VE BEYAZ",
+      "boy": 165
+    },
+    {
+      "ad": "soru",
+      "sahne": 2,
+      "baslik": "BU PEMBE NEREDEN?",
+      "boy": 135
+    },
+    {
+      "ad": "yemek",
+      "sahne": 2,
+      "kelime": 3,
+      "baslik": "YEDİKLERİNDEN!",
+      "boy": 155,
+      "vurus": 0.6
+    },
+    {
+      "ad": "karides",
+      "sahne": 2,
+      "kelime": 6,
+      "baslik": "MİNİK KABUKLULAR",
+      "boy": 140
+    },
+    {
+      "ad": "boya",
+      "sahne": 2,
+      "kelime": 8,
+      "baslik": "DOĞAL BOYA!",
+      "boy": 175,
+      "vurus": 0.7
+    },
+    {
+      "ad": "yedikce",
+      "sahne": 3,
+      "baslik": "YEDİKÇE PEMBE",
+      "boy": 158
+    },
+    {
+      "ad": "sofra",
+      "sahne": 3,
+      "kelime": 3,
+      "baslik": "YEDİĞİ YEMEKTEN!",
+      "boy": 140
+    },
+    {
+      "ad": "zoo",
+      "sahne": 4,
+      "baslik": "HAYVANAT BAHÇESİNDE",
+      "boy": 125
+    },
+    {
+      "ad": "solma",
+      "sahne": 4,
+      "kelime": 2,
+      "baslik": "RENGİ SOLMASIN!",
+      "boy": 148,
+      "vurus": 0.6
+    },
+    {
+      "ad": "takviye",
+      "sahne": 4,
+      "kelime": 5,
+      "baslik": "YEMİNE TAKVİYE!",
+      "boy": 150
+    },
+    {
+      "ad": "izmir",
+      "sahne": 5,
+      "baslik": "İZMİR'DE DE VAR!",
+      "boy": 150,
+      "vurus": 0.6
+    },
+    {
+      "ad": "gediz",
+      "sahne": 5,
+      "kelime": 2,
+      "baslik": "GEDİZ DELTASI",
+      "boy": 165
+    },
+    {
+      "ad": "son",
+      "sahne": 5,
+      "kelime": 5,
+      "baslik": "GİT, KENDİN GÖR!",
+      "boy": 148
+    }
+  ]
+}
