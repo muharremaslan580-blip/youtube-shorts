@@ -1,0 +1,165 @@
+{
+  "id": "3d-diyojen",
+  "yerine": "014-diyojen",
+  "sahneler": "diyojen.py",
+  "hazirlik": "diyojen_cizim.py",
+  "ses": "diyojen_ses",
+  "ornek": 3,
+  "theme": "history",
+  "kicker": "🧿 TÜRKİYE",
+  "title": "'Gölge Etme' Sözü Sinoplu Bir Filozofun! ☀️ #shorts",
+  "description": "Kinik filozof Diyojen (Sinoplu Diogenes), yaklaşık MÖ 400'lerde bugünkü Sinop'ta doğdu ve Atina'da büyük bir küpte yaşadı. Plutarkhos'un anlattığına göre Büyük İskender ona ne dilediğini sorunca güneşinin önünden çekilmesini istedi; Türkçede bu söz 'Gölge etme, başka ihsan istemem' diye bilinir.",
+  "tags": [
+    "diyojen",
+    "sinop",
+    "filozof",
+    "büyük iskender",
+    "felsefe",
+    "tarih",
+    "ilginç bilgiler",
+    "bunu biliyor muydun",
+    "shorts"
+  ],
+  "hashtags": [
+    "#shorts",
+    "#felsefe",
+    "#sinop",
+    "#ilginçbilgiler",
+    "#bunubiliyormuydun"
+  ],
+  "sources": [
+    "Encyclopaedia Britannica: Diogenes",
+    "Plutarkhos: İskender'in Hayatı, 14. bölüm"
+  ],
+  "scenes": [
+    {
+      "text": "Gölge etme diyen filozof Sinoplu!"
+    },
+    {
+      "text": "Adı Diyojen. Yaklaşık 2.400 yıl önce bugünkü Sinop'ta doğdu."
+    },
+    {
+      "text": "Eşyalarından vazgeçti ve büyük bir küpün içinde yaşadı."
+    },
+    {
+      "text": "Rivayete göre Büyük İskender ona ne dilerse vereceğini söyledi."
+    },
+    {
+      "text": "Güneşlenen Diyojen'in cevabı kısaydı: Gölge etme, başka ihsan istemem!"
+    }
+  ],
+  "cekimler": [
+    {
+      "ad": "kanca",
+      "sahne": 0,
+      "baslik": "GÖLGE ETME!",
+      "boy": 190,
+      "vurus": 1,
+      "parla": 0.55
+    },
+    {
+      "ad": "sinop",
+      "sahne": 0,
+      "kelime": 4,
+      "baslik": "SİNOPLU!",
+      "boy": 190,
+      "vurus": 0.8,
+      "parla": 0.5
+    },
+    {
+      "ad": "ad",
+      "sahne": 1,
+      "baslik": "DİYOJEN",
+      "boy": 190,
+      "vurus": 0.8,
+      "parla": 0.45
+    },
+    {
+      "ad": "yil",
+      "sahne": 1,
+      "kelime": 2,
+      "baslik": "2.400 YIL ÖNCE",
+      "boy": 165,
+      "vurus": 0.6,
+      "parla": 0.4
+    },
+    {
+      "ad": "dogdu",
+      "sahne": 1,
+      "kelime": 6,
+      "baslik": "SİNOP'TA DOĞDU",
+      "boy": 160,
+      "vurus": 0.7,
+      "parla": 0.45
+    },
+    {
+      "ad": "esya",
+      "sahne": 2,
+      "baslik": "EŞYA MI? YOK!",
+      "boy": 165,
+      "vurus": 0.7,
+      "parla": 0.45
+    },
+    {
+      "ad": "kup",
+      "sahne": 2,
+      "kelime": 2,
+      "baslik": "EVİ BİR KÜP!",
+      "boy": 175,
+      "vurus": 0.7,
+      "parla": 0.4
+    },
+    {
+      "ad": "rivayet",
+      "sahne": 3,
+      "baslik": "RİVAYETE GÖRE…",
+      "boy": 160,
+      "vurus": 0.5,
+      "parla": 0.35
+    },
+    {
+      "ad": "iskender",
+      "sahne": 3,
+      "kelime": 2,
+      "baslik": "BÜYÜK İSKENDER",
+      "boy": 160,
+      "vurus": 1,
+      "parla": 0.55
+    },
+    {
+      "ad": "dile",
+      "sahne": 3,
+      "kelime": 4,
+      "baslik": "DİLE BENDEN\nNE DİLERSEN!",
+      "boy": 140,
+      "vurus": 0.7,
+      "parla": 0.45
+    },
+    {
+      "ad": "cevap",
+      "sahne": 4,
+      "baslik": "CEVABI KISAYDI:",
+      "boy": 155,
+      "vurus": 0.5,
+      "parla": 0.35
+    },
+    {
+      "ad": "golge",
+      "sahne": 4,
+      "kelime": 4,
+      "baslik": "GÖLGE ETME!",
+      "boy": 190,
+      "vurus": 1,
+      "parla": 0.6
+    },
+    {
+      "ad": "ihsan",
+      "sahne": 4,
+      "kelime": 6,
+      "baslik": "BAŞKA İHSAN\nİSTEMEM!",
+      "boy": 132,
+      "vurus": 0.8,
+      "parla": 0.5
+    }
+  ]
+}

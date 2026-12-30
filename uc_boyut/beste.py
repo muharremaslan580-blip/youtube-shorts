@@ -585,6 +585,40 @@ def vak(f=900, d=.20, g=1.0):
     return _son(g * suz(y, 450, 6500) * z / 1.6)
 
 
+def kisne(d=1.0, f=620, g=1.0):
+    """At kişnemesi: tizden titreyerek aşağı iner, sonunda burnundan solur."""
+    t = zaman(d)
+    u = t / d
+    tr = np.sin(TAU * np.cumsum(9.0 + 5.0 * u) / SR)
+    f0 = f * np.interp(u, (0, .10, .30, .75, 1), (1.25, 1.95, 1.75, 1.05, .72)) * (1 + (.045 + .05 * u) * tr)
+    y = _girtlak(f0, lambda _: [(1050, 320, 1.0), (2150, 420, .95), (3300, 520, .5)], d, .35, .10)
+    z = np.interp(u, (0, .05, .30, .70, .86, 1), (0, .8, 1.0, .75, .25, .10)) * (1 - (.18 + .35 * u) * (.5 - .5 * tr))
+    q = np.interp(u, (.74, .80, .92, 1), (0, 1, .6, 0)) * (.5 + .5 * np.sin(TAU * 27 * t))
+    return _son(g * (y * z + .55 * q * suz(gur(d), 300, 2600)), .04)
+
+
+def marti_sesi(n=2, d=.26, f=900, g=1.0):
+    """Martı: kesik kesik 'kiyau'."""
+    y = np.zeros(int((n * d * 1.05 + .1) * SR))
+    t = zaman(d)
+    u = t / d
+    for k in range(n):
+        f0 = f * (1 - .05 * k) * np.interp(u, (0, .22, .50, 1), (1.05, 1.62, 1.45, .92))
+        q = _girtlak(f0, lambda _: [(1700, 420, 1.0), (3100, 560, .8)], d, .25, .05) * np.sin(np.pi * np.clip(u, 0, 1)) ** .6
+        _serp(y, q, k * d * 1.05, (1.0, .85, .7, .6)[k % 4])
+    return _son(g * y, .03)
+
+
+def altin(n=10, d=.6, g=1.0):
+    """Altın şıngırtısı."""
+    y = np.zeros(int((d + .35) * SR))
+    v = zaman(.32)
+    for a in np.sort(R.uniform(0, d, n)):
+        h = R.uniform(2600, 4300)
+        _serp(y, sum(c * np.sin(TAU * h * k * v) * np.exp(-v / e) for k, c, e in ((1, 1.0, .075), (1.51, .6, .050), (2.32, .35, .028))) * np.minimum(1, v / .0008), a, R.uniform(.35, 1))
+    return _son(g * y / (np.abs(y).max() + 1e-9), .04)
+
+
 def bilye(d=1.0, n=40, g=1.0, f=(1500, 3600)):
     """Kavanoza dökülen cam bilyeler."""
     y = np.zeros(int(d * SR))
