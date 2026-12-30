@@ -910,5 +910,8 @@ class Efekt:
 
 
 def karistirici(muzik, efekt, muzik_g=.30, efekt_g=.85):
-    """uret.py'nin çağırdığı karistir fonksiyonunu verir. efekt(sure, kes, an)"""
-    return lambda sure, ses, kes, an, cikis: s.karistir(sure, ses, kes, an, cikis, muzik_g, efekt_g, muzik, efekt)
+    """uret.py'nin çağırdığı karistir fonksiyonunu verir. efekt(sure, kes, an). `.ayar` denetle.py'nin katmanları ayrı ölçmesi için."""
+    def karistir(sure, ses, kes, an, cikis):
+        s.karistir(sure, ses, kes, an, cikis, *karistir.ayar)
+    karistir.ayar = (muzik_g, efekt_g, muzik, efekt)
+    return karistir

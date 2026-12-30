@@ -295,8 +295,9 @@ def sahne_sesleri(sure, kes, kutuk_an):
     return y
 
 
-def karistir(sure, ses, kes, an, cikis, muzik_g=0.29, efekt_g=0.9, beste=None, efekt=None):
-    """beste(sure, kes) ve efekt(sure, kes, an) verilmezse bu dosyadakiler (Fatih) kullanılır."""
+def parcalar(sure, ses, kes, an, muzik_g=0.29, efekt_g=0.9, beste=None, efekt=None):
+    """Karışımın üç katmanı, son düzeyleriyle: konuşma (tek kanal), müzik ve efekt (iki kanal).
+    beste(sure, kes) ve efekt(sure, kes, an) verilmezse bu dosyadakiler (Fatih) kullanılır."""
     n = int(sure * SR)
     v = ms.ff_f32(ses[:n], SR, "highpass=f=75,equalizer=f=220:t=q:w=1.0:g=-1.5,equalizer=f=3500:t=q:w=1.3:g=2.5,"
                   "acompressor=threshold=-21dB:ratio=2.8:attack=6:release=90:makeup=2")[:n]
@@ -307,7 +308,13 @@ def karistir(sure, ses, kes, an, cikis, muzik_g=0.29, efekt_g=0.9, beste=None, e
     for k in (0, 1):
         m[:, k] -= 0.45 * suz(m[:, k], 1100, 4200, 1)
     duck = ms.duck_curve(v)[:n]
-    mix = np.stack([v, v], 1) + m * (muzik_g * duck)[:, None] + (efekt or sahne_sesleri)(sure, kes, an) * (efekt_g * (0.45 + 0.55 * duck))[:, None]
+    return v, m * (muzik_g * duck)[:, None], (efekt or sahne_sesleri)(sure, kes, an) * (efekt_g * (0.45 + 0.55 * duck))[:, None]
+
+
+def karistir(sure, ses, kes, an, cikis, *kazanc_ve_beste):
+    """Üç katmanı toplar, -14 LUFS'a getirir ve cikis dosyasına yazar. Son parametreler parcalar() ile aynı."""
+    v, m, e = parcalar(sure, ses, kes, an, *kazanc_ve_beste)
+    mix = np.stack([v, v], 1) + m + e
     f = int(0.05 * SR)
     mix[-f:] *= np.linspace(1, 0, f)[:, None]
     ham = cikis + ".f32"
@@ -315,4 +322,3 @@ def karistir(sure, ses, kes, an, cikis, muzik_g=0.29, efekt_g=0.9, beste=None, e
     ms.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "f32le", "-ac", "2", "-ar", str(SR), "-i", ham,
             "-af", "loudnorm=I=-14:TP=-1.5:LRA=9,alimiter=limit=0.89", "-ar", str(SR), "-c:a", "pcm_s16le", cikis])
     os.remove(ham)
-    return m
