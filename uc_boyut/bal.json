@@ -1,0 +1,210 @@
+{
+  "id": "3d-bal",
+  "yerine": "018-bal",
+  "sahneler": "bal.py",
+  "hazirlik": "bal_cizim.py",
+  "ses": "bal_ses",
+  "ornek": 3,
+  "theme": "warm",
+  "kicker": "🍯 BUNU BİLİYOR MUYDUN?",
+  "title": "Bal Neden Bozulmaz? 🍯 #shorts",
+  "description": "Bal çok az su içerdiği, asidik olduğu ve arıların eklediği bir enzim sayesinde hidrojen peroksit ürettiği için mikropların çoğalmasına izin vermez. Kapağı sıkı kapalı saklanırsa yıllarca bozulmaz.",
+  "tags": [
+    "bal",
+    "arı",
+    "gıda",
+    "bilim",
+    "sağlık",
+    "ilginç bilgiler",
+    "bunu biliyor muydun",
+    "shorts"
+  ],
+  "hashtags": [
+    "#shorts",
+    "#bal",
+    "#bilim",
+    "#ilginçbilgiler",
+    "#bunubiliyormuydun"
+  ],
+  "sources": [
+    "Smithsonian Magazine: The Science Behind Honey's Eternal Shelf Life"
+  ],
+  "scenes": [
+    {
+      "text": "Bal, neredeyse hiç bozulmaz!"
+    },
+    {
+      "text": "Arkeologlar Mısır mezarlarında binlerce yıllık bal kavanozlarına rastladı."
+    },
+    {
+      "text": "Bunun sırrı, balın içindeki suyun çok az olması."
+    },
+    {
+      "text": "Bakteriler ve mantarlar bu kadar şekerli ve susuz bir ortamda çoğalamıyor."
+    },
+    {
+      "text": "Ayrıca bal asidik ve az miktarda hidrojen peroksit içeriyor."
+    },
+    {
+      "text": "Ama kapağını sıkı kapat: Bal, nem çekerse bozulabilir."
+    }
+  ],
+  "cekimler": [
+    {
+      "ad": "kanca",
+      "sahne": 0,
+      "baslik": "BAL NEDEN\nBOZULMAZ?",
+      "boy": 155,
+      "vurus": 1,
+      "parla": 0.6
+    },
+    {
+      "ad": "yaslandi",
+      "sahne": 0,
+      "kelime": 2,
+      "baslik": "NEREDEYSE HİÇ!",
+      "boy": 155,
+      "vurus": 0.7,
+      "parla": 0.45
+    },
+    {
+      "ad": "arkeolog",
+      "sahne": 1,
+      "baslik": "ARKEOLOGLAR",
+      "boy": 170,
+      "vurus": 0.8,
+      "parla": 0.45
+    },
+    {
+      "ad": "mezar",
+      "sahne": 1,
+      "kelime": 1,
+      "baslik": "MISIR\nMEZARLARI",
+      "boy": 140,
+      "vurus": 0.7,
+      "parla": 0.35
+    },
+    {
+      "ad": "toz",
+      "sahne": 1,
+      "kelime": 3,
+      "baslik": "BİNLERCE YILLIK",
+      "boy": 150,
+      "vurus": 0.8,
+      "parla": 0.45
+    },
+    {
+      "ad": "mumya",
+      "sahne": 1,
+      "kelime": 5,
+      "baslik": "BAL KÜPLERİ!",
+      "boy": 170,
+      "vurus": 0.8,
+      "parla": 0.55
+    },
+    {
+      "ad": "sir",
+      "sahne": 2,
+      "baslik": "SIRRI NE?",
+      "boy": 185,
+      "vurus": 0.6,
+      "parla": 0.4
+    },
+    {
+      "ad": "su",
+      "sahne": 2,
+      "kelime": 4,
+      "baslik": "SADECE %17 SU!",
+      "boy": 155,
+      "vurus": 0.8,
+      "parla": 0.45
+    },
+    {
+      "ad": "mikrop",
+      "sahne": 3,
+      "baslik": "MİKROPLAR GELDİ!",
+      "boy": 140,
+      "vurus": 0.9,
+      "parla": 0.45
+    },
+    {
+      "ad": "seker",
+      "sahne": 3,
+      "kelime": 3,
+      "baslik": "AŞIRI ŞEKERLİ!",
+      "boy": 155,
+      "vurus": 0.7,
+      "parla": 0.45
+    },
+    {
+      "ad": "susuz",
+      "sahne": 3,
+      "kelime": 6,
+      "baslik": "SUSUZ!",
+      "boy": 190,
+      "vurus": 0.7,
+      "parla": 0.45
+    },
+    {
+      "ad": "cogalma",
+      "sahne": 3,
+      "kelime": 10,
+      "baslik": "ÇOĞALAMIYOR!",
+      "boy": 165,
+      "vurus": 0.8,
+      "parla": 0.45
+    },
+    {
+      "ad": "asidik",
+      "sahne": 4,
+      "baslik": "ASİDİK!",
+      "boy": 190,
+      "vurus": 0.7,
+      "parla": 0.45
+    },
+    {
+      "ad": "azicik",
+      "sahne": 4,
+      "kelime": 3,
+      "baslik": "AZICIK BİR DAMLA",
+      "boy": 145,
+      "vurus": 0.6,
+      "parla": 0.45
+    },
+    {
+      "ad": "peroksit",
+      "sahne": 4,
+      "kelime": 6,
+      "baslik": "HİDROJEN\nPEROKSİT",
+      "boy": 140,
+      "vurus": 1,
+      "parla": 0.55
+    },
+    {
+      "ad": "kapak",
+      "sahne": 5,
+      "baslik": "KAPAĞI\nSIKI KAPAT!",
+      "boy": 140,
+      "vurus": 0.8,
+      "parla": 0.45
+    },
+    {
+      "ad": "nem",
+      "sahne": 5,
+      "kelime": 4,
+      "baslik": "NEM ÇEKERSE…",
+      "boy": 165,
+      "vurus": 0.6,
+      "parla": 0.35
+    },
+    {
+      "ad": "bozul",
+      "sahne": 5,
+      "kelime": 7,
+      "baslik": "BOZULABİLİR!",
+      "boy": 170,
+      "vurus": 0.9,
+      "parla": 0.45
+    }
+  ]
+}

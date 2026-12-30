@@ -609,6 +609,15 @@ def marti_sesi(n=2, d=.26, f=900, g=1.0):
     return _son(g * y, .03)
 
 
+def vizilti(d=.6, f=205, g=1.0, a=None):
+    """Arı vızıltısı; a verilirse perde f'den a'ya kayar."""
+    v = zaman(d)
+    h = np.linspace(f, a or f, len(v)) * (1 + .035 * np.sin(TAU * 5.5 * v) + .012 * np.sin(TAU * 23 * v))
+    p = np.cumsum(h) / SR
+    y = sum(np.sin(TAU * k * p) / k ** .75 for k in range(1, 9)) * (.72 + .28 * np.sin(TAU * 2 * p + .6))
+    return _son(g * suz(y, 160, 2600) * gur(d) / 3.2, .04)
+
+
 def altin(n=10, d=.6, g=1.0):
     """Altın şıngırtısı."""
     y = np.zeros(int((d + .35) * SR))
