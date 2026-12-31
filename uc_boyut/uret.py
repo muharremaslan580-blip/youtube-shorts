@@ -109,18 +109,12 @@ def sesi_kur(tl, ses, plan, cikis, beste="ses"):
 
 
 def yayina_hazirla(bilgi, hedef):
-    """Videoyu yükleme linkine koyar; son satıra gunluk.py hazirla ile aynı düzende JSON yazar."""
+    """Videoyu yükleme linkine koyar; son satıra gunluk.py hazirla ile aynı JSON'u yazar (gün ve hak kontrolü de orada)."""
     import gunluk as g
-    pub = g.load_published()
-    if pub and pub[-1].get("date") == g.today():
-        sys.exit(f"bugün zaten video yüklendi: {pub[-1]['fact_id']}")
-    if sum(p.get("pacific_day") == g.pacific_day() for p in pub) >= g.WINDSOR_DAILY_LIMIT:
-        sys.exit(f"Windsor günlük hakkı dolu, yenisi {g.windsor_reset():%d.%m.%Y %H:%M}'de açılır")
-    ne_zaman = g.publish_time()
+    gun = g.yayin_gunu()
     aciklama = ms.build_description(bilgi).split("\n\nEmoji görselleri:")[0]       # 3D videoda emoji görseli yok
-    print(json.dumps({"fact_id": bilgi["id"], "video_url": g.push_video(hedef), "title": bilgi["title"], "description": aciklama, "tags": bilgi.get("tags", []),
-                      "category_id": "27", "made_for_kids": False, "privacy_status": "private" if ne_zaman else "public",
-                      "publish_at": ne_zaman.isoformat() if ne_zaman else None}, ensure_ascii=False))
+    g.yukleme_satiri(bilgi["id"], hedef, {"title": bilgi["title"], "description": aciklama, "tags": bilgi.get("tags", []),
+                                          "category_id": "27", "made_for_kids": False}, gun)
 
 
 def main():

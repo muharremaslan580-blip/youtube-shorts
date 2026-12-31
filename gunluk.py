@@ -3,23 +3,27 @@
 
     python3 gunluk.py durum                 # kaç bilgi kaldı, son yüklenenler
     python3 gunluk.py plan                  # hangi gün hangi video çıkacak (sira.json + bilgideki "gun"), 3D videosu hazır mı
-    python3 gunluk.py hazirla [--yeniden] [--zorla]   # sıradaki bilgiyi seç, videoyu üret, linke koy
-    python3 gunluk.py bitir <id> <youtube_video_id>   # kaydı yaz, GitHub'a gönder
+    python3 gunluk.py hazirla [--yeniden] [--zorla] [--hemen]   # sıradaki bilgiyi seç, videoyu üret, linke koy
+    python3 gunluk.py bitir <id> <youtube_video_id> [yayın günü]   # kaydı yaz, GitHub'a gönder
     python3 gunluk.py depola                # biten 3D videoların yedeğini GitHub'a koy
 
 `hazirla` son satırda YouTube'a yükleme için gereken her şeyi JSON olarak yazar
-(video_url, title, description, tags, category_id, made_for_kids, privacy_status, publish_at).
-Videolar her gün İstanbul saatiyle 08:00'de yayına girer: saat 08:00'den en az 5 dakika önceyse
-video gizli (private) yüklenir ve YouTube onu publish_at saatinde kendisi açar; 08:00 geçtiyse
-publish_at boş gelir ve video hemen herkese açık (public) yüklenir.
+(video_url, title, description, tags, category_id, made_for_kids, privacy_status, publish_at); "gun" videonun
+yayın günü, "kaydet" yüklemeden sonra çalıştırılacak komuttur.
+Videolar her gün İstanbul saatiyle 08:00'de yayına girer ama bir gün önceden, 11:12'de yüklenir: gizli (private)
+durur, YouTube onu publish_at saatinde kendisi açar. Böylece Windsor o an yüklemezse sabaha kadar yeniden denenir.
+Sabah 11:00'den önce o günün videosu hâlâ yoksa hedef o gündür (08:00 geçtiyse publish_at boş gelir, video hemen
+herkese açık yüklenir); 11:00'den sonra yeni hak hep ertesi günün videosuna gider, kaçan gün boş kalır.
+`--hemen` bugünün videosunu hemen yayınlar (yarınki videonun hakkını kullanır).
 Video daha önce üretilmişse onu kullanır; `--yeniden` ile baştan üretir. Bilginin hazır 3D videosu varsa
 (uc_boyut/*.json içinde "yerine": id, out/ altında mp4) emojili sürüm yerine o yüklenir.
 Bilgi kalmadıysa 3 koduyla çıkar: o zaman facts/ klasörüne yeni bir bilgi yazılmalı.
-Bugün (İstanbul saatiyle) zaten video yüklendiyse 4 koduyla çıkar (`--zorla` ile yine de hazırlar).
+Yarının videosu da yüklüyse 4 koduyla çıkar (`--zorla` ile yine de hazırlar).
 Windsor'un ücretsiz planı ABD Pasifik saatine göre günde 1 YouTube yüklemesine izin verir (sayaç
 İstanbul'da kışın 11:00'de, yazın 10:00'da sıfırlanır). O günün hakkı kullanıldıysa 5 koduyla çıkar.
-Sabah 07:40'taki çalışma her gün ayrı bir Pasifik gününe düşer; araya fazladan (ör. deneme) yükleme
-girerse ertesi sabahın hakkını yer ve o sabah video çıkmaz.
+11:12'deki çalışma her gün yeni bir Pasifik gününün başına düşer; araya fazladan (ör. deneme) yükleme
+girerse ertesi sabahın hakkını yer ve o sabah video çıkmaz. Windsor'un bütün kullanıcılarla ortak kapasitesi de
+gün sonunda dolabiliyor (31 Aralık 2026, 07:42); günün başında yüklemenin bir sebebi de bu.
 Microsoft sesi alınamazsa edge-tts güncellenip bir kez daha denenir; yine olmazsa video üretilmez
 (yedek ses kullanılmaz), ertesi gün yeniden denenir.
 
@@ -50,25 +54,28 @@ PACIFIC = ZoneInfo("America/Los_Angeles")  # Windsor'un günlük yükleme sayac�
 WINDSOR_DAILY_LIMIT = 1  # ücretsiz plan; ücretli plana geçilirse artırılabilir
 
 
+def simdi(tz=TZ):
+    return datetime.datetime.now(tz)
+
+
 def today():
-    return datetime.datetime.now(TZ).date().isoformat()
+    return simdi().date().isoformat()
 
 
 def pacific_day():
-    return datetime.datetime.now(PACIFIC).date().isoformat()
+    return simdi(PACIFIC).date().isoformat()
 
 
 def windsor_reset():
     """Windsor sayacının bir sonraki sıfırlanma anı, İstanbul saatiyle."""
-    nxt = datetime.datetime.now(PACIFIC).date() + datetime.timedelta(days=1)
+    nxt = simdi(PACIFIC).date() + datetime.timedelta(days=1)
     return datetime.datetime(nxt.year, nxt.month, nxt.day, tzinfo=PACIFIC).astimezone(TZ)
 
 
-def publish_time():
-    """Bugün 08:00 (İstanbul) en az 5 dakika ilerideyse o saat, değilse None (hemen yayınla)."""
-    now = datetime.datetime.now(TZ)
-    target = now.replace(hour=PUBLISH_HOUR, minute=0, second=0, microsecond=0)
-    return target if now + SCHEDULE_MARGIN <= target else None
+def publish_time(day):
+    """O günün 08:00'i (İstanbul) en az 5 dakika ilerideyse o an, değilse None (hemen yayınla)."""
+    target = datetime.datetime(day.year, day.month, day.day, PUBLISH_HOUR, tzinfo=TZ)
+    return target if simdi() + SCHEDULE_MARGIN <= target else None
 
 
 def git(*args, check=True):
@@ -145,10 +152,45 @@ def next_fact(day=None, done=None):
 
 
 def next_publish_day():
-    """Bugün yükleme yapıldıysa yarın, yapılmadıysa bugün."""
-    pub = load_published()
+    """Videosu olmayan ilk yayın günü. Pasifik'te yeni gün başladıysa (11:00'den sonra) yarından, başlamadıysa bugünden bakar:
+    yeni günün tek hakkı yarının videosu içindir, kaçan bir günü doldurmak ertesi sabahı boş bırakır."""
+    dolu = {p["date"] for p in load_published()}
     day = datetime.date.fromisoformat(today())
-    return day + datetime.timedelta(days=1) if pub and pub[-1].get("date") == today() else day
+    if pacific_day() >= today():
+        day += datetime.timedelta(days=1)
+    while day.isoformat() in dolu:
+        day += datetime.timedelta(days=1)
+    return day
+
+
+def yayin_gunu(hemen=False, zorla=False):
+    """Şimdi yapılacak yüklemenin yayın günü. Yarın da doluysa 4, Windsor hakkı kullanıldıysa 5 koduyla çıkar."""
+    pub, bugun = load_published(), datetime.date.fromisoformat(today())
+    day = bugun if hemen else next_publish_day()
+    if hemen:
+        engel = next((p for p in pub if p["date"] == today()), None)
+    else:
+        engel = pub[-1] if day > bugun + datetime.timedelta(days=1) else None
+    if engel and not zorla:
+        print(f"ZATEN YÜKLENDİ: {engel['date']} {engel['fact_id']} ({engel.get('url', '')})")
+        sys.exit(4)
+    if sum(p.get("pacific_day") == pacific_day() for p in pub) >= WINDSOR_DAILY_LIMIT:
+        print(f"WINDSOR LİMİTİ: günlük yükleme hakkı kullanıldı; yeni hak İstanbul saatiyle "
+              f"{windsor_reset():%d.%m.%Y %H:%M}'de açılır.")
+        sys.exit(5)
+    return day
+
+
+def yukleme_satiri(fid, video, meta, day, hemen=False):
+    """Videoyu linke koyar, Windsor'a verilecek her şeyi tek satır JSON olarak yazar."""
+    url = push_video(video)
+    when = None if hemen else publish_time(day)
+    out = {"fact_id": fid, "video_url": url, "title": meta["title"], "description": meta["description"],
+           "tags": meta["tags"], "category_id": meta["category_id"], "made_for_kids": meta["made_for_kids"],
+           "privacy_status": "private" if when else "public",
+           "publish_at": when.isoformat() if when else None, "duration": meta.get("duration"), "gun": day.isoformat(),
+           "kaydet": f"python3 gunluk.py bitir {fid} <video_id> {day}"}
+    print(json.dumps(out, ensure_ascii=False))
 
 
 def owner_repo():
@@ -280,7 +322,8 @@ def cmd_durum():
     for p in pub[-5:]:
         print(f"  {p['date']}  {p['fact_id']}  {p.get('url', '')}")
     if left:
-        print("sıradaki:", next_fact(next_publish_day())[0])
+        day = next_publish_day()
+        print(f"sıradaki: {day:%d.%m.%Y}", next_fact(day)[0])
 
 
 def cmd_depola():
@@ -339,31 +382,18 @@ def cmd_plan():
         print(f"UYARI: sira.json içindeki '{fid}' facts/ klasöründe yok")
 
 
-def cmd_hazirla(yeniden=False, zorla=False):
-    pub = load_published()
-    if pub and pub[-1].get("date") == today() and not zorla:
-        print(f"BUGÜN ZATEN YÜKLENDİ: {pub[-1]['fact_id']} ({pub[-1].get('url', '')})")
-        sys.exit(4)
-    if sum(p.get("pacific_day") == pacific_day() for p in pub) >= WINDSOR_DAILY_LIMIT:
-        print(f"WINDSOR LİMİTİ: günlük yükleme hakkı kullanıldı; yeni hak İstanbul saatiyle "
-              f"{windsor_reset():%d.%m.%Y %H:%M}'de açılır.")
-        sys.exit(5)
-    fid, path = next_fact()
+def cmd_hazirla(yeniden=False, zorla=False, hemen=False):
+    day = yayin_gunu(hemen, zorla)
+    fid, path = next_fact(day)
     if not fid:
         print("BİLGİ BİTTİ: facts/ klasörüne yeni bir bilgi dosyası yazılmalı (README'deki kurallarla).")
         sys.exit(3)
-    print(f"sıradaki bilgi: {fid}", flush=True)
+    print(f"sıradaki bilgi: {fid}, yayın günü {day:%d.%m.%Y}", flush=True)
     hazir = uc_boyutlu(fid)
     video, meta = hazir or emojili(fid, path, yeniden)
     if hazir:
         print(f"hazır 3D video kullanılıyor: {os.path.basename(video)}", flush=True)
-    url = push_video(video)
-    when = publish_time()
-    out = {"fact_id": fid, "video_url": url, "title": meta["title"], "description": meta["description"],
-           "tags": meta["tags"], "category_id": meta["category_id"], "made_for_kids": meta["made_for_kids"],
-           "privacy_status": "private" if when else "public",
-           "publish_at": when.isoformat() if when else None, "duration": meta["duration"]}
-    print(json.dumps(out, ensure_ascii=False))
+    yukleme_satiri(fid, video, meta, day, hemen)
 
 
 def emojili(fid, path, yeniden=False):
@@ -388,11 +418,13 @@ def emojili(fid, path, yeniden=False):
         return video, json.load(f)
 
 
-def cmd_bitir(fid, video_id):
+def cmd_bitir(fid, video_id, gun=None):
+    """gun: videonun yayına girdiği gün (hazirla'nın "gun" alanı); verilmezse videosu olmayan ilk gün."""
     pub = load_published()
     if not any(p["fact_id"] == fid for p in pub):
+        day = datetime.date.fromisoformat(gun) if gun else next_publish_day()
         pub.append({"fact_id": fid, "video_id": video_id, "url": f"https://youtube.com/shorts/{video_id}",
-                    "date": today(), "pacific_day": pacific_day()})
+                    "date": day.isoformat(), "pacific_day": pacific_day()})
         with open(PUBLISHED, "w", encoding="utf-8") as f:
             json.dump(pub, f, ensure_ascii=False, indent=1)
             f.write("\n")
@@ -417,9 +449,9 @@ if __name__ == "__main__":
     elif cmd == "depola":
         cmd_depola()
     elif cmd == "hazirla":
-        cmd_hazirla(yeniden="--yeniden" in sys.argv[2:], zorla="--zorla" in sys.argv[2:])
-    elif cmd == "bitir" and len(sys.argv) == 4:
-        cmd_bitir(sys.argv[2], sys.argv[3])
+        cmd_hazirla(yeniden="--yeniden" in sys.argv[2:], zorla="--zorla" in sys.argv[2:], hemen="--hemen" in sys.argv[2:])
+    elif cmd == "bitir" and len(sys.argv) in (4, 5):
+        cmd_bitir(*sys.argv[2:])
     else:
         print(__doc__)
         sys.exit(1)

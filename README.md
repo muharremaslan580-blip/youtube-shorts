@@ -19,8 +19,8 @@ python3 dinle.py facts/002-ahtapot.json                 # seslendirmeyi Whisper'
 python3 make_short.py facts/002-ahtapot.json            # videoyu üret -> out/002-ahtapot/
 python3 gunluk.py durum                             # kaç bilgi kaldı
 python3 gunluk.py plan                              # hangi gün hangi video çıkacak
-python3 gunluk.py hazirla                           # sıradaki bilgiyi üret, linke koy
-python3 gunluk.py bitir 002-ahtapot <video_id>      # yüklendi olarak kaydet
+python3 gunluk.py hazirla                           # yarın sabahın videosunu hazırla, linke koy
+python3 gunluk.py bitir 002-ahtapot <video_id> <gün>    # yüklendi olarak kaydet (gün: yayın günü, YYYY-AA-GG)
 python3 gunluk.py depola                            # biten 3D videoları GitHub'da yedekle
 ```
 
@@ -28,20 +28,23 @@ Sesi değiştirmek için: `--voice tr-TR-AhmetNeural`.
 
 ## Günlük akış
 
-Her sabah 07:40'ta (İstanbul) otomatik çalışır; video 08:00'de yayına girer:
+Videolar her gün 08:00'de (İstanbul) yayına girer. Otomatik görev her gün 11:12'de çalışır ve **ertesi sabahın** videosunu yükler:
 
-1. `gunluk.py hazirla`: `published.json` içinde olmayan ilk bilgiyi seçer (önce günü gelmiş özel gün videosu, sonra `sira.json` sırası), videoyu üretir, videoyu
-   GitHub'daki geçici `video-temp` dalına (üzerine yazarak) koyar ve herkese açık linki yazar. O gün
-   zaten yükleme yapıldıysa 4 koduyla, bilgi kalmadıysa 3 koduyla çıkar.
+1. `gunluk.py hazirla`: videosu olmayan ilk yayın gününü bulur, `published.json` içinde olmayan ilk bilgiyi seçer (önce günü gelmiş özel gün
+   videosu, sonra `sira.json` sırası), hazır 3D videoyu alır ya da videoyu üretir, GitHub'daki geçici `video-temp` dalına (üzerine yazarak) koyar
+   ve herkese açık linki yazar. Yarının videosu zaten yüklüyse 4 koduyla, bilgi kalmadıysa 3 koduyla çıkar.
 2. Windsor.ai YouTube bağlantısı, `upload_video` ile o linkten videoyu gizli yükler ve `publish_at`
-   ile 08:00'e zamanlar; YouTube o saatte kendisi herkese açar. 08:00 geçtiyse (ör. görev gecikti)
-   `publish_at` boş gelir ve video hemen herkese açık yüklenir.
-3. `gunluk.py bitir`: yüklemeyi `published.json`'a yazar ve GitHub'a gönderir.
+   ile ertesi gün 08:00'e zamanlar; YouTube o saatte kendisi herkese açar.
+3. `hazirla`'nın yazdığı `kaydet` komutu (`gunluk.py bitir <id> <video_id> <yayın günü>`): yüklemeyi `published.json`'a yazar ve GitHub'a gönderir.
 
 Windsor'un ücretsiz planı ABD Pasifik saatine göre günde 1 YouTube yüklemesine izin verir; sayaç
-İstanbul'da kışın 11:00'de, yazın 10:00'da sıfırlanır. Sabah 07:40'taki çalışma her gün ayrı bir
-Pasifik gününe düşer. Araya elle ya da deneme amaçlı yükleme yapma: ertesi sabahın hakkını yer ve o
-sabah video çıkmaz. Hak kullanılmışsa `hazirla` 5 koduyla çıkar (`published.json`'daki `pacific_day`).
+İstanbul'da kışın 11:00'de, yazın 10:00'da sıfırlanır. Araya elle ya da deneme amaçlı yükleme yapma: ertesi sabahın
+hakkını yer ve o sabah video çıkmaz. Hak kullanılmışsa `hazirla` 5 koduyla çıkar (`published.json`'daki `pacific_day`).
+
+Windsor'un bütün kullanıcılarla ortak bir kapasitesi de var ve Pasifik gününün sonunda dolabiliyor: 31 Aralık 2026'da 07:42'deki yükleme bu yüzden
+olmadı, o gün boş geçti. Günün başında (11:12) yüklemek bu riski azaltır; yine de olmazsa ertesi sabah 07:50'ye kadar yeniden denenir.
+O da olmazsa 11:00'den önceki ilk başarılı deneme videoyu hemen yayınlar. Tamamen kaçan gün boş kalır: onu sonradan doldurmak ertesi sabahın hakkını
+yer. Kullanıcı "şimdi yayınla" derse `hazirla --hemen` (bunun bedelini söyleyerek).
 
 Eski videolar GitHub'da birikmez: geçici dal her gün yeni videoyla üzerine yazılır (yalnız henüz yayınlanmamış 3D videoların yedeği kalır). Microsoft sesi
 alınamazsa edge-tts güncellenip bir kez daha denenir; yine olmazsa o gün video üretilmez.
@@ -136,7 +139,8 @@ Kullanıcı Türk tarihi ve Türk savaş tarihi istiyor; yeni bilgi yazarken ön
 ## 3D videolar (`uc_boyut/`)
 
 Günlük videoların 3D hâlleri: yüzlü nesneler, hayvanlar ve küçük insanlar, her 1-2 saniyede yeni bir çekim, konuya özel müzik. Her şey
-koddan çizilir, hazır model, görüntü ya da ses kaydı yok. Günlük otomasyon 3D video çizmez ama hazır olanı kullanır (aşağıda "Yayın").
+koddan çizilir, hazır model, görüntü ya da ses kaydı yok. Günlük görev hazır 3D videoyu kendisi kullanır (aşağıda "Yayın"); `gunluk.py plan`
+önümüzdeki günlerden birinde "3D hazır" demiyorsa o video çizilir.
 
 ```bash
 python3 -m venv cache/bpy-venv && cache/bpy-venv/bin/pip install bpy pillow     # bir kez; Blender, ~1 GB (bpy 5.3.1, Python 3.13 ile yazıldı)
@@ -204,7 +208,7 @@ Her dosyanın başında tek satırlık özeti, işlevlerin başında kullanımı
   `out/` altındaki 3D videoyu verir; orada yoksa GitHub'daki yedekten alır; yedekte de yoksa emojili sürümü üretir, gün boş geçmez.
 - Biten her videodan sonra `python3 gunluk.py depola`: yayınlanmamış videolar `video-temp` dalının `hazir/` klasöründe durur, yayınlanan çıkar.
 - Sırada olmayan bir konu: `python3 uc_boyut/uret.py <json> --adim yayin` videoyu yükleme linkine koyar ve Windsor'a verilecek bilgiyi yazar.
-  Yükledikten sonra `python3 gunluk.py bitir <id> <video_id>`: o günün otomatik görevi "zaten yüklendi" deyip durur, sıradakiler bir gün kayar.
+  Yükledikten sonra yazdığı `kaydet` komutunu çalıştır: otomatik görev "zaten yüklendi" deyip durur, sıradakiler bir gün kayar.
 
 ## Lisanslar
 
