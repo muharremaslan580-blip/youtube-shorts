@@ -192,15 +192,16 @@ def depo_guncelle():
     git("fetch", "-q", "origin", f"+refs/heads/{TEMP_BRANCH}:refs/remotes/origin/{TEMP_BRANCH}", check=False)
 
 
-def hazir_agaci(haric=None, yeni=()):
-    """hazir/ klasörünün satırları: dalda zaten duranlar + `yeni` listesindeki videolar; yayınlananlar çıkar."""
+def hazir_agaci(yeni=()):
+    """hazir/ klasörünün satırları: dalda zaten duranlar + `yeni` listesindeki videolar; yayınlananlar çıkar.
+    Günün videosu da burada kalır: yükleme olmazsa ertesi gün üzerine yazılınca yedeği kaybolmasın (aynı dosya, ek yer tutmaz)."""
     depo_guncelle()
     konular, satir = uc_boyut_konulari(), {}
     for s in git("ls-tree", f"refs/remotes/origin/{TEMP_BRANCH}:hazir", check=False).splitlines():
         satir[s.split("\t", 1)[1][:-4]] = s
     for vid in yeni:
         satir[vid] = f"100644 blob {git('hash-object', '-w', uc_boyut_yolu(vid))}\t{vid}.mp4"
-    return [satir[v] for v in sorted(satir) if v in konular and v != haric]
+    return [satir[v] for v in sorted(satir) if v in konular]
 
 
 def depodan_al(vid):
@@ -233,7 +234,7 @@ def push_video(path):
     name = os.path.basename(path)
     satirlar = [f"100644 blob {git('hash-object', '-w', path)}\t{name}"]
     try:  # dalda duran yedekler yerinde kalsın; burada yeni yedek gönderilmez ki günün videosu beklemesin
-        hazir = hazir_agaci(haric=name[:-4])
+        hazir = hazir_agaci()
         if hazir:
             satirlar.append(f"040000 tree {mktree(hazir)}\thazir")
     except (Exception, SystemExit) as e:
